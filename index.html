@@ -103,6 +103,7 @@ button:focus-visible,select:focus-visible,label:focus-within{outline:3px solid v
   <ul id="list" class="list" hidden></ul>
 
   <div class="foot"><button class="lnk" id="openUp" type="button">Обновить прайс</button></div>
+  <div class="msg" style="text-align:center;font-size:13px">Версия 2</div>
 
   <section class="pane" id="up" hidden>
     <h2>Новый прайс</h2>
@@ -232,19 +233,38 @@ async function decodeImage(file){
 let live=null;
 async function startLive(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) return false;
-  let stream; try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false})}catch(e){return false}
-  stream.getTracks().forEach(t=>t.stop());
   let Z; try{Z=await loadZX()}catch(e){return false}
+  let stream; try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false})}catch(e){return false}
+  const v=$('vid'); v.setAttribute('playsinline',''); v.muted=true; v.srcObject=stream;
   $('cam').classList.add('on'); $('scanBtn').hidden=true;
-  const r=new Z.BrowserMultiFormatReader(hints(Z),200); live=r; let last='',lastT=0;
-  r.decodeFromConstraints({video:{facingMode:'environment',width:{ideal:1280}}},$('vid'),(res)=>{
-    if(!res||!live) return; const t=res.getText(), now=Date.now();
-    if(t===last&&now-lastT<2500) return; last=t; lastT=now;
-    $('q').value='';$('clr').hidden=true;findCode(t);beep();
-  }).catch(()=>{stopLive();msg('Камера недоступна. Разрешите доступ к камере в настройках Safari.',true)});
+  try{await v.play()}catch(e){}
+  const rd=new Z.MultiFormatReader(); rd.setHints(hints(Z));
+  const cv=document.createElement('canvas'), cx=cv.getContext('2d',{willReadFrequently:true});
+  let n=0,last='',lastT=0;
+  live={stream,timer:0};
+  const dec=()=>{try{return rd.decodeWithState(new Z.BinaryBitmap(new (n%3===1?Z.GlobalHistogramBinarizer:Z.HybridBinarizer)(new Z.HTMLCanvasElementLuminanceSource(cv)))).getText()}catch(e){return null}};
+  const tick=()=>{
+    if(!live) return;
+    const vw=v.videoWidth,vh=v.videoHeight,box=$('cam');
+    if(vw&&vh){
+      // the part of the video that is visible in the box (object-fit:cover), central band
+      const fy=Math.min(1,(box.clientHeight/box.clientWidth)*(vw/vh)), fx=Math.min(1,(box.clientWidth/box.clientHeight)*(vh/vw));
+      const sw=vw*fx*0.92, sh=vh*fy*0.8, sx=(vw-sw)/2, sy=(vh-sh)/2;
+      const W=Math.round(Math.min(1200,sw)), H=Math.round(W*sh/sw);
+      let t=null;
+      if(n%3===2){cv.width=H;cv.height=W;cx.save();cx.translate(H,0);cx.rotate(Math.PI/2);cx.drawImage(v,sx,sy,sw,sh,0,0,W,H);cx.restore()}
+      else{cv.width=W;cv.height=H;cx.drawImage(v,sx,sy,sw,sh,0,0,W,H)}
+      t=dec();
+      if(t){const now=Date.now(); if(!(t===last&&now-lastT<2500)){last=t;lastT=now;$('q').value='';$('clr').hidden=true;findCode(t);beep()} else lastT=now}
+    }
+    n++; live.timer=setTimeout(tick,90);
+  };
+  tick();
   return true;
 }
-function stopLive(){if(live){try{live.reset()}catch(e){}live=null}$('cam').classList.remove('on');$('scanBtn').hidden=false}
+function stopLive(){if(live){clearTimeout(live.timer);try{live.stream.getTracks().forEach(t=>t.stop())}catch(e){}live=null}$('vid').srcObject=null;$('cam').classList.remove('on');$('scanBtn').hidden=false}
+document.addEventListener('visibilitychange',()=>{if(framed)return;if(document.visibilityState==='hidden'&&live){stopLive();resume=true}else if(document.visibilityState==='visible'&&resume){resume=false;startLive()}});
+let resume=false;
 let ac=null;function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=1800;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.08)}catch(e){}}
 $('camX').onclick=stopLive;
 
