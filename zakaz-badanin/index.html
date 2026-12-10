@@ -275,7 +275,7 @@ const pe=(i,g)=>deal(i).map(x=>`<small class="pe" title="${esc(x.t)}">${num(x.v)
 function renderSeg(){$('pcN').textContent=pcName();$('seg').innerHTML=PC.map(c=>`<button class="sg" role="radio" data-k="${esc(c.k)}" aria-checked="${c.k===pk}">${esc(c.n)}</button>`).join('')}
 const conds=i=>(i.a||[]).map(mech).filter(x=>x.c).map(x=>x.m+' · '+x.c).join('; ');
 let G=[],I=[],pages=[],secFirst={},mode='all',cmp=null,cur=0,per=6,cols=2,rows=3;
-const CODES=[{"h": "5214cba490a7bdcf37df35da9be986eac94df113a76baf55895ae8b476e16779", "until": "2026-12-09T23:59:59+02:00"}];
+const CODES=[{"h": "7c178e62cb4c3c027f065d48b8dae6cb4c7c78ff5f4db580d1764a0a99950ff5", "until": "2026-12-11T08:15:00+02:00"}];
 const CK='bad_cart_v1',GK='bad_ok_v1';
 let C={};try{C=JSON.parse(localStorage.getItem(CK)||'{}')||{}}catch(e){C={}}
 const kf=i=>(i.b||i.n)+'@'+G[top(i.g)].n;
@@ -497,7 +497,6 @@ function startCatalog(){fetch('catalog.json').then(r=>r.json()).then(d=>{
   build(null);
 }).catch(()=>{sc.innerHTML='<div class="empty">Не удалось загрузить каталог. Проверьте интернет и обновите страницу.</div>'});}
 (async()=>{let ok=null;try{const g=JSON.parse(localStorage.getItem(GK)||'null');if(g&&g.h)ok=codeOk(g.h)}catch(e){}
-  startCatalog();return;
   if(ok){startCatalog();return}
   $('gate').classList.add('on');setTimeout(()=>$('gc').focus(),80);
   $('gf').addEventListener('submit',async e=>{e.preventDefault();const v=$('gc').value.trim();if(!v)return;const h=await sha(v);
