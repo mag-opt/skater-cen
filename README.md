@@ -5,9 +5,9 @@
 
 # Заказ Баданина
 
-Каталог-заказ лежит в папке `zakaz-badanin/`: https://olenapappel5-creator.github.io/skater-cen/zakaz-badanin/
+Каталог-заказ лежит в папке `zakaz-badanin/`: https://mag-opt.github.io/skater-cen/zakaz-badanin/
 
 # Заказ Кедик Дарья
 
-Каталог-заказ лежит в папке `zakaz-kedik/`: https://olenapappel5-creator.github.io/skater-cen/zakaz-kedik/
+Каталог-заказ лежит в папке `zakaz-kedik/`: https://mag-opt.github.io/skater-cen/zakaz-kedik/
 Фото берутся из `zakaz-badanin/ph/`.
