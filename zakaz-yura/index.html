@@ -322,7 +322,7 @@ function codeOk(h){const c=CODES.find(c=>c.h===h);return c&&Date.now()<Date.pars
 
 const PH={},PL={};
 function need(c){if(!c||PH[c]||PL[c])return;PL[c]=1;
-  fetch('../zakaz-badanin/ph/'+c+'.json').then(r=>r.json()).then(o=>{PH[c]=o;fill()}).catch(()=>{}).finally(()=>{delete PL[c]})}
+  fetch('../zakaz-opt/ph/'+c+'.json').then(r=>r.json()).then(o=>{PH[c]=o;fill()}).catch(()=>{}).finally(()=>{delete PL[c]})}
 function fill(){document.querySelectorAll('img[data-b]:not([src])').forEach(m=>{const o=PH[m.dataset.c],u=o&&o[m.dataset.b];if(u&&u.startsWith('data:image/'))m.src=u})}
 function needPages(pi){for(let k=pi-1;k<=pi+2;k++){const p=pages[k];if(p)p.its.forEach(i=>need(i.f))}fill()}
 try{const m=localStorage.getItem('cat_mode');if(['all','promo','new','end'].includes(m))mode=m}catch(e){}
