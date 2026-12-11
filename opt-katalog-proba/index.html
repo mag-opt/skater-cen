@@ -57,6 +57,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
 .sg{border:0;background:none;color:var(--ink);font-weight:800;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;text-align:left}
 .sg[aria-checked=true]{background:var(--brand);color:#fff}
 .pe{font-weight:400;font-size:.8em;color:var(--mute);margin-left:5px}
+.flt2{display:flex;gap:6px;flex:none}.flt2 .fc{flex:none;min-height:30px}
+@media(max-width:640px){.crumb{flex-wrap:wrap}.flt2{order:5;width:100%}.flt2 .fc{flex:1}}
 .pold{font-weight:600;font-size:12px;margin-left:6px;white-space:nowrap}.pold.up{color:#c0392b}.pold.dn{color:#1e8e3e}
 </style>
 <header class="top">
@@ -71,11 +73,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
     <button class="fc" id="bToc">Каталог</button>
     <button class="fc" role="tab" data-m="new" aria-selected="false">Приход <i id="nNew"></i></button>
     <button class="fc" role="tab" data-m="end" aria-selected="false">Продано <i id="nEnd"></i></button>
-    <button class="fc" role="tab" data-m="up" aria-selected="false">Подорожание ↑</button>
-    <button class="fc" role="tab" data-m="dn" aria-selected="false">Подешевение ↓</button>
   </div>
   <div class="crumb">
     <div class="path"><span id="pUp">Загрузка каталога…</span><b id="pName"></b></div>
+    <div class="flt2" id="flt2"><button class="fc" role="tab" data-m="up" aria-selected="false">Подорожание ↑</button><button class="fc" role="tab" data-m="dn" aria-selected="false">Подешевение ↓</button></div>
     <select class="tb ws" id="whSel" aria-label="Склад"><option value="-1">Все склады</option></select>
     <div class="pc" id="pc"></div>
   </div>
@@ -323,6 +324,7 @@ document.addEventListener('click',e=>{if(!$('pm').hidden&&!e.target.closest('#pm
 $('seg').addEventListener('click',e=>{const b=e.target.closest('.sg');if(!b)return;pmShow(false);if(b.dataset.k===pk)return;pk=b.dataset.k;try{localStorage.setItem('price_cat',pk)}catch(e){}counts();
   renderSeg();const y=sc.scrollTop;build(null);sc.scrollTop=y;$('q').dispatchEvent(new Event('input'))});
 $('flt').addEventListener('click',e=>{const b=e.target.closest('.fc[data-m]');if(!b)return;setMode(b.dataset.m===mode?'all':b.dataset.m)});
+$('flt2').addEventListener('click',e=>{const b=e.target.closest('.fc[data-m]');if(!b)return;setMode(b.dataset.m===mode?'all':b.dataset.m)});
 document.addEventListener('keydown',e=>{if($('ovS').classList.contains('on')&&e.key!=='Escape')return;
   if(e.key==='Escape'){close();pmShow(false)}});
 
