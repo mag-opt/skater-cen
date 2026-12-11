@@ -71,8 +71,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
     <button class="fc" id="bToc">Каталог</button>
     <button class="fc" role="tab" data-m="new" aria-selected="false">Приход <i id="nNew"></i></button>
     <button class="fc" role="tab" data-m="end" aria-selected="false">Продано <i id="nEnd"></i></button>
-    <button class="fc" role="tab" data-m="up" aria-selected="false">Подорожание ↑ <i id="nUp"></i></button>
-    <button class="fc" role="tab" data-m="dn" aria-selected="false">Подешевение ↓ <i id="nDn"></i></button>
+    <button class="fc" role="tab" data-m="up" aria-selected="false">Подорожание ↑</button>
+    <button class="fc" role="tab" data-m="dn" aria-selected="false">Подешевение ↓</button>
   </div>
   <div class="crumb">
     <div class="path"><span id="pUp">Загрузка каталога…</span><b id="pName"></b></div>
@@ -218,7 +218,7 @@ let whf=-1;
 function base(){return whf>=0?I.filter(i=>top(i.g)===whf):I}
 function vis(){const a=base();return FL[mode]?a.filter(FL[mode]):a}
 function counts(){const a=base();$('nPromo').textContent=a.filter(FL.promo).length||'';
-  $('nUp').textContent=a.filter(FL.up).length||'';$('nDn').textContent=a.filter(FL.dn).length||'';$('nNew').textContent=cmp?a.filter(FL.new).length:'';$('nEnd').textContent=cmp?a.filter(FL.end).length:''}
+  $('nNew').textContent=cmp?a.filter(FL.new).length:'';$('nEnd').textContent=cmp?a.filter(FL.end).length:''}
 function setMode(m,keep){mode=m;counts();try{localStorage.setItem('cat_mode',m)}catch(e){}
   document.querySelectorAll('.fc').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
   const p=pages[cur];build(keep!=null?keep:(p&&p.its[0]?p.its[0].id:null))}
