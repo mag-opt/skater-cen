@@ -521,7 +521,7 @@ function startCatalog(){fetch('catalog.json').then(r=>r.json()).then(d=>{
   document.querySelectorAll('.fc').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===mode));
   loadCli().then(()=>build(null));
 }).catch(()=>{sc.innerHTML='<div class="empty">Не удалось загрузить каталог. Проверьте интернет и обновите страницу.</div>'});}
-(async()=>{let ok=null;try{const g=JSON.parse(localStorage.getItem(GK)||'null');if(g&&g.h)ok=codeOk(g.h)}catch(e){}
+(async()=>{startCatalog();return;let ok=null;try{const g=JSON.parse(localStorage.getItem(GK)||'null');if(g&&g.h)ok=codeOk(g.h)}catch(e){}
   {startCatalog();return}
   $('gate').classList.add('on');setTimeout(()=>$('gc').focus(),80);
   $('gf').addEventListener('submit',async e=>{e.preventDefault();const v=$('gc').value.trim();if(!v)return;const h=await sha(v);
