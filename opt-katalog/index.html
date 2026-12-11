@@ -57,6 +57,9 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
 .sg{border:0;background:none;color:var(--ink);font-weight:800;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;text-align:left}
 .sg[aria-checked=true]{background:var(--brand);color:#fff}
 .pe{font-weight:400;font-size:.8em;color:var(--mute);margin-left:5px}
+.flt2{display:flex;gap:6px;flex:none}.flt2 .fc{flex:none;min-height:30px}
+@media(max-width:640px){.crumb{flex-wrap:wrap}.flt2{order:5;width:100%}.flt2 .fc{flex:1}}
+.pold{font-weight:600;font-size:12px;margin-left:6px;white-space:nowrap}.pold.up{color:#c0392b}.pold.dn{color:#1e8e3e}
 </style>
 <header class="top">
   <div class="row">
@@ -73,6 +76,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
   </div>
   <div class="crumb">
     <div class="path"><span id="pUp">Загрузка каталога…</span><b id="pName"></b></div>
+    <div class="flt2" id="flt2"><button class="fc" role="tab" data-m="up" aria-selected="false">Подорожание ↑</button><button class="fc" role="tab" data-m="dn" aria-selected="false">Подешевение ↓</button></div>
     <select class="tb ws" id="whSel" aria-label="Склад"><option value="-1">Все склады</option></select>
     <div class="pc" id="pc"></div>
   </div>
@@ -202,13 +206,15 @@ function need(c){if(!c||PH[c]||PL[c])return;PL[c]=1;
   fetch('../zakaz-opt/ph/'+c+'.json').then(r=>r.json()).then(o=>{PH[c]=o;fill()}).catch(()=>{}).finally(()=>{delete PL[c]})}
 function fill(){document.querySelectorAll('img[data-b]:not([src])').forEach(m=>{const o=PH[m.dataset.c],u=o&&o[m.dataset.b];if(u&&u.startsWith('data:image/'))m.src=u})}
 function needPages(pi){for(let k=pi-1;k<=pi+2;k++){const p=pages[k];if(p)p.its.forEach(i=>need(i.f))}fill()}
-try{const m=localStorage.getItem('cat_mode');if(['all','promo','new','end'].includes(m))mode=m}catch(e){}
+try{const m=localStorage.getItem('cat_mode');if(['all','promo','new','end','up','dn'].includes(m))mode=m}catch(e){}
 
 const sc=$('sc');
 function top(g){while(G[g].p>=0)g=G[g].p;return g}
 function pathOf(g){const a=[];while(g>=0){a.unshift(G[g].n);g=G[g].p}return a}
 function isUnder(g,anc){while(g>=0){if(g===anc)return true;g=G[g].p}return false}
-const FL={promo:i=>i.a&&i.a.length&&!i.x,new:i=>i.nw,end:i=>i.en};
+const OLD=i=>{const v=i[pk==='pv'?'opv':pk==='po'?'opo':'op'];return typeof v==='number'?v:null};
+const FL={promo:i=>i.a&&i.a.length&&!i.x,new:i=>i.nw,end:i=>i.en,up:i=>{const o=OLD(i);return o!=null&&P(i)>o+.004},dn:i=>{const o=OLD(i);return o!=null&&P(i)<o-.004}};
+const oldTag=i=>{const o=OLD(i);if(o==null||Math.abs(P(i)-o)<.005)return '';const u=P(i)>o;return `<small class="pold ${u?'up':'dn'}">${u?'↑':'↓'} было ${money(o)}</small>`};
 let whf=-1;
 function base(){return whf>=0?I.filter(i=>top(i.g)===whf):I}
 function vis(){const a=base();return FL[mode]?a.filter(FL[mode]):a}
@@ -222,6 +228,8 @@ function emptyMsg(){
   if(mode==='new')return cmp?`Поступлений нет${since}.`:'Здесь появятся товары, которые пришли на склад. Список заполнится после следующей загрузки прайса: он сравнивается с предыдущим.';
   if(mode==='end')return cmp?`Ничего не закончилось${since}.`:'Здесь появятся товары, которые закончились на складе. Список заполнится после следующей загрузки прайса: он сравнивается с предыдущим.';
   if(mode==='promo')return 'Сейчас акционных товаров нет.';
+  if(mode==='up')return 'Ничего не подорожало по сравнению с прошлым прайсом.';
+  if(mode==='dn')return 'Ничего не подешевело по сравнению с прошлым прайсом.';
   return 'Нет товаров для показа';
 }
 
@@ -251,7 +259,7 @@ function ph(i,big){
   return `<div class="ph">${i.f?`<img alt="" data-c="${i.f}" data-b="${esc(i.b)}"${PH[i.f]&&PH[i.f][i.b]?` src="${PH[i.f][i.b]}"`:''}>`:`<i>${esc(brand)}</i>`}${i.a&&!big?`<div class="bd">${i.a.map(a=>{const x=mech(a);return `<span class="bw"><em>${esc(x.m)}</em>${x.c?`<small>${esc(x.c)}</small>`:''}</span>`}).join('')}</div>`:''}${i.x&&!big?'<span class="oos">Нет в наличии</span>':''}${i.nw&&!big?'<span class="bnew">Поступление</span>':''}${i.en&&!big?'<span class="bend">Закончился</span>':''}</div>`;
 }
 function card(i){
-  return `<button class="c${i.x?' out':''}" data-i="${i.id}">${ph(i)}<div class="tx"><div class="nm">${esc(i.n)}</div><div class="ft"><span class="pr">${money(P(i))}</span>${pe(i,1)}<span class="bc">${esc(i.b||'')}</span></div></div></button>`;
+  return `<button class="c${i.x?' out':''}" data-i="${i.id}">${ph(i)}<div class="tx"><div class="nm">${esc(i.n)}</div><div class="ft"><span class="pr">${money(P(i))}</span>${oldTag(i)}${pe(i,1)}<span class="bc">${esc(i.b||'')}</span></div></div></button>`;
 }
 function go_old(pi,instant){
   pi=Math.max(0,Math.min(pages.length-1,pi));
@@ -313,9 +321,10 @@ $('bSearch').onclick=()=>open('ovS');
 function pmShow(on){const b=$('bPrice'),m=$('pm');if(on){m.style.left=b.offsetLeft+'px';m.style.right='auto';m.style.top=(b.offsetTop+b.offsetHeight+4)+'px'}$('pm').hidden=!on;$('bPrice').setAttribute('aria-expanded',on)}
 $('bPrice').onclick=e=>{e.stopPropagation();pmShow($('pm').hidden)};
 document.addEventListener('click',e=>{if(!$('pm').hidden&&!e.target.closest('#pm'))pmShow(false)});
-$('seg').addEventListener('click',e=>{const b=e.target.closest('.sg');if(!b)return;pmShow(false);if(b.dataset.k===pk)return;pk=b.dataset.k;try{localStorage.setItem('price_cat',pk)}catch(e){}
+$('seg').addEventListener('click',e=>{const b=e.target.closest('.sg');if(!b)return;pmShow(false);if(b.dataset.k===pk)return;pk=b.dataset.k;try{localStorage.setItem('price_cat',pk)}catch(e){}counts();
   renderSeg();const y=sc.scrollTop;build(null);sc.scrollTop=y;$('q').dispatchEvent(new Event('input'))});
 $('flt').addEventListener('click',e=>{const b=e.target.closest('.fc[data-m]');if(!b)return;setMode(b.dataset.m===mode?'all':b.dataset.m)});
+$('flt2').addEventListener('click',e=>{const b=e.target.closest('.fc[data-m]');if(!b)return;setMode(b.dataset.m===mode?'all':b.dataset.m)});
 document.addEventListener('keydown',e=>{if($('ovS').classList.contains('on')&&e.key!=='Escape')return;
   if(e.key==='Escape'){close();pmShow(false)}});
 
