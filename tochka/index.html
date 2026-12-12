@@ -69,6 +69,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .search{margin:0 14px;position:relative}
 .search input{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 40px 12px 42px;font-size:16px;outline:none}
 .search input:focus{border-color:var(--gold)}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mute)}
 .search .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;color:var(--mute);font-size:20px;display:none}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 14px 11px;scrollbar-width:none}
@@ -104,6 +105,7 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
 .price s{display:block;color:var(--mute);font-size:12.5px}
 .price b{font-size:19px;font-weight:800;color:var(--ink);white-space:nowrap}
 .price.is-sale b{color:var(--sale)}
+.unit{display:inline-block;margin-top:4px;background:#fff4da;border:1px solid #f0d79c;color:#6b4a0c;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:7px}
 .add{flex:none;width:42px;height:42px;border-radius:13px;background:var(--wine);color:#fff;display:grid;place-items:center;box-shadow:0 3px 10px #4a0d1940}
 .add:active{transform:scale(.94)}
 .qty{flex:none;display:flex;align-items:center;background:var(--wine);color:#fff;border-radius:13px;height:42px}
@@ -241,7 +243,7 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
   </div>
 </section>
 <div class="foot">Точка чистоти · <a href="https://www.instagram.com/tochka_chistoti/" target="_blank" rel="noopener">@tochka_chistoti</a></div>
-<div class="ver">Версія 6</div>
+<div class="ver">Версія 7</div>
 
 <div class="cartbar" id="cartbar">
   <div><div class="cnt" id="cbCnt"></div><div class="sum" id="cbSum"></div><div class="hint" id="cbHint"></div></div>
@@ -316,7 +318,8 @@ const PH_SVG='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke
 const imgTag=(it,cls='')=>it.i?`<img src="ph/${it.c}.webp" alt="${esc(it.n)}" loading="lazy" decoding="async"${cls}>`:`<div class="noph">${PH_SVG}Фото<br>незабаром</div>`;
 const plusSvg='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 const ctrl=(it,lbl)=>cart[it.c]?`<div class="qty"><button data-dec="${it.c}" aria-label="Менше">−</button><span>${cart[it.c]}</span><button data-inc="${it.c}" aria-label="Більше">+</button></div>`:`<button class="add" data-inc="${it.c}" aria-label="Додати в кошик">${plusSvg}${lbl?'У кошик':''}</button>`;
-const priceHtml=it=>it.d?`<div class="price is-sale"><s>${money(it.p)}</s><b>${money(it.d)}</b></div>`:`<div class="price"><b>${money(it.p)}</b></div>`;
+const UNIT='<span class="unit">Ціна за 1 шт.</span>';
+const priceHtml=it=>(it.d?`<div class="price is-sale"><s>${money(it.p)}</s><b>${money(it.d)}</b>`:`<div class="price"><b>${money(it.p)}</b>`)+(it.u?'<br>'+UNIT:'')+'</div>';
 
 function card(it){
   return `<div class="card" id="c${it.c}">
@@ -394,7 +397,7 @@ function drawCart(){
   const k=calc();
   if(!k.rows.length){$('cartList').innerHTML='<div class="empty">Кошик порожній</div>';$('tot').innerHTML='';$('nudge').innerHTML='';return}
   $('cartList').innerHTML=k.rows.map(([it,q])=>`<div class="ci">${it.i?`<img src="ph/${it.c}.webp" alt="">`:'<div class="np"></div>'}
-    <div class="t"><div>${esc(it.n)}</div><small class="${it.d?'sl':''}">№ ${it.c} · ${money(price(it))}${it.d?' · акція':''}</small></div>
+    <div class="t"><div>${esc(it.n)}</div><small class="${it.d?'sl':''}">№ ${it.c} · ${money(price(it))}${it.u?' за 1 шт.':''}${it.d?' · акція':''}</small></div>
     <span class="ctl">${ctrl(it)}</span></div>`).join('');
   $('nudge').innerHTML=k.sub<DISCOUNT_FROM?`<div class="nudge">Додайте ще на <b>${money(DISCOUNT_FROM-k.sub)}</b> — і отримаєте знижку 10% на товари без акції.</div>`
     :k.disc?`<div class="nudge ok">🎁 Знижка 10% застосована!</div>`:`<div class="nudge">У кошику лише акційні товари — на них додаткова знижка не діє.</div>`;
@@ -404,7 +407,7 @@ function drawCart(){
 }
 function orderText(){
   const k=calc();const L=['Замовлення — Точка чистоти',''];
-  k.rows.forEach(([it,q],i)=>L.push(`${i+1}. №${it.c} ${it.n} — ${q} шт × ${money(price(it))} = ${money(q*price(it))}${it.d?' (акція)':''}`));
+  k.rows.forEach(([it,q],i)=>L.push(`${i+1}. №${it.c} ${it.n} — ${q} шт × ${money(price(it))}${it.u?' (ціна за 1 шт.)':''} = ${money(q*price(it))}${it.d?' (акція)':''}`));
   L.push('',`Сума: ${money(k.sub)}`);
   if(k.disc)L.push(`Знижка 10%: −${money(k.disc)}`);
   L.push(`До сплати: ${money(k.total)}`);
@@ -478,7 +481,7 @@ if(!WHATSAPP_PHONE)$('sWa').style.display='none';
 
 function refreshAll(){document.querySelectorAll('.card').forEach(el=>{const c=el.id.slice(1);el.querySelector('.ctl').innerHTML=ctrl(BY[c],1)});bar();drawCart()}
 
-fetch('catalog.json?v=6').then(r=>r.json()).then(d=>{
+fetch('catalog.json?v=7').then(r=>r.json()).then(d=>{
   DATA=d;SECT=d.sections;const ord={};SECT.forEach((s,i)=>ord[s[0]]=i);d.items.sort((a,b)=>ord[a.s]-ord[b.s]);d.items.forEach(i=>BY[i.c]=i);
   for(const c in cart) if(!BY[c]) delete cart[c];save();
   chips();render();bar();

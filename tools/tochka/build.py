@@ -80,6 +80,7 @@ for e in items:
     if k in oc.get('names',{}): e['n']=oc['names'][k]
     if k in oc.get('move',{}): e['s']=oc['move'][k]
     if e['c'] in oc.get('noimg',[]): e.pop('i',None)
+    if e['c'] in oc.get('per_piece',[]): e['u']=1
 for k,n in oc.get('extra_sections',[]):
     if not any(x[0]==k for x in SECT): SECT.append((k,n,[]))
 sg=oc.get('sort_groups',{})
