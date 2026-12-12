@@ -108,6 +108,17 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
 .qty{flex:none;display:flex;align-items:center;background:var(--wine);color:#fff;border-radius:13px;height:42px}
 .qty button{width:34px;height:42px;color:#fff;font-size:22px;font-weight:600}
 .qty span{min-width:22px;text-align:center;font-weight:800}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:640px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:920px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#fff;box-shadow:0 1px 0 var(--line),0 4px 16px rgba(60,20,30,.08);text-align:left;display:block;width:100%}
+.tile img{position:absolute;left:0;top:0;width:100%;height:70%;object-fit:contain;padding:12px}
+.tile .tl{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 12px;background:linear-gradient(to top,var(--wine) 0%,var(--wine) 70%,rgba(74,13,25,0) 100%);color:#fff}
+.tile .tl b{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;line-height:1.05;font-weight:700}
+.tile .tl span{font-size:12.5px;color:var(--gold2)}
+.tile.sale .tl{background:linear-gradient(to top,var(--sale) 0%,var(--sale) 70%,rgba(200,50,74,0) 100%)}
+.tile.sale .tl span{color:#fff}
+.back{display:inline-flex;align-items:center;gap:6px;margin:0 4px 10px;color:var(--wine);font-weight:700;font-size:14px}
 .more{display:block;margin:18px auto 0;color:var(--mute);font-size:13px;text-align:center}
 .empty{text-align:center;color:var(--mute);padding:50px 20px}
 
@@ -229,7 +240,7 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
   </div>
 </section>
 <div class="foot">Точка чистоти · <a href="https://www.instagram.com/tochka_chistoti/" target="_blank" rel="noopener">@tochka_chistoti</a></div>
-<div class="ver">Версія 1</div>
+<div class="ver">Версія 2</div>
 
 <div class="cartbar" id="cartbar">
   <div><div class="cnt" id="cbCnt"></div><div class="sum" id="cbSum"></div><div class="hint" id="cbHint"></div></div>
@@ -287,7 +298,7 @@ const DISCOUNT_FROM = 1000, DISCOUNT_PCT = 10;
 /* ================================================================== */
 
 const $=id=>document.getElementById(id);
-let DATA=null,BY={},SECT=[],cur='all',query='',shown=0,list=[];
+let DATA=null,BY={},SECT=[],cur='home',query='',shown=0,list=[];
 const cart=JSON.parse(localStorage.getItem('tch_cart')||'{}');
 const form=JSON.parse(localStorage.getItem('tch_form')||'{}');
 const PAGE=48;
@@ -315,9 +326,10 @@ function card(it){
 
 function chips(){
   const sale=DATA.items.filter(i=>i.d).length;
-  let h=`<button class="chip${cur==='all'?' on':''}" data-s="all">Усі товари</button>`;
+  let h=`<button class="chip${cur==='home'?' on':''}" data-s="home">Усі розділи</button>`;
   if(sale) h+=`<button class="chip sale${cur==='sale'?' on':''}" data-s="sale">Акції −%</button>`;
   for(const [k,n] of SECT) h+=`<button class="chip${cur===k?' on':''}" data-s="${k}">${n}</button>`;
+  h+=`<button class="chip${cur==='all'?' on':''}" data-s="all">Усі товари</button>`;
   $('chips').innerHTML=h;
 }
 
@@ -328,14 +340,22 @@ function filtered(){
     a=a.filter(i=>{const s=norm(i.n+' '+i.c);return ws.every(w=>s.includes(w))});
   }
   if(cur==='sale') a=a.filter(i=>i.d);
-  else if(cur!=='all') a=a.filter(i=>i.s===cur);
+  else if(cur!=='all'&&cur!=='home') a=a.filter(i=>i.s===cur);
   return a;
 }
 
+function home(){
+  const sale=DATA.items.filter(i=>i.d);
+  let h='';
+  for(const [k,n,cv] of SECT){const c=DATA.items.filter(i=>i.s===k).length;h+=`<button class="tile" data-s="${k}">${cv?`<img src="ph/${cv}.webp" alt="" loading="lazy">`:''}<div class="tl"><b>${n}</b><span>${c} товарів</span></div></button>`}
+  if(sale.length){const cv=sale.find(i=>i.i);h+=`<button class="tile sale" data-s="sale">${cv?`<img src="ph/${cv.c}.webp" alt="" loading="lazy">`:''}<div class="tl"><b>Акції</b><span>${sale.length} товарів зі знижкою</span></div></button>`}
+  $('main').innerHTML=`<div class="sec-h"><h2>Розділи каталогу</h2></div><div class="tiles">${h}</div>`;
+}
 function render(){
+  if(cur==='home'&&!query){home();return}
   list=filtered();shown=0;
-  const title=query?`Пошук: «${esc(query)}»`:cur==='all'?'Усі товари':cur==='sale'?'Акції':SECT.find(s=>s[0]===cur)[1];
-  $('main').innerHTML=`<div class="sec-h"><h2>${title}</h2><span>${list.length} шт.</span></div><div class="grid" id="grid"></div><div id="sent2"></div>`;
+  const title=query?`Пошук: «${esc(query)}»`:cur==='all'||cur==='home'?'Усі товари':cur==='sale'?'Акції':SECT.find(s=>s[0]===cur)[1];
+  $('main').innerHTML=`${query?'':'<button class="back" data-s="home">← Усі розділи</button>'}<div class="sec-h"><h2>${title}</h2><span>${list.length} шт.</span></div><div class="grid" id="grid"></div><div id="sent2"></div>`;
   if(!list.length){$('grid').outerHTML='<div class="empty">Нічого не знайдено. Спробуйте інше слово.</div>';return}
   more();
 }
@@ -457,7 +477,7 @@ if(!WHATSAPP_PHONE)$('sWa').style.display='none';
 
 function refreshAll(){document.querySelectorAll('.card').forEach(el=>{const c=el.id.slice(1);el.querySelector('.ctl').innerHTML=ctrl(BY[c],1)});bar();drawCart()}
 
-fetch('catalog.json?v=1').then(r=>r.json()).then(d=>{
+fetch('catalog.json?v=2').then(r=>r.json()).then(d=>{
   DATA=d;SECT=d.sections;const ord={};SECT.forEach((s,i)=>ord[s[0]]=i);d.items.sort((a,b)=>ord[a.s]-ord[b.s]);d.items.forEach(i=>BY[i.c]=i);
   for(const c in cart) if(!BY[c]) delete cart[c];save();
   chips();render();bar();
