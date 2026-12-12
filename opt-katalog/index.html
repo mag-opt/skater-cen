@@ -259,7 +259,7 @@ function ph(i,big){
   return `<div class="ph">${i.f?`<img alt="" data-c="${i.f}" data-b="${esc(i.b)}"${PH[i.f]&&PH[i.f][i.b]?` src="${PH[i.f][i.b]}"`:''}>`:`<i>${esc(brand)}</i>`}${i.a&&!big?`<div class="bd">${i.a.map(a=>{const x=mech(a);return `<span class="bw"><em>${esc(x.m)}</em>${x.c?`<small>${esc(x.c)}</small>`:''}</span>`}).join('')}</div>`:''}${i.x&&!big?'<span class="oos">Нет в наличии</span>':''}${i.nw&&!big?'<span class="bnew">Поступление</span>':''}${i.en&&!big?'<span class="bend">Закончился</span>':''}</div>`;
 }
 function card(i){
-  return `<button class="c${i.x?' out':''}" data-i="${i.id}">${ph(i)}<div class="tx"><div class="nm">${esc(i.n)}</div><div class="ft"><span class="pr">${money(P(i))}</span>${oldTag(i)}${pe(i,1)}<span class="bc">${esc(i.b||'')}</span></div></div></button>`;
+  return `<button class="c${i.x&&mode!=='up'&&mode!=='dn'?' out':''}" data-i="${i.id}">${ph(i)}<div class="tx"><div class="nm">${esc(i.n)}</div><div class="ft"><span class="pr">${money(P(i))}</span>${oldTag(i)}${pe(i,1)}<span class="bc">${esc(i.b||'')}</span></div></div></button>`;
 }
 function go_old(pi,instant){
   pi=Math.max(0,Math.min(pages.length-1,pi));
