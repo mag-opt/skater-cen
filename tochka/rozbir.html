@@ -19,6 +19,9 @@ button,.btn{display:inline-block;font:inherit;font-weight:600;border:0;border-ra
 .mut{color:var(--mut);font-size:14px}
 .it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
 .it .t{font-size:14px;color:var(--mut)}
+.top{display:flex;gap:12px;align-items:flex-start}
+.top img{width:96px;height:96px;object-fit:cover;border-radius:10px;background:#efe6dc;flex-shrink:0}
+.num{font-size:24px;font-weight:800;color:var(--acc)}
 .it .n{font-weight:600;margin:2px 0 8px}
 .kv{display:flex;align-items:center;gap:8px;margin-top:6px}
 .kv b{font-size:20px;flex:1;min-width:0;overflow-wrap:anywhere}
@@ -113,7 +116,7 @@ function run(){
   res.innerHTML=list.map(o=>{const r=MAP[o.n];
     if(!r) return `<div class="it no"><div class="n">№${o.n} — не знайдено в таблиці</div></div>`;
     const price=r[4]!==''&&r[4]!=null?`${r[4]} грн (акція, звичайна ${r[3]})`:`${r[3]} грн`;
-    return `<div class="it"><div class="t">№${o.n}${o.q?` · ${o.q} шт`:''} · ${esc(price)}</div><div class="n">${esc(r[2])}</div>
+    return `<div class="it"><div class="top"><img src="ph/${o.n}.webp" alt="" loading="lazy" onerror="this.style.display='none'"><div><div class="num">№${o.n}</div><div class="t">${o.q?`${o.q} шт · `:''}${esc(price)}</div><div class="n">${esc(r[2])}</div></div></div>
       <div class="kv"><span>Артикул</span><b>${esc(r[0])}</b><button class="btn2" data-c="${esc(r[0])}">Копіювати</button></div>
       <div class="kv"><span>Штрихкод</span><b>${esc(r[1])}</b><button class="btn2" data-c="${esc(r[1])}">Копіювати</button></div></div>`}).join('')
     || '<div class="box mut">Номерів не знайдено.</div>';
