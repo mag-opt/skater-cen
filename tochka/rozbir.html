@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Розбір замовлення</title>
+<style>
+:root{--bg:#f6f1ea;--card:#fff;--ink:#2a1a1c;--mut:#7c6a64;--acc:#7a1f2b;--line:#e6dbcf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,system-ui,sans-serif;padding:14px 14px 40px}
+h1{font-size:20px;margin:4px 0 12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+input,textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+textarea{min-height:120px}
+button,.btn{display:inline-block;font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 16px;background:var(--acc);color:#fff;cursor:pointer}
+.btn2{background:#efe6dc;color:var(--ink)}
+.row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.mut{color:var(--mut);font-size:14px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.it .t{font-size:14px;color:var(--mut)}
+.it .n{font-weight:600;margin:2px 0 8px}
+.kv{display:flex;align-items:center;gap:8px;margin-top:6px}
+.kv b{font-size:20px;flex:1;min-width:0;overflow-wrap:anywhere}
+.kv span{width:66px;flex-shrink:0;color:var(--mut);font-size:13px}
+.kv button{padding:8px 10px;font-size:13px;flex-shrink:0}
+.no{border-color:#e3a0a0;background:#fff5f5}
+.hide{display:none}
+</style>
+</head>
+<body>
+<h1>Розбір замовлення</h1>
+
+<div id="lock" class="box">
+  <div class="mut">Введіть код</div>
+  <div class="row"><input id="code" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><button id="go">Увійти</button></div>
+  <div id="err" class="mut"></div>
+</div>
+
+<div id="app" class="hide">
+  <div id="load" class="box">
+    <div id="info" class="mut">Таблиця ще не завантажена. Виберіть файл «Номери_каталогу_Точка_чистоти.xlsx» — він збережеться лише на цьому телефоні.</div>
+    <div class="row"><label class="btn btn2">Вибрати таблицю<input id="file" type="file" accept=".xlsx,.xls" class="hide"></label></div>
+  </div>
+  <div class="box">
+    <div class="mut">Вставте повідомлення клієнта або номери (напр. 635, 212)</div>
+    <textarea id="q" placeholder="Замовлення — Точка чистоти…"></textarea>
+    <div class="row"><button id="paste" class="btn2">Вставити</button><button id="clr" class="btn2">Очистити</button></div>
+  </div>
+  <div id="res"></div>
+</div>
+
+<script>
+const CODE_HASH='f6e0a1e2ac41945a9aa7ff8a8aaa0cebc12a3bcc981a929ad5cf810a090e11ae'; // sha256 коду
+const $=id=>document.getElementById(id);
+let MAP=null;
+
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function tryCode(c){
+  if(await sha(c)!==CODE_HASH){$('err').textContent='Невірний код';return}
+  localStorage.setItem('rz_ok','1');open_();
+}
+function open_(){$('lock').classList.add('hide');$('app').classList.remove('hide');loadMap();}
+$('go').onclick=()=>tryCode($('code').value.trim());
+$('code').onkeydown=e=>{if(e.key==='Enter')tryCode($('code').value.trim())};
+if(localStorage.getItem('rz_ok')==='1') open_();
+
+function loadMap(){
+  try{const s=localStorage.getItem('rz_map');if(s){const o=JSON.parse(s);MAP=o.m;$('info').textContent=`Таблиця завантажена ${o.d}: ${Object.keys(MAP).length} товарів. Новий прайс — виберіть нову таблицю.`;}}catch(e){}
+  run();
+}
+function loadXlsx(){return new Promise((ok,bad)=>{if(window.XLSX)return ok();const s=document.createElement('script');s.src='https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=ok;s.onerror=()=>bad(new Error('net'));document.head.appendChild(s)})}
+$('file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  $('info').textContent='Читаю таблицю…';
+  try{
+    await loadXlsx();
+    const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
+    const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true});
+    const h=rows[0].map(x=>String(x||'').toLowerCase());
+    const col=w=>h.findIndex(x=>x.includes(w));
+    const iN=col('№'),iA=col('артикул'),iB=col('штрих'),iT=col('назва'),iP=h.findIndex(x=>x==='ціна'),iS=col('акці');
+    if(iN<0||iA<0){$('info').textContent='Це не та таблиця: немає колонок «№» і «Артикул».';return}
+    const m={};
+    for(const r of rows.slice(1)){const n=parseInt(r[iN]);if(!n)continue;m[n]=[String(r[iA]??''),r[iB]!=null?String(r[iB]):'',String(r[iT]??''),r[iP]??'',r[iS]??''];}
+    MAP=m;const d=new Date().toLocaleDateString('uk-UA');
+    localStorage.setItem('rz_map',JSON.stringify({d,m}));
+    $('info').textContent=`Таблиця завантажена ${d}: ${Object.keys(m).length} товарів.`;
+    run();
+  }catch(err){$('info').textContent='Не вдалося прочитати файл. Перевірте інтернет і спробуйте ще раз.'}
+};
+
+function parse(t){
+  const out=[];const seen={};
+  const lines=t.split(/\n/);
+  let any=false;
+  for(const L of lines){
+    const re=/№\s*(\d{1,5})/g;let m;
+    while((m=re.exec(L))){any=true;const q=(L.slice(m.index).match(/—\s*(\d+)\s*шт/)||[])[1];add(+m[1],q)}
+  }
+  if(!any) for(const m of t.matchAll(/\d{1,5}/g)) add(+m[0]);
+  function add(n,q){if(seen[n]){if(q)seen[n].q=(+seen[n].q||0)+ +q;return}const o={n,q};seen[n]=o;out.push(o)}
+  return out;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function run(){
+  const t=$('q').value;const res=$('res');
+  if(!t.trim()){res.innerHTML='';return}
+  if(!MAP){res.innerHTML='<div class="box mut">Спочатку виберіть таблицю.</div>';return}
+  const list=parse(t);
+  res.innerHTML=list.map(o=>{const r=MAP[o.n];
+    if(!r) return `<div class="it no"><div class="n">№${o.n} — не знайдено в таблиці</div></div>`;
+    const price=r[4]!==''&&r[4]!=null?`${r[4]} грн (акція, звичайна ${r[3]})`:`${r[3]} грн`;
+    return `<div class="it"><div class="t">№${o.n}${o.q?` · ${o.q} шт`:''} · ${esc(price)}</div><div class="n">${esc(r[2])}</div>
+      <div class="kv"><span>Артикул</span><b>${esc(r[0])}</b><button class="btn2" data-c="${esc(r[0])}">Копіювати</button></div>
+      <div class="kv"><span>Штрихкод</span><b>${esc(r[1])}</b><button class="btn2" data-c="${esc(r[1])}">Копіювати</button></div></div>`}).join('')
+    || '<div class="box mut">Номерів не знайдено.</div>';
+}
+$('q').oninput=run;
+$('clr').onclick=()=>{$('q').value='';run()};
+$('paste').onclick=async()=>{try{$('q').value=await navigator.clipboard.readText();run()}catch(e){$('q').focus()}};
+$('res').onclick=async e=>{const b=e.target.closest('button[data-c]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Скопійовано';setTimeout(()=>b.textContent='Копіювати',1200)}catch(_){}};
+</script>
+</body>
+</html>
