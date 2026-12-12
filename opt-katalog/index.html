@@ -214,7 +214,7 @@ function pathOf(g){const a=[];while(g>=0){a.unshift(G[g].n);g=G[g].p}return a}
 function isUnder(g,anc){while(g>=0){if(g===anc)return true;g=G[g].p}return false}
 const OLD=i=>{const v=i[pk==='pv'?'opv':pk==='po'?'opo':'op'];return typeof v==='number'?v:null};
 const FL={promo:i=>i.a&&i.a.length&&!i.x,new:i=>i.nw,end:i=>i.en,up:i=>{const o=OLD(i);return o!=null&&P(i)>o+.004},dn:i=>{const o=OLD(i);return o!=null&&P(i)<o-.004}};
-const oldTag=i=>{const o=OLD(i);if(o==null||Math.abs(P(i)-o)<.005)return '';const u=P(i)>o;return `<small class="pold ${u?'up':'dn'}">${u?'↑':'↓'} было ${money(o)}</small>`};
+const oldTag=i=>{const o=OLD(i);if(o==null||Math.abs(P(i)-o)<.005)return '';const u=P(i)>o;return `<small class="pold ${u?'up':'dn'}">${u?'↑':'↓'} было ${money(o)} (${u?'+':'−'}${(Math.abs(P(i)-o)/o*100).toFixed(1).replace('.',',')}%)</small>`};
 let whf=-1;
 function base(){return whf>=0?I.filter(i=>top(i.g)===whf):I}
 function vis(){const a=base();return FL[mode]?a.filter(FL[mode]):a}
