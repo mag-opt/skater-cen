@@ -224,7 +224,7 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
 <div class="bar">
   <div class="search">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-    <input id="q" type="search" placeholder="Пошук: куля, ангел, свічник…" autocomplete="off" enterkeyhint="search">
+    <input id="q" type="search" placeholder="Пошук: назва, частина слова або №" autocomplete="off" enterkeyhint="search">
     <button class="clr" id="qx" aria-label="Очистити">×</button>
   </div>
   <div class="chips" id="chips"></div>
@@ -243,7 +243,7 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
   </div>
 </section>
 <div class="foot">Точка чистоти · <a href="https://www.instagram.com/tochka_chistoti/" target="_blank" rel="noopener">@tochka_chistoti</a></div>
-<div class="ver">Версія 9</div>
+<div class="ver">Версія 10</div>
 
 <div class="cartbar" id="cartbar">
   <div><div class="cnt" id="cbCnt"></div><div class="sum" id="cbSum"></div><div class="hint" id="cbHint"></div></div>
@@ -337,11 +337,41 @@ function chips(){
   $('chips').innerHTML=h;
 }
 
+
+/* ---- пошук: частина слова, російські слова, інші закінчення, № і штрихкод ---- */
+const SYN={'шар':'кул','шарик':'кул','шары':'кул','елк':'ялин','ёлк':'ялин','елоч':'ялин','ёлоч':'ялин','свеча':'свічк','свечи':'свічк','свечн':'свічн','подсвечн':'свічн','ангел':'янгол','игрушк':'іграшк','игруш':'іграш','мягк':'мяк','посуд':'посуд','тарелк':'тарілк','тарел':'тарілк','кружк':'круж','чашк':'чашк','блюдц':'блюдц','салатн':'салатн','чайник':'чайник','ваз':'ваз','гирлянд':'гірлянд','олен':'олен','дед мороз':'санта','дед':'санта','снегов':'сніговик','медвед':'ведмед','мишк':'ведмед','звезд':'зірк','шишк':'шишк','бант':'бант','ветк':'гілк','веточ':'гілк','венок':'вінок','венк':'вінк','набор':'набір','белы':'біл','бел':'біл','красн':'червон','золот':'золот','серебр':'срібл','зелен':'зелен','сини':'син','розов':'рожев','черн':'чорн','стекл':'скл','фарфор':'порцел','керамик':'керамі','гриб':'гриб','сова':'сов','пингвин':'пінгвін','собак':'собак','кот':'кот','овечк':'овечк','лошад':'кон','конь':'кон','птиц':'птах','цвет':'квіт','роза':'троянд','розы':'троянд','розу':'троянд','пуансет':'пуансет','салфетк':'серветк','скатерт':'скатерт','рамк':'рамк','фигур':'фігур','кукл':'ляльк','гном':'гном','санта':'санта','подарок':'подарун','коробк':'коробк','форм':'форм','кошик':'кошик','корзин':'кошик','свечк':'свічк','подставк':'підставк','бокал':'келих','стакан':'склянк'};
+function variants(w){
+  const syn=Object.keys(SYN).filter(k=>w.startsWith(k)).map(k=>SYN[k]);
+  if(syn.length) return syn;
+  const v=new Set([w]);
+  if(w.length>=4) v.add(w.slice(0,-1));
+  if(w.length>=6) v.add(w.slice(0,-2));
+  return [...v];
+}
+const SECTNAME={};
+function hay(i){return ' '+norm(i.n+' '+(SECTNAME[i.s]||'')).replace(/[^a-zа-яіїєґ0-9]+/g,' ')+' '}
+function wordHit(s,w,i){
+  if(/^\d+$/.test(w)){ if(String(i.c)===w) return true; return s.includes(' '+w) }
+  return variants(w).some(x=>s.includes(' '+x));
+}
+let bcHash=null;
+async function hashBc(q){
+  const d=q.replace(/\D/g,'');
+  if(d.length<6||!/^[\d\s-]+$/.test(q)||!crypto.subtle){bcHash=null;return}
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('tch-bc:'+d));
+  bcHash=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,10);
+}
 function filtered(){
   let a=DATA.items;
   if(query){
-    const ws=norm(query).split(/\s+/).filter(Boolean);
-    a=a.filter(i=>{const s=norm(i.n+' '+i.c);return ws.every(w=>s.includes(w))});
+    const digits=query.replace(/\D/g,'');
+    if(bcHash&&digits.length>=6&&/^[\d\s-]+$/.test(query)){
+      const hit=a.filter(i=>i.h===bcHash);
+      if(hit.length) return hit;
+    }
+    const ws=norm(query).split(/\s+/).filter(Boolean).map(w=>w.replace(/^№/,''));
+    const ws2=ws.map(w=>w.replace(/[^a-zа-яіїєґ0-9]+/g,'')).filter(Boolean);
+    a=a.filter(i=>{const s=hay(i);return ws2.every(w=>wordHit(s,w,i))});
   }
   if(cur==='sale') a=a.filter(i=>i.d);
   else if(cur!=='all'&&cur!=='home') a=a.filter(i=>i.s===cur);
@@ -449,7 +479,7 @@ document.addEventListener('click',e=>{
     t.scrollIntoView&&$('chips').querySelector('.on').scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}
   else if(t.dataset.close!==undefined){close(t.closest('.sheet').id)}
 });
-let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);$('qx').style.display=e.target.value?'block':'none';qt=setTimeout(()=>{query=e.target.value.trim();render()},200)});
+let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);$('qx').style.display=e.target.value?'block':'none';qt=setTimeout(async()=>{query=e.target.value.trim();await hashBc(query);render()},200)});
 $('qx').onclick=()=>{$('q').value='';$('qx').style.display='none';query='';render()};
 $('openCart').onclick=()=>{drawCart();open('cart')};
 $('clr').onclick=()=>{if(confirm('Очистити кошик?')){for(const k in cart)delete cart[k];save();refreshAll()}};
@@ -481,8 +511,8 @@ if(!WHATSAPP_PHONE)$('sWa').style.display='none';
 
 function refreshAll(){document.querySelectorAll('.card').forEach(el=>{const c=el.id.slice(1);el.querySelector('.ctl').innerHTML=ctrl(BY[c],1)});bar();drawCart()}
 
-fetch('catalog.json?v=9').then(r=>r.json()).then(d=>{
-  DATA=d;SECT=d.sections;const ord={};SECT.forEach((s,i)=>ord[s[0]]=i);d.items.sort((a,b)=>ord[a.s]-ord[b.s]);d.items.forEach(i=>BY[i.c]=i);
+fetch('catalog.json?v=10').then(r=>r.json()).then(d=>{
+  DATA=d;SECT=d.sections;SECT.forEach(x=>SECTNAME[x[0]]=x[1]);const ord={};SECT.forEach((s,i)=>ord[s[0]]=i);d.items.sort((a,b)=>ord[a.s]-ord[b.s]);d.items.forEach(i=>BY[i.c]=i);
   for(const c in cart) if(!BY[c]) delete cart[c];save();
   chips();render();bar();
 }).catch(()=>{$('main').innerHTML='<div class="empty">Не вдалося завантажити каталог. Перевірте інтернет і оновіть сторінку.</div>'});

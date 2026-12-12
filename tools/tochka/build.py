@@ -52,6 +52,8 @@ for r in rows:
     if sc=='velykden': continue
     e={'c':code,'n':name,'s':sc,'p':round(p,2)}
     if d: e['d']=round(d,2)
+    bcs=re.sub(r'\D','',str(r['bc'] or ''))
+    if bcs: e['h']=hashlib.sha256(('tch-bc:'+bcs).encode()).hexdigest()[:10]
     if img: e['i']=1;jobs.append((img,code))
     items.append(e);private.append((code,r['art'],r['bc'],name,p,d))
 json.dump(codes,open(cf_path,'w'))
