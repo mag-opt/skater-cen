@@ -75,12 +75,26 @@ lim=(datetime.date.today()-datetime.timedelta(days=oc.get('new_days',30))).isofo
 for e in items:
     f=oc['seen'][str(e['c'])]
     if e['c'] in oc.get('new',[]) or (f!=oc.get('baseline') and f>=lim): e['nw']=1
+for e in items:
+    k=str(e['c'])
+    if k in oc.get('names',{}): e['n']=oc['names'][k]
+    if k in oc.get('move',{}): e['s']=oc['move'][k]
+    if e['c'] in oc.get('noimg',[]): e.pop('i',None)
+for k,n in oc.get('extra_sections',[]):
+    if not any(x[0]==k for x in SECT): SECT.append((k,n,[]))
+sg=oc.get('sort_groups',{})
+def grp(e):
+    ws=sg.get(e['s'])
+    if not ws: return (0,'')
+    for i,w in enumerate(ws):
+        if w.lower() in e['n'].lower(): return (i,e['n'].lower())
+    return (len(ws),e['n'].lower())
 pinpos={}
 for sk,lst in oc.get('pin',{}).items():
     for i,c in enumerate(lst): pinpos[c]=(sk,i)
 for e in items:
     if e['c'] in pinpos: e['s']=pinpos[e['c']][0]
-items.sort(key=lambda e:(0,pinpos[e['c']][1]) if e['c'] in pinpos else ((1,0) if e.get('nw') else (2,0)))
+items.sort(key=lambda e:(0,pinpos[e['c']][1],'') if e['c'] in pinpos else ((1,0,'') if e.get('nw') else (2,)+grp(e)))
 json.dump(oc,open(oc_path,'w'),ensure_ascii=False,indent=0)
 so=oc.get('section_order') or []
 SECT=sorted(SECT,key=lambda x:so.index(x[0]) if x[0] in so else 99)
