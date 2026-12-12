@@ -92,6 +92,7 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
 .noph{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(150deg,#f6efe5,#efe3d4);color:#b49a7a;font-family:"Cormorant Garamond",serif;font-size:15px;text-align:center;padding:10px}
 .noph svg{display:block;margin:0 auto 4px;opacity:.7}
 .badge{position:absolute;left:8px;top:8px;background:var(--sale);color:#fff;font-weight:800;font-size:12.5px;padding:4px 8px;border-radius:999px;box-shadow:0 2px 8px #c8324a55}
+.nwb{position:absolute;right:8px;top:8px;background:var(--pine);color:var(--gold2);font-weight:800;font-size:12px;padding:4px 9px;border-radius:999px;letter-spacing:.02em}
 .info{padding:10px 11px 11px;display:flex;flex-direction:column;flex:1}
 .no{font-size:11.5px;color:var(--mute);font-weight:600;letter-spacing:.03em}
 .nm{font-size:13.5px;line-height:1.3;margin:3px 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.9em}
@@ -240,7 +241,7 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
   </div>
 </section>
 <div class="foot">Точка чистоти · <a href="https://www.instagram.com/tochka_chistoti/" target="_blank" rel="noopener">@tochka_chistoti</a></div>
-<div class="ver">Версія 4</div>
+<div class="ver">Версія 5</div>
 
 <div class="cartbar" id="cartbar">
   <div><div class="cnt" id="cbCnt"></div><div class="sum" id="cbSum"></div><div class="hint" id="cbHint"></div></div>
@@ -319,7 +320,7 @@ const priceHtml=it=>it.d?`<div class="price is-sale"><s>${money(it.p)}</s><b>${m
 
 function card(it){
   return `<div class="card" id="c${it.c}">
-    <button class="ph" data-view="${it.c}" aria-label="Переглянути">${imgTag(it)}${it.d?`<span class="badge">−${pct(it)}%</span>`:''}</button>
+    <button class="ph" data-view="${it.c}" aria-label="Переглянути">${imgTag(it)}${it.d?`<span class="badge">−${pct(it)}%</span>`:''}${it.nw?'<span class="nwb">Новинка</span>':''}</button>
     <div class="info"><div class="no">№ ${it.c}</div><div class="nm">${esc(it.n)}</div>
     <div class="pr">${priceHtml(it)}<span class="ctl">${ctrl(it,1)}</span></div></div></div>`;
 }
@@ -427,7 +428,7 @@ function afterSend(){clearTimeout(sentTimer);sentTimer=setTimeout(()=>$('sent').
 /* ---- перегляд ---- */
 function view(c){
   const it=BY[c];$('view').dataset.c=c;
-  $('viewBody').innerHTML=`<div class="big">${imgTag(it)}${it.d?`<span class="badge">−${pct(it)}%</span>`:''}</div>
+  $('viewBody').innerHTML=`<div class="big">${imgTag(it)}${it.d?`<span class="badge">−${pct(it)}%</span>`:''}${it.nw?'<span class="nwb">Новинка</span>':''}</div>
     <div class="vn">${esc(it.n)}</div><div class="no">№ ${it.c}${it.d?' · <span style="color:var(--sale)">Акція</span>':''}</div>
     <div class="vr">${priceHtml(it)}<span id="vctl" class="ctl">${ctrl(it,1)}</span></div>`;
   open('view');
@@ -477,7 +478,7 @@ if(!WHATSAPP_PHONE)$('sWa').style.display='none';
 
 function refreshAll(){document.querySelectorAll('.card').forEach(el=>{const c=el.id.slice(1);el.querySelector('.ctl').innerHTML=ctrl(BY[c],1)});bar();drawCart()}
 
-fetch('catalog.json?v=4').then(r=>r.json()).then(d=>{
+fetch('catalog.json?v=5').then(r=>r.json()).then(d=>{
   DATA=d;SECT=d.sections;const ord={};SECT.forEach((s,i)=>ord[s[0]]=i);d.items.sort((a,b)=>ord[a.s]-ord[b.s]);d.items.forEach(i=>BY[i.c]=i);
   for(const c in cart) if(!BY[c]) delete cart[c];save();
   chips();render();bar();
