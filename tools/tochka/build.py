@@ -96,7 +96,8 @@ for sk,lst in oc.get('pin',{}).items():
     for i,c in enumerate(lst): pinpos[c]=(sk,i)
 for e in items:
     if e['c'] in pinpos: e['s']=pinpos[e['c']][0]
-items.sort(key=lambda e:(0,pinpos[e['c']][1],'') if e['c'] in pinpos else ((1,0,'') if e.get('nw') else (2,)+grp(e)))
+bot=oc.get('bottom',[])
+items.sort(key=lambda e:(0,pinpos[e['c']][1],'') if e['c'] in pinpos else ((1,0,'') if e.get('nw') else ((3,0,e['n'].lower()) if e['c'] in bot else (2,)+grp(e))))
 json.dump(oc,open(oc_path,'w'),ensure_ascii=False,indent=0)
 so=oc.get('section_order') or []
 SECT=sorted(SECT,key=lambda x:so.index(x[0]) if x[0] in so else 99)

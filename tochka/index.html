@@ -243,7 +243,7 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
   </div>
 </section>
 <div class="foot">Точка чистоти · <a href="https://www.instagram.com/tochka_chistoti/" target="_blank" rel="noopener">@tochka_chistoti</a></div>
-<div class="ver">Версія 8</div>
+<div class="ver">Версія 9</div>
 
 <div class="cartbar" id="cartbar">
   <div><div class="cnt" id="cbCnt"></div><div class="sum" id="cbSum"></div><div class="hint" id="cbHint"></div></div>
@@ -481,7 +481,7 @@ if(!WHATSAPP_PHONE)$('sWa').style.display='none';
 
 function refreshAll(){document.querySelectorAll('.card').forEach(el=>{const c=el.id.slice(1);el.querySelector('.ctl').innerHTML=ctrl(BY[c],1)});bar();drawCart()}
 
-fetch('catalog.json?v=8').then(r=>r.json()).then(d=>{
+fetch('catalog.json?v=9').then(r=>r.json()).then(d=>{
   DATA=d;SECT=d.sections;const ord={};SECT.forEach((s,i)=>ord[s[0]]=i);d.items.sort((a,b)=>ord[a.s]-ord[b.s]);d.items.forEach(i=>BY[i.c]=i);
   for(const c in cart) if(!BY[c]) delete cart[c];save();
   chips();render();bar();
