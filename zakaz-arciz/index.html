@@ -275,7 +275,7 @@ const pe=(i,g)=>deal(i).map(x=>`<small class="pe" title="${esc(x.t)}">${num(x.v)
 function renderSeg(){$('pcN').textContent=pcName();$('seg').innerHTML=PC.map(c=>`<button class="sg" role="radio" data-k="${esc(c.k)}" aria-checked="${c.k===pk}">${esc(c.n)}</button>`).join('')}
 const conds=i=>(i.a||[]).map(mech).filter(x=>x.c).map(x=>x.m+' · '+x.c).join('; ');
 let G=[],I=[],pages=[],secFirst={},mode='all',cmp=null,cur=0,per=6,cols=2,rows=3;
-const CODES=[{"h": "549578c4dcf47017367a62563a94fe534ab489748d171f0b9be3571f89199a0f", "until": "2026-12-14T23:59:00+02:00"}];
+const CODES=[];
 const CK='arc_cart_v1',GK='arc_ok_v1';
 let C={};try{C=JSON.parse(localStorage.getItem(CK)||'{}')||{}}catch(e){C={}}
 const kf=i=>(i.b||i.n)+'@'+G[top(i.g)].n;
