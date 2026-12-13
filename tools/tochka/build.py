@@ -36,6 +36,9 @@ cf_path=OUT+'/codes.json'
 codes=json.load(open(cf_path)) if os.path.exists(cf_path) else {}
 def key(r): return hashlib.sha256(('tch:'+str(r['bc'])+':'+r['art']).encode()).hexdigest()[:16]
 nxt=max([int(v) for v in codes.values()]+[0])+1
+prev={}  # папки товарів, які вже є на сайті, не міняти (перевірені очима)
+if os.path.exists(OUT+'/catalog.json'):
+    prev={e['c']:e['s'] for e in json.load(open(OUT+'/catalog.json',encoding='utf8'))['items']}
 items=[];private=[];jobs=[]
 for r in rows:
     k=key(r)
@@ -48,7 +51,7 @@ for r in rows:
     name=re.sub(r'\s+оптом$','',name);name=re.sub(r'^[*+\-\s]+','',name);name=name.replace(r['art'],'');name=re.sub(r'\s+',' ',name).rstrip('.').strip()
     p=r['p'];d=r['d'] if r['d'] and r['d']<p else None
     if not p: continue
-    sc=sect(r,cat)
+    sc=prev.get(code) or sect(r,cat)
     if sc=='velykden': continue
     e={'c':code,'n':name,'s':sc,'p':round(p,2)}
     if d: e['d']=round(d,2)
@@ -56,7 +59,17 @@ for r in rows:
     if bcs: e['h']=hashlib.sha256(('tch-bc:'+bcs).encode()).hexdigest()[:10]
     if bcs: e['b']=bcs  # штрихкод у тексті замовлення (рішення Елени 13.12.2026)
     if img: e['i']=1;jobs.append((img,code))
+    elif os.path.exists(f'{OUT}/ph/{code}.webp'): e['i']=1  # фото вже є (напр. знайдене раніше guess.py) — не губити
     items.append(e);private.append((code,r['art'],r['bc'],name,p,d))
+# Ручні товари (order.json → manual): Елена каже «є в наявності», фото її (ph/<№>.webp), у прайсі їх немає
+_op=OUT+'/order.json'
+for m in (json.load(open(_op,encoding='utf8')).get('manual',[]) if os.path.exists(_op) else []):
+    k='manual:'+str(m['b'])
+    if k not in codes: codes[k]=nxt;nxt+=1
+    code=codes[k];bcs=re.sub(r'\D','',str(m['b']))
+    e={'c':code,'n':m['n'],'s':m['s'],'p':round(m['p'],2),'h':hashlib.sha256(('tch-bc:'+bcs).encode()).hexdigest()[:10],'b':bcs}
+    if os.path.exists(f'{OUT}/ph/{code}.webp'): e['i']=1
+    items.append(e);private.append((code,'',m['b'],m['n'],m['p'],None))
 json.dump(codes,open(cf_path,'w'))
 def dl(j):
     img,code=j;fn=f'{OUT}/ph/{code}.webp'
