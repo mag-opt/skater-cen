@@ -91,7 +91,10 @@ def grp(e):
     ws=sg.get(e['s'])
     if not ws: return (0,'')
     for i,w in enumerate(ws):
-        if w.lower() in e['n'].lower(): return (i,e['n'].lower())
+        # '#1238' — конкретний №; 'Вівц|Овеч' — кілька слів в одній групі
+        if w.startswith('#'):
+            if e['c']==int(w[1:]): return (i,e['n'].lower())
+        elif any(x.lower() in e['n'].lower() for x in w.split('|')): return (i,e['n'].lower())
     return (len(ws),e['n'].lower())
 pinpos={}
 for sk,lst in oc.get('pin',{}).items():
