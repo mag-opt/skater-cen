@@ -56,7 +56,7 @@ fetch('catalog.json?v='+Date.now().toString().slice(0,7)).then(r=>r.json()).then
     let pr='';
     if(it){const p=it.d||it.p;sub+=p*q;if(!it.d)reg+=p*q;pr=`${money(p)}${it.u?' за 1 шт.':''}${it.d?' · акція':''} · разом ${money(p*q)}`}
     pcs+=q;
-    const img=it&&it.i?`<img src="ph/${c}.webp" alt="" loading="lazy">`:'<div class="np"></div>';
+    const img=it&&it.i?`<img src="ph/${c}.webp${it.i>1?'?v='+it.i:''}" alt="" loading="lazy">`:'<div class="np"></div>';
     // артикул — з таблиці Елени (якщо завантажена на телефоні); штрихкод — завжди з каталогу (поле b), інакше з таблиці
     const kv=(t,v)=>v?`<div class="kv"><span style="white-space:nowrap">${t}</span> <b>${esc(v)}</b><button data-c="${esc(v)}">Копіювати</button></div>`:'';
     const extra=kv('Арт.',r&&r[0])+kv('Ш/к',(it&&it.b)||(r&&r[1]));
