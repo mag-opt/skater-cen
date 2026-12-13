@@ -54,6 +54,7 @@ for r in rows:
     if d: e['d']=round(d,2)
     bcs=re.sub(r'\D','',str(r['bc'] or ''))
     if bcs: e['h']=hashlib.sha256(('tch-bc:'+bcs).encode()).hexdigest()[:10]
+    if bcs: e['b']=bcs  # штрихкод у тексті замовлення (рішення Елени 13.12.2026)
     if img: e['i']=1;jobs.append((img,code))
     items.append(e);private.append((code,r['art'],r['bc'],name,p,d))
 json.dump(codes,open(cf_path,'w'))

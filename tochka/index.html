@@ -243,7 +243,7 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
   </div>
 </section>
 <div class="foot">Точка чистоти · <a href="https://www.instagram.com/tochka_chistoti/" target="_blank" rel="noopener">@tochka_chistoti</a></div>
-<div class="ver">Версія 11</div>
+<div class="ver">Версія 12</div>
 
 <div class="cartbar" id="cartbar">
   <div><div class="cnt" id="cbCnt"></div><div class="sum" id="cbSum"></div><div class="hint" id="cbHint"></div></div>
@@ -437,7 +437,7 @@ function drawCart(){
 }
 function orderText(){
   const k=calc();const L=['Замовлення — Точка чистоти',''];
-  k.rows.forEach(([it,q],i)=>L.push(`${i+1}. №${it.c} ${it.n} — ${q} шт × ${money(price(it))}${it.u?' (ціна за 1 шт.)':''} = ${money(q*price(it))}${it.d?' (акція)':''}`));
+  k.rows.forEach(([it,q],i)=>L.push(`${i+1}. №${it.c}${it.b?' · ШК '+it.b:''} · ${it.n} — ${q} шт × ${money(price(it))}${it.u?' (ціна за 1 шт.)':''} = ${money(q*price(it))}${it.d?' (акція)':''}`));
   L.push('',`Сума: ${money(k.sub)}`);
   if(k.disc)L.push(`Знижка 10%: −${money(k.disc)}`);
   L.push(`До сплати: ${money(k.total)}`);
@@ -511,7 +511,7 @@ if(!WHATSAPP_PHONE)$('sWa').style.display='none';
 
 function refreshAll(){document.querySelectorAll('.card').forEach(el=>{const c=el.id.slice(1);el.querySelector('.ctl').innerHTML=ctrl(BY[c],1)});bar();drawCart()}
 
-fetch('catalog.json?v=11').then(r=>r.json()).then(d=>{
+fetch('catalog.json?v=12').then(r=>r.json()).then(d=>{
   DATA=d;SECT=d.sections;SECT.forEach(x=>SECTNAME[x[0]]=x[1]);const ord={};SECT.forEach((s,i)=>ord[s[0]]=i);d.items.sort((a,b)=>ord[a.s]-ord[b.s]);d.items.forEach(i=>BY[i.c]=i);
   for(const c in cart) if(!BY[c]) delete cart[c];save();
   chips();render();bar();
