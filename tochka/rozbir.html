@@ -99,6 +99,8 @@ function parse(t){
   const out=[];const seen={};
   const lines=t.split(/\n/);
   let any=false;
+  const zl=t.match(/z\.html#([\d.\-]+)/);
+  if(zl){for(const s of zl[1].split('.')){const [n,q]=s.split('-');if(+n)add(+n,q)}if(out.length)return out}
   for(const L of lines){
     const re=/№\s*(\d{1,5})/g;let m;
     while((m=re.exec(L))){any=true;const q=(L.slice(m.index).match(/—\s*(\d+)\s*шт/)||[])[1];add(+m[1],q)}
