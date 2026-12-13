@@ -67,7 +67,7 @@ for m in (json.load(open(_op,encoding='utf8')).get('manual',[]) if os.path.exist
     k='manual:'+str(m['b'])
     if k not in codes: codes[k]=nxt;nxt+=1
     code=codes[k];bcs=re.sub(r'\D','',str(m['b']))
-    e={'c':code,'n':m['n'],'s':m['s'],'p':round(m['p'],2),'h':hashlib.sha256(('tch-bc:'+bcs).encode()).hexdigest()[:10],'b':bcs}
+    e={'c':code,'n':m['n'],'s':m['s'],'p':round(m['p'],2),'h':hashlib.sha256(('tch-bc:'+bcs).encode()).hexdigest()[:10],'b':str(m['b'])}  # штрихкод як на ценнику, один в один
     if os.path.exists(f'{OUT}/ph/{code}.webp'): e['i']=1
     items.append(e);private.append((code,'',m['b'],m['n'],m['p'],None))
 json.dump(codes,open(cf_path,'w'))
