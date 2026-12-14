@@ -104,9 +104,9 @@ for k,n in oc.get('extra_sections',[]):
 sg=oc.get('sort_groups',{})
 def grp(e):
     ws=sg.get(e['s'])
-    if not ws: return (0,'')
+    if not ws: return (0,(0,''))
     # sort_price: у цих папках всередині групи — від дорогих до дешевих (Елена 14.12.2026)
-    t=(-e['p'],e['n'].lower()) if e['s'] in oc.get('sort_price',[]) else e['n'].lower()
+    t=(-e['p'] if e['s'] in oc.get('sort_price',[]) else 0,e['n'].lower())
     for i,w in enumerate(ws):
         # '#1238' — конкретний №; 'Вівц|Овеч' — кілька слів в одній групі
         if w.startswith('#'):
