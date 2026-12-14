@@ -355,6 +355,8 @@ function card(it){
 }
 
 let GROUPS=[];const GOF={};
+// товар може стояти в кількох папках (поле x) — Елена 14.12.2026: клієнт шукає там, куди зайшов
+const inS=(i,k)=>i.s===k||(i.x&&i.x.includes(k));
 const grpOf=k=>k.startsWith('g:')?GROUPS.find(g=>g[0]===k.slice(2)):GOF[k];
 function chips(){
   if(GROUPS.length) return chips2();
@@ -467,8 +469,12 @@ function filtered(){
     a=a.map((i,k)=>[first(i),k,i]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>x[2]);
   }
   if(cur==='sale') a=a.filter(i=>i.d);
-  else if(cur.startsWith('g:')){const g=grpOf(cur);a=a.filter(i=>g[2].includes(i.s))}
-  else if(cur!=='all'&&cur!=='home') a=a.filter(i=>i.s===cur);
+  else if(cur.startsWith('g:')){const g=grpOf(cur);
+    if(query) a=a.filter(i=>g[2].some(k=>inS(i,k)));
+    else {const out=[],seen=new Set();  // «Усе разом»: папка за папкою, кожен товар один раз
+      for(const k of g[2]) for(const i of a) if(!seen.has(i.c)&&inS(i,k)&&(i.s===k||!g[2].includes(i.s))){seen.add(i.c);out.push(Object.assign(Object.create(i),{_s:k}))}
+      a=out}}
+  else if(cur!=='all'&&cur!=='home'){const k=cur;a=a.filter(i=>inS(i,k));a=[...a.filter(i=>i.s===k),...a.filter(i=>i.s!==k)]}
   return a;
 }
 
@@ -476,7 +482,7 @@ function home(){
   if(GROUPS.length) return homeG();
   return homeOld();
 }
-const cnt=ks=>DATA.items.filter(i=>ks.includes(i.s)).length;
+const cnt=ks=>DATA.items.filter(i=>ks.some(k=>inS(i,k))).length;
 function homeG(){
   const sale=DATA.items.filter(i=>i.d);let h='';
   for(const [k,n,ss,cv] of GROUPS) h+=`<button class="gt" data-s="g:${k}"><img src="${phOf(cv)}" alt="" loading="lazy"><div class="tl"><b>${n}</b><span>${cnt(ss)} товарів</span><small>${ss.map(x=>SECTNAME[x]).join(' · ')}</small></div></button>`;
@@ -506,7 +512,7 @@ let lastS=null,heads=false;
 function more(){
   const g=$('grid');if(!g)return;
   const part=list.slice(shown,shown+PAGE);shown+=part.length;
-  g.insertAdjacentHTML('beforeend',part.map(it=>{let h='';if(heads&&it.s!==lastS){lastS=it.s;h=`<div class="gh">${SECTNAME[it.s]}</div>`}return h+card(it)}).join(''));
+  g.insertAdjacentHTML('beforeend',part.map(it=>{let h='';const ss=it._s||it.s;if(heads&&ss!==lastS){lastS=ss;h=`<div class="gh">${SECTNAME[ss]}</div>`}return h+card(it)}).join(''));
   const s=$('sent2');s.innerHTML=shown<list.length?'<span class="more">Гортайте далі…</span>':'';
   if(shown<list.length) io.observe(s);
 }
@@ -623,7 +629,7 @@ if(!WHATSAPP_PHONE)$('sWa').style.display='none';
 
 function refreshAll(){document.querySelectorAll('.card').forEach(el=>{const c=el.id.slice(1);el.querySelector('.ctl').innerHTML=ctrl(BY[c],1)});bar();drawCart()}
 
-fetch('catalog.json?v=p4').then(r=>r.json()).then(d=>{
+fetch('catalog.json?v=p5').then(r=>r.json()).then(d=>{
   DATA=d;SECT=d.sections;GROUPS=d.groups||[];GROUPS.forEach(g=>g[2].forEach(k=>GOF[k]=g));SECT.forEach(x=>SECTNAME[x[0]]=x[1]);const ord={};SECT.forEach((s,i)=>ord[s[0]]=i);d.items.sort((a,b)=>ord[a.s]-ord[b.s]);d.items.forEach(i=>BY[i.c]=i);
   for(const c in cart) if(!BY[c]) delete cart[c];save();
   chips();render();bar();
