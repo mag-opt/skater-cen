@@ -629,7 +629,7 @@ if(!WHATSAPP_PHONE)$('sWa').style.display='none';
 
 function refreshAll(){document.querySelectorAll('.card').forEach(el=>{const c=el.id.slice(1);el.querySelector('.ctl').innerHTML=ctrl(BY[c],1)});bar();drawCart()}
 
-fetch('catalog.json?v=p14').then(r=>r.json()).then(d=>{
+fetch('catalog.json?v=p15').then(r=>r.json()).then(d=>{
   DATA=d;SECT=d.sections;GROUPS=d.groups||[];GROUPS.forEach(g=>g[2].forEach(k=>GOF[k]=g));SECT.forEach(x=>SECTNAME[x[0]]=x[1]);const ord={};SECT.forEach((s,i)=>ord[s[0]]=i);d.items.sort((a,b)=>ord[a.s]-ord[b.s]);d.items.forEach(i=>BY[i.c]=i);
   for(const c in cart) if(!BY[c]) delete cart[c];save();
   chips();render();bar();
