@@ -239,7 +239,6 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
   </div>
   <h1 class="serif">Новорічна<br><i>колекція</i></h1>
   <p>Ялинкові прикраси, фігурки, декор і святковий посуд. Оберіть товари — і надішліть замовлення в один дотик.</p>
-  <div class="promo"><span class="pct">−10%</span><div><b>Від 1000 грн — знижка 10%</b><br>на всі товари, крім акційних</div></div>
 </header>
 
 <div class="bar">
@@ -260,7 +259,6 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
     <div class="term"><i>✉️</i><div><b>Надішліть замовлення</b> в Instagram — менеджер підтвердить наявність і суму.</div></div>
     <div class="term"><i>💳</i><div><b>Оплата:</b> повна передоплата на рахунок ФОП.</div></div>
     <div class="term"><i>📦</i><div><b>Доставка:</b> Новою поштою по всій Україні, за тарифами перевізника (оплачує покупець).</div></div>
-    <div class="term"><i>🎁</i><div><b>Від 1000 грн — знижка 10%</b> на товари без акції.</div></div>
   </div>
 </section>
 <div class="foot">Точка чистоти · <a href="https://www.instagram.com/tochka_chistoti/" target="_blank" rel="noopener">@tochka_chistoti</a></div>
@@ -318,7 +316,7 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
 const VIBER_PHONE = '';      // кнопку Viber прибрано (Елена 13.12.2026: лише Instagram); номер був 380504902107
 const WHATSAPP_PHONE = '';   // кнопку WhatsApp прибрано (Елена 13.12.2026: лише Instagram)
 const INSTAGRAM = 'tochka_chistoti';
-const DISCOUNT_FROM = 1000, DISCOUNT_PCT = 10;
+const DISCOUNT_FROM = Infinity, DISCOUNT_PCT = 0;
 /* ================================================================== */
 
 const $=id=>document.getElementById(id);
@@ -537,7 +535,7 @@ function bar(){
   $('cartbar').classList.toggle('show',k.n>0);
   $('cbCnt').textContent=`${k.n} шт. у кошику`;
   $('cbSum').textContent=money(k.total);
-  $('cbHint').textContent=k.sub<DISCOUNT_FROM?`ще ${money(DISCOUNT_FROM-k.sub)} — і знижка 10%`:k.disc?`знижка −${money(k.disc)}`:'';
+  $('cbHint').textContent='';
 }
 function drawCart(){
   const k=calc();
@@ -545,8 +543,7 @@ function drawCart(){
   $('cartList').innerHTML=k.rows.map(([it,q])=>`<div class="ci">${it.i?`<img src="${phSrc(it)}" alt="">`:'<div class="np"></div>'}
     <div class="t"><div>${esc(it.n)}</div><small class="${it.d?'sl':''}">№ ${it.c} · ${money(price(it))}${it.u?' за 1 шт.':''}${it.d?' · акція':''}</small></div>
     <span class="ctl">${ctrl(it)}</span></div>`).join('');
-  $('nudge').innerHTML=k.sub<DISCOUNT_FROM?`<div class="nudge">Додайте ще на <b>${money(DISCOUNT_FROM-k.sub)}</b> — і отримаєте знижку 10% на товари без акції.</div>`
-    :k.disc?`<div class="nudge ok">🎁 Знижка 10% застосована!</div>`:`<div class="nudge">У кошику лише акційні товари — на них додаткова знижка не діє.</div>`;
+  $('nudge').innerHTML='';
   $('tot').innerHTML=`<div><span>Сума</span><span>${money(k.sub)}</span></div>`+
     (k.disc?`<div class="dsc"><span>Знижка 10%</span><span>−${money(k.disc)}</span></div>`:'')+
     `<div class="big"><span>До сплати</span><span>${money(k.total)}</span></div>`;
