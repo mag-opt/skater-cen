@@ -105,12 +105,14 @@ sg=oc.get('sort_groups',{})
 def grp(e):
     ws=sg.get(e['s'])
     if not ws: return (0,'')
+    # sort_price: у цих папках всередині групи — від дорогих до дешевих (Елена 14.12.2026)
+    t=(-e['p'],e['n'].lower()) if e['s'] in oc.get('sort_price',[]) else e['n'].lower()
     for i,w in enumerate(ws):
         # '#1238' — конкретний №; 'Вівц|Овеч' — кілька слів в одній групі
         if w.startswith('#'):
-            if e['c']==int(w[1:]): return (i,e['n'].lower())
-        elif any(x.lower() in e['n'].lower() for x in w.split('|')): return (i,e['n'].lower())
-    return (len(ws),e['n'].lower())
+            if e['c']==int(w[1:]): return (i,t)
+        elif any(x.lower() in e['n'].lower() for x in w.split('|')): return (i,t)
+    return (len(ws),t)
 pinpos={}
 for sk,lst in oc.get('pin',{}).items():
     for i,c in enumerate(lst): pinpos[c]=(sk,i)
