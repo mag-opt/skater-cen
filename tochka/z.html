@@ -38,7 +38,7 @@ h1{font-size:20px;margin:4px 0 4px}
 <div id="list"></div>
 <div id="tot"></div>
 <script>
-const DISCOUNT_FROM=1000,DISCOUNT_PCT=10;
+const DISCOUNT_FROM=Infinity,DISCOUNT_PCT=0;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const money=v=>(Math.round(v*100)/100).toLocaleString('uk-UA',{minimumFractionDigits:0,maximumFractionDigits:2})+' грн';
