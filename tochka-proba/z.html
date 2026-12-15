@@ -15,6 +15,7 @@ h1{font-size:20px;margin:4px 0 4px}
 .it img,.it .np{width:120px;height:120px;object-fit:contain;border-radius:10px;background:#fff;flex-shrink:0}
 .it .b{flex:1;min-width:0}
 .num{font-size:22px;font-weight:800;color:var(--acc)}
+.pos{font-size:22px;font-weight:800}
 .q{font-size:20px;font-weight:800}
 .n{font-size:15px;margin:2px 0 4px}
 .m{color:var(--mut);font-size:14px}
@@ -50,7 +51,7 @@ fetch('catalog.json?v='+Date.now().toString().slice(0,7)).then(r=>r.json()).then
   const BY={};d.items.forEach(i=>BY[i.c]=i);
   if(!rows.length){$('list').innerHTML='<div class="empty">Замовлення порожнє</div>';return}
   let sub=0,reg=0,pcs=0;
-  $('list').innerHTML=rows.map(([c,q])=>{
+  $('list').innerHTML=rows.map(([c,q],n)=>{
     const it=BY[c];const r=MAP&&MAP[c];
     const name=it?it.n:(r?r[2]:'Товар більше не в каталозі');
     let pr='';
@@ -61,7 +62,7 @@ fetch('catalog.json?v='+Date.now().toString().slice(0,7)).then(r=>r.json()).then
     const kv=(t,v)=>v?`<div class="kv"><span style="white-space:nowrap">${t}</span> <b>${esc(v)}</b><button data-c="${esc(v)}">Копіювати</button></div>`:'';
     const extra=kv('Арт.',r&&r[0])+kv('Ш/к',(it&&it.b)||(r&&r[1]));
     const chk=MAP?`<button class="chk" data-k="${c}">${done[c]?'Зібрано':'Позначити: зібрано'}</button>`:'';
-    return `<div class="it${done[c]?' done':''}" id="i${c}">${img}<div class="b"><div><span class="num">№${c}</span> &nbsp;<span class="q">× ${q} шт</span></div><div class="n">${esc(name)}</div><div class="m">${pr}</div>${extra}${chk}</div></div>`;
+    return `<div class="it${done[c]?' done':''}" id="i${c}">${img}<div class="b"><div><span class="pos">${n+1}.</span> <span class="num">№${c}</span> &nbsp;<span class="q">× ${q} шт</span></div><div class="n">${esc(name)}</div><div class="m">${pr}</div>${extra}${chk}</div></div>`;
   }).join('');
   const disc=sub>=DISCOUNT_FROM?Math.round(reg*DISCOUNT_PCT)/100:0;
   $('sub').textContent=`Товарів: ${rows.length}, штук: ${pcs}`;

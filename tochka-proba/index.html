@@ -566,7 +566,7 @@ function orderText(){
     if(f.np)L.push('НП: '+f.np);
     if(f.com)L.push('Коментар: '+f.com);
     L.push('');
-    if(m)k.rows.forEach(([it,q])=>L.push(`№${it.c}${bc&&it.b?' · ШК '+it.b:''} · ${shortName(it.n,m)} — ${q} шт`));
+    if(m)k.rows.forEach(([it,q],i)=>L.push(`${i+1}. №${it.c}${bc&&it.b?' · ШК '+it.b:''} · ${shortName(it.n,m)} — ${q} шт`));
     else L.push(`Товарів: ${k.rows.length}, повний список за посиланням`);
     L.push('','Фото і ціни: '+link);
     return L.join('\n')};
