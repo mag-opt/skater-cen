@@ -180,6 +180,7 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
 .ci .t small.sl{color:var(--sale);font-weight:700}
 .ci .qty{height:36px;border-radius:11px}
 .ci .qty button{width:30px;height:36px;font-size:19px}
+.ono{margin:2px 0 8px;font-size:14px;color:#666}
 .tot{margin:12px 0 4px;display:grid;gap:6px;font-size:15px}
 .tot div{display:flex;justify-content:space-between}
 .tot .dsc{color:var(--ok);font-weight:700}
@@ -260,7 +261,7 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
   </div>
 </section>
 <div class="foot">Точка чистоти · <a href="https://www.instagram.com/tochka_chistoti/" target="_blank" rel="noopener">@tochka_chistoti</a></div>
-<div class="ver">Версія 43</div>
+<div class="ver">Версія 47</div>
 
 <div class="cartbar" id="cartbar">
   <div><div class="cnt" id="cbCnt"></div><div class="sum" id="cbSum"></div><div class="hint" id="cbHint"></div></div>
@@ -273,6 +274,7 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
   <div id="cartList"></div>
   <div id="nudge"></div>
   <div class="tot" id="tot"></div>
+  <div class="ono" id="ono"></div>
   <div class="form">
     <div><label for="fName">Ім'я та прізвище</label><input id="fName" autocomplete="name"></div>
     <div><label for="fTel">Телефон</label><input id="fTel" type="tel" autocomplete="tel" placeholder="+380"></div>
@@ -302,7 +304,7 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
 </div></div>
 
 <div class="modal" id="sent"><div>
-  <h4>Замовлення надіслано?</h4>
+  <h4>Замовлення <span id="sentNo"></span> надіслано?</h4>
   <p>Якщо ви вже відправили замовлення, кошик можна очистити. Менеджер зв'яжеться з вами найближчим часом.</p>
   <div class="row"><button class="sb wa" id="sentY">Так, очистити кошик</button><button class="sb cp" id="sentN">Ні, ще не надіслано</button></div>
 </div></div>
@@ -353,6 +355,7 @@ function card(it){
 let GROUPS=[];const GOF={};
 // товар може стояти в кількох папках (поле x) — Елена 14.12.2026: клієнт шукає там, куди зайшов
 const inS=(i,k)=>i.s===k||(i.x&&i.x.includes(k));
+const ordS=(a,k)=>{const o=DATA.sorder&&DATA.sorder[k];if(!o)return [...a.filter(i=>i.s===k),...a.filter(i=>i.s!==k)];const r=new Map(o.map((c,j)=>[c,j]));return a.slice().sort((x,y)=>(r.has(x.c)?r.get(x.c):1e6)-(r.has(y.c)?r.get(y.c):1e6))};
 const grpOf=k=>k.startsWith('g:')?GROUPS.find(g=>g[0]===k.slice(2)):GOF[k];
 function chips(){
   if(GROUPS.length) return chips2();
@@ -468,9 +471,9 @@ function filtered(){
   else if(cur.startsWith('g:')){const g=grpOf(cur);
     if(query) a=a.filter(i=>g[2].some(k=>inS(i,k)));
     else {const out=[],seen=new Set();  // «Усе разом»: папка за папкою, кожен товар один раз
-      for(const k of g[2]) for(const i of a) if(!seen.has(i.c)&&inS(i,k)&&(i.s===k||!g[2].includes(i.s))){seen.add(i.c);out.push(Object.assign(Object.create(i),{_s:k}))}
+      for(const k of g[2]) for(const i of ordS(a.filter(i=>inS(i,k)),k)) if(!seen.has(i.c)&&(i.s===k||!g[2].includes(i.s))){seen.add(i.c);out.push(Object.assign(Object.create(i),{_s:k}))}
       a=out}}
-  else if(cur!=='all'&&cur!=='home'){const k=cur;a=a.filter(i=>inS(i,k));a=[...a.filter(i=>i.s===k),...a.filter(i=>i.s!==k)]}
+  else if(cur!=='all'&&cur!=='home'){const k=cur;a=ordS(a.filter(i=>inS(i,k)),k)}
   return a;
 }
 
@@ -537,18 +540,18 @@ function bar(){
 }
 function drawCart(){
   const k=calc();
-  if(!k.rows.length){$('cartList').innerHTML='<div class="empty">Кошик порожній</div>';$('tot').innerHTML='';$('nudge').innerHTML='';return}
+  if(!k.rows.length){$('cartList').innerHTML='<div class="empty">Кошик порожній</div>';$('tot').innerHTML='';$('nudge').innerHTML='';$('ono').textContent='';return}
   $('cartList').innerHTML=k.rows.map(([it,q])=>`<div class="ci">${it.i?`<img src="${phSrc(it)}" alt="">`:'<div class="np"></div>'}
     <div class="t"><div>${esc(it.n)}</div><small class="${it.d?'sl':''}">№ ${it.c} · ${money(price(it))}${it.u?' за 1 шт.':''}${it.d?' · акція':''}</small></div>
     <span class="ctl">${ctrl(it)}</span></div>`).join('');
-  $('nudge').innerHTML='';
+  $('nudge').innerHTML='';$('ono').textContent='Номер замовлення: '+orderNo(k);
   $('tot').innerHTML=`<div><span>Сума</span><span>${money(k.sub)}</span></div>`+
     (k.disc?`<div class="dsc"><span>Знижка 10%</span><span>−${money(k.disc)}</span></div>`:'')+
     `<div class="big"><span>До сплати</span><span>${money(k.total)}</span></div>`;
 }
 function orderText(){
   const k=calc();const link=new URL('z.html',location.href.split('#')[0].split('?')[0]).href+'#'+k.rows.map(([it,q])=>it.c+'-'+q).join('.');
-  const L=['Замовлення — Точка чистоти','Фото замовлення: '+link,''];
+  const L=['Замовлення '+orderNo(k)+' — Точка чистоти','Фото замовлення: '+link,''];
   k.rows.forEach(([it,q],i)=>L.push(`${i+1}. №${it.c}${it.b?' · ШК '+it.b:''} · ${it.n} — ${q} шт × ${money(price(it))}${it.u?' (ціна за 1 шт.)':''} = ${money(q*price(it))}${it.d?' (акція)':''}`));
   L.push('',`Сума: ${money(k.sub)}`);
   if(k.disc)L.push(`Знижка 10%: −${money(k.disc)}`);
@@ -561,6 +564,9 @@ function orderText(){
   if(f.com)L.push(`Коментар: ${f.com}`);
   return L.join('\n');
 }
+function orderNo(k){const sig=(k||calc()).rows.map(([it,q])=>it.c+'-'+q).join('.');let o={};try{o=JSON.parse(localStorage.getItem('tch_ono')||'{}')}catch(e){}
+  if(o.sig!==sig||!o.no){const d=new Date(),z=x=>String(x).padStart(2,'0');o={sig,no:'Т-'+z(d.getDate())+z(d.getMonth()+1)+'-'+String(1000+Math.floor(Math.random()*9000))};localStorage.setItem('tch_ono',JSON.stringify(o))}
+  return o.no}
 function getForm(){const f={name:$('fName').value.trim(),tel:$('fTel').value.trim(),np:$('fNp').value.trim(),com:$('fCom').value.trim()};localStorage.setItem('tch_form',JSON.stringify(f));return f}
 async function copy(t){
   try{await navigator.clipboard.writeText(t);return true}catch(e){
@@ -568,7 +574,7 @@ async function copy(t){
     let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}
 }
 let sentTimer;
-function afterSend(){clearTimeout(sentTimer);sentTimer=setTimeout(()=>$('sent').classList.add('open'),1500)}
+function afterSend(){clearTimeout(sentTimer);$('sentNo').textContent=orderNo();sentTimer=setTimeout(()=>$('sent').classList.add('open'),1500)}
 
 /* ---- перегляд ---- */
 function view(c){
@@ -624,7 +630,7 @@ if(!WHATSAPP_PHONE)$('sWa').style.display='none';
 
 function refreshAll(){document.querySelectorAll('.card').forEach(el=>{const c=el.id.slice(1);el.querySelector('.ctl').innerHTML=ctrl(BY[c],1)});bar();drawCart()}
 
-fetch('catalog.json?v=43').then(r=>r.json()).then(d=>{
+fetch('catalog.json?v=47').then(r=>r.json()).then(d=>{
   DATA=d;SECT=d.sections;GROUPS=d.groups||[];GROUPS.forEach(g=>g[2].forEach(k=>GOF[k]=g));SECT.forEach(x=>SECTNAME[x[0]]=x[1]);const ord={};SECT.forEach((s,i)=>ord[s[0]]=i);d.items.sort((a,b)=>ord[a.s]-ord[b.s]);d.items.forEach(i=>BY[i.c]=i);
   for(const c in cart) if(!BY[c]) delete cart[c];save();
   chips();render();bar();
