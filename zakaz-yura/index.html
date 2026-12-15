@@ -192,7 +192,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
 .dtc{position:absolute;right:8px;top:8px;z-index:2}
 </style>
 <div class="ov" id="ovToc"><div class="sh"><div class="shh"><h2>Каталог</h2><button class="x" data-close aria-label="Закрыть">×</button></div><div class="lst" id="toc"></div></div></div>
-<div class="ov" id="ovS"><div class="sh"><div class="shh"><input class="srch" id="q" type="search" placeholder="Название или штрих-код" autocomplete="off"><button class="x" data-close aria-label="Закрыть">×</button></div><div class="lst" id="res"><div class="hint">Введите часть названия или цифры штрих-кода.</div></div></div></div>
+<div class="ov" id="ovS"><div class="sh"><div class="shh"><input class="srch" id="q" type="search" placeholder="Что ищете? Например: салфетка" autocomplete="off"><button class="x" data-close aria-label="Закрыть">×</button></div><div class="lst" id="res"><div class="hint">Пишите как удобно: «салфетка», «серветка», «napkin», «salfetka» — можно с ошибками. Или цифры штрих-кода.</div></div></div></div>
 <div class="ov" id="ovD"><div class="dt" id="dt2"></div></div>
 
 
@@ -237,6 +237,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
 .gate .err{color:#ffd1cc;min-height:20px;font-weight:700}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#101a2e;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+#ovS .sh{width:min(1100px,100%)}#res{padding:0 10px 20px}#res .hint{padding:10px 2px}#res .gr{align-content:start}#resm{display:block;width:100%;min-height:48px;margin-top:12px;background:var(--brand2);color:var(--brand)}#resm[hidden]{display:none}
 </style>
 <div class="ov" id="ovC"><div class="sh"><div class="shh"><h2>Корзина</h2><button class="x" data-close aria-label="Закрыть">×</button></div>
 <div class="lst"><div class="cl" id="cl"></div>
@@ -257,6 +258,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
 <p>Введите код доступа, который вам дал менеджер.</p>
 <input id="gc" inputmode="numeric" autocomplete="one-time-code" aria-label="Код доступа" required><div class="err" id="ge"></div><button type="submit">Войти</button></form></div>
 <div class="toast" id="toast"></div>
+<script src="../zakaz-opt/search.js?v=1"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -431,7 +433,7 @@ $('toc').addEventListener('click',e=>{const t=e.target.closest('.tg');if(t){cons
   const pi=pages.findIndex(p=>isUnder(p.g,g));if(pi>=0){close();goSec(pi)}});
 
 function open(id){$(id).classList.add('on');if(id==='ovS')setTimeout(()=>$('q').focus(),50);if(id==='ovToc'){const c=document.querySelector('.tn.cur');if(c)c.scrollIntoView({block:'center'})}}
-function close(){document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'))}
+function close(){if($('ovD').classList.contains('on')&&$('ovS').classList.contains('on')){$('ovD').classList.remove('on');return}document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'))}
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))close()}));
 $('bToc').onclick=()=>{OPEN=new Set();const p=pages[cur];if(p&&p.g>=0){let g=G[p.g].p;while(g>=0){OPEN.add(g);g=G[g].p}}renderToc();open('ovToc')};
 $('bSearch').onclick=()=>open('ovS');
@@ -440,25 +442,29 @@ function pmShow(on){const b=$('bPrice'),m=$('pm');if(on){m.style.left=b.offsetLe
 $('bPrice').onclick=e=>{e.stopPropagation();pmShow($('pm').hidden)};
 document.addEventListener('click',e=>{if(!$('pm').hidden&&!e.target.closest('#pm'))pmShow(false)});
 $('seg').addEventListener('click',e=>{const b=e.target.closest('.sg');if(!b)return;pmShow(false);if(b.dataset.k===pk)return;pk=b.dataset.k;try{localStorage.setItem('price_cat',pk)}catch(e){}
-  renderSeg();const y=sc.scrollTop;build(null);sc.scrollTop=y;$('q').dispatchEvent(new Event('input'));if(typeof renderCart==='function'&&$('ovC').classList.contains('on'))renderCart()});
+  renderSeg();const y=sc.scrollTop;build(null);sc.scrollTop=y;runS();if(typeof renderCart==='function'&&$('ovC').classList.contains('on'))renderCart()});
 $('flt').addEventListener('click',e=>{const b=e.target.closest('.fc[data-m]');if(!b)return;setMode(b.dataset.m===mode?'all':b.dataset.m)});
 document.addEventListener('keydown',e=>{if($('ovS').classList.contains('on')&&e.key!=='Escape')return;
   if(e.key==='Escape')close()});
 
-$('q').addEventListener('input',()=>{
-  const q=$('q').value.trim().toLowerCase();
-  if(q.length<2){$('res').innerHTML='<div class="hint">Введите часть названия или цифры штрих-кода.</div>';return}
-  const w=q.split(/\s+/);
-  const r=I.filter(i=>{const s=(i.n+' '+(i.b||'')).toLowerCase();return w.every(x=>s.includes(x))});
-  $('res').innerHTML=r.length?r.slice(0,60).map(i=>`<button class="rs${i.x?' out':''}" data-i="${i.id}"><span class="pr">${money(P(i))}${pe(i)}</span><b>${esc(i.n)}</b><span>${esc(pathOf(i.g).join(' › '))}${i.b?' · '+esc(i.b):''}${i.x?' · нет в наличии':''}${i.a?' · акция: '+esc(i.a.join('; ')):''}</span></button>`).join('')+(r.length>60?`<div class="hint">Показаны 60 из ${r.length}. Уточните запрос.</div>`:''):'<div class="hint">Ничего не найдено.</div>';
-});
-$('res').addEventListener('click',e=>{const b=e.target.closest('.rs');if(!b)return;const id=+b.dataset.i;
-  let pi=pages.findIndex(p=>p.its.some(i=>i.id===id));
-  if(pi<0&&mode!=='all'){setMode('all',id)}
-  close();goItem(id);
-  setTimeout(()=>{const c=sc.querySelector(`.c[data-i="${id}"]`);if(c){c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),3300)}},120)});
+// ===== поиск с фотографиями: карточки как в каталоге, фото подгружаются по мере прокрутки =====
+let SR=[],SN=0,SQ='',ioS=null;
+const HINT='Пишите как удобно: «салфетка», «серветка», «napkin», «salfetka» — по-русски, по-украински, по-английски, можно с ошибками. Или цифры штрих-кода.';
+function moreS(){const g=$('resg');if(!g||SN>=SR.length)return;const part=SR.slice(SN,SN+40);SN+=part.length;
+  g.insertAdjacentHTML('beforeend',part.map(card).join(''));
+  [...g.children].slice(-part.length).forEach(c=>ioS.observe(c));const e=$('resm');e.hidden=SN>=SR.length}
+function runS(){const q=$('q').value.trim();if(q.length<2){SR=[];SQ='';$('res').innerHTML='<div class="hint">'+HINT+'</div>';return}
+  if(!I.length||!window.SS)return;const key=q+'|'+pk;if(key===SQ)return;SQ=key;
+  const F=SS.find(I,q,g=>pathOf(g).slice(1).join(' '));SR=F.r;SN=0;if(ioS)ioS.disconnect();
+  if(!SR.length){$('res').innerHTML='<div class="hint">Ничего не найдено. Попробуйте одно короткое слово, например «гель».</div>';return}
+  $('res').innerHTML=`<div class="hint">${F.soft?'Точно такого нет — вот похожие товары':'Найдено'}: <b>${F.n}</b>${SR.length>F.n?', ниже — похожие товары':''}</div><div class="gr" id="resg"></div><button class="tb" id="resm" hidden>Показать ещё</button>`;
+  ioS=new IntersectionObserver(es=>{let a=false;es.forEach(en=>{if(!en.isIntersecting)return;if(en.target.id==='resm'){a=true;return}need(I[+en.target.dataset.i].f);ioS.unobserve(en.target)});fill();if(a)moreS()},{root:$('res'),rootMargin:'500px 0px'});
+  moreS();ioS.observe($('resm'));$('res').scrollTop=0}
+let qt;$('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(runS,150)});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(qt);runS();$('q').blur()}});
+$('res').addEventListener('click',e=>{if(e.target.closest('#resm'))moreS();else onCard(e)});
 
-sc.addEventListener('click',e=>{if(e.target.closest('.showall')){setMode('all');return}const c=e.target.closest('.c');if(!c)return;const i=I[+c.dataset.i];
+sc.addEventListener('click',onCard);function onCard(e){if(e.target.closest('.showall')){setMode('all');return}const c=e.target.closest('.c');if(!c)return;const i=I[+c.dataset.i];
   const ab=e.target.closest('[data-a]'),act=ab?ab.dataset.a:'o';
   if(act==='1'||act==='-1'){const q=Math.max(0,(C[kf(i)]||0)+(+act));setQ(i,q);if(act==='1'&&q===1)toast('Добавлено в корзину');return}
   $('dt2').innerHTML=`<button class="x dtc" data-close aria-label="Закрыть">×</button>${ph(i,true)}<div class="dtx"><h3>${esc(i.n)}</h3>
@@ -470,7 +476,7 @@ sc.addEventListener('click',e=>{if(e.target.closest('.showall')){setMode('all');
   <button class="tb addb" id="bAdd" data-i="${i.id}">${C[kf(i)]?'Изменить в корзине':'Добавить в корзину'}</button>
   <div class="kv"><span>Папка</span><b>${esc(pathOf(i.g).join(' › '))}</b></div></div>`;
   need(i.f);fill();open('ovD');
-  if(act==='n')setTimeout(()=>{const q=$('qv');if(q){q.focus();q.select()}},80)});
+  if(act==='n')setTimeout(()=>{const q=$('qv');if(q){q.focus();q.select()}},80)}
 $('dt2').addEventListener('click',e=>{const s=e.target.closest('[data-q]');if(s){const q=$('qv');q.value=Math.max(0,(parseInt(q.value)||0)+(+s.dataset.q));return}
   const a=e.target.closest('#bAdd');if(a){const i=I[+a.dataset.i];setQ(i,parseInt($('qv').value)||0);close();toast(C[kf(i)]?`В корзине: ${C[kf(i)]} шт`:'Убрано из корзины')}});
 

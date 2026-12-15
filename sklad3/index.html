@@ -162,11 +162,13 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
 :root[data-theme=dark] .pa{background:#3a1814;color:#ffb3a8}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pa{background:#3a1814;color:#ffb3a8}}
 .dtc{position:absolute;right:8px;top:8px;z-index:2}
+#ovS .sh{width:min(1100px,100%)}#res{padding:0 10px 20px}#res .hint{padding:10px 2px}#res .gr{align-content:start}#resm{display:block;width:100%;min-height:48px;margin-top:12px;background:var(--brand2);color:var(--brand)}#resm[hidden]{display:none}
 </style>
 <div class="ov" id="ovToc"><div class="sh"><div class="shh"><h2>Каталог</h2><button class="x" data-close aria-label="Закрыть">×</button></div><div class="lst" id="toc"></div></div></div>
-<div class="ov" id="ovS"><div class="sh"><div class="shh"><input class="srch" id="q" type="search" placeholder="Название или штрих-код" autocomplete="off"><button class="x" data-close aria-label="Закрыть">×</button></div><div class="lst" id="res"><div class="hint">Введите часть названия или цифры штрих-кода.</div></div></div></div>
+<div class="ov" id="ovS"><div class="sh"><div class="shh"><input class="srch" id="q" type="search" placeholder="Что ищете? Например: салфетка" autocomplete="off"><button class="x" data-close aria-label="Закрыть">×</button></div><div class="lst" id="res"><div class="hint">Пишите как удобно: «салфетка», «серветка», «napkin», «salfetka» — можно с ошибками. Или цифры штрих-кода.</div></div></div></div>
 <div class="ov" id="ovD"><div class="dt" id="dt2"></div></div>
 
+<script src="../zakaz-opt/search.js?v=1"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -296,7 +298,7 @@ $('toc').addEventListener('click',e=>{const t=e.target.closest('.tg');if(t){cons
   const pi=pages.findIndex(p=>isUnder(p.g,g));if(pi>=0){close();goSec(pi)}});
 
 function open(id){$(id).classList.add('on');if(id==='ovS')setTimeout(()=>$('q').focus(),50);if(id==='ovToc'){const c=document.querySelector('.tn.cur');if(c)c.scrollIntoView({block:'center'})}}
-function close(){document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'))}
+function close(){if($('ovD').classList.contains('on')&&$('ovS').classList.contains('on')){$('ovD').classList.remove('on');return}document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'))}
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))close()}));
 $('bToc').onclick=()=>{OPEN=new Set();const p=pages[cur];if(p&&p.g>=0){let g=G[p.g].p;while(g>=0){OPEN.add(g);g=G[g].p}}renderToc();open('ovToc')};
 $('bSearch').onclick=()=>open('ovS');
@@ -305,25 +307,29 @@ function pmShow(on){const b=$('bPrice'),m=$('pm');if(on){m.style.left=b.offsetLe
 $('bPrice').onclick=e=>{e.stopPropagation();pmShow($('pm').hidden)};
 document.addEventListener('click',e=>{if(!$('pm').hidden&&!e.target.closest('#pm'))pmShow(false)});
 $('seg').addEventListener('click',e=>{const b=e.target.closest('.sg');if(!b)return;pmShow(false);if(b.dataset.k===pk)return;pk=b.dataset.k;try{localStorage.setItem('price_cat',pk)}catch(e){}
-  renderSeg();const y=sc.scrollTop;build(null);sc.scrollTop=y;$('q').dispatchEvent(new Event('input'))});
+  renderSeg();const y=sc.scrollTop;build(null);sc.scrollTop=y;runS()});
 $('flt').addEventListener('click',e=>{const b=e.target.closest('.fc[data-m]');if(!b)return;setMode(b.dataset.m===mode?'all':b.dataset.m)});
 document.addEventListener('keydown',e=>{if($('ovS').classList.contains('on')&&e.key!=='Escape')return;
   if(e.key==='Escape'){close();pmShow(false)}});
 
-$('q').addEventListener('input',()=>{
-  const q=$('q').value.trim().toLowerCase();
-  if(q.length<2){$('res').innerHTML='<div class="hint">Введите часть названия или цифры штрих-кода.</div>';return}
-  const w=q.split(/\s+/);
-  const r=I.filter(i=>{const s=(i.n+' '+(i.b||'')).toLowerCase();return w.every(x=>s.includes(x))});
-  $('res').innerHTML=r.length?r.slice(0,60).map(i=>`<button class="rs${i.x?' out':''}" data-i="${i.id}"><span class="pr">${money(P(i))}${pe(i)}</span><b>${esc(i.n)}</b><span>${esc(pathOf(i.g).join(' › '))}${i.b?' · '+esc(i.b):''}${i.x?' · нет в наличии':''}${i.a?' · акция: '+esc(i.a.join('; ')):''}</span></button>`).join('')+(r.length>60?`<div class="hint">Показаны 60 из ${r.length}. Уточните запрос.</div>`:''):'<div class="hint">Ничего не найдено.</div>';
-});
-$('res').addEventListener('click',e=>{const b=e.target.closest('.rs');if(!b)return;const id=+b.dataset.i;
-  let pi=pages.findIndex(p=>p.its.some(i=>i.id===id));
-  if(pi<0&&mode!=='all'){setMode('all',id)}
-  close();goItem(id);
-  setTimeout(()=>{const c=sc.querySelector(`.c[data-i="${id}"]`);if(c){c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),3300)}},120)});
+// ===== поиск с фотографиями: карточки как в каталоге, фото подгружаются по мере прокрутки =====
+let SR=[],SN=0,SQ='',ioS=null;
+const HINT='Пишите как удобно: «салфетка», «серветка», «napkin», «salfetka» — по-русски, по-украински, по-английски, можно с ошибками. Или цифры штрих-кода.';
+function moreS(){const g=$('resg');if(!g||SN>=SR.length)return;const part=SR.slice(SN,SN+40);SN+=part.length;
+  g.insertAdjacentHTML('beforeend',part.map(card).join(''));
+  [...g.children].slice(-part.length).forEach(c=>ioS.observe(c));const e=$('resm');e.hidden=SN>=SR.length}
+function runS(){const q=$('q').value.trim();if(q.length<2){SR=[];SQ='';$('res').innerHTML='<div class="hint">'+HINT+'</div>';return}
+  if(!I.length||!window.SS)return;const key=q+'|'+pk;if(key===SQ)return;SQ=key;
+  const F=SS.find(I,q,g=>pathOf(g).join(' '));SR=F.r;SN=0;if(ioS)ioS.disconnect();
+  if(!SR.length){$('res').innerHTML='<div class="hint">Ничего не найдено. Попробуйте одно короткое слово, например «гель».</div>';return}
+  $('res').innerHTML=`<div class="hint">${F.soft?'Точно такого нет — вот похожие товары':'Найдено'}: <b>${F.n}</b>${SR.length>F.n?', ниже — похожие товары':''}</div><div class="gr" id="resg"></div><button class="tb" id="resm" hidden>Показать ещё</button>`;
+  ioS=new IntersectionObserver(es=>{let a=false;es.forEach(en=>{if(!en.isIntersecting)return;if(en.target.id==='resm'){a=true;return}need(I[+en.target.dataset.i].f);ioS.unobserve(en.target)});fill();if(a)moreS()},{root:$('res'),rootMargin:'500px 0px'});
+  moreS();ioS.observe($('resm'));$('res').scrollTop=0}
+let qt;$('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(runS,150)});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(qt);runS();$('q').blur()}});
+$('res').addEventListener('click',e=>{if(e.target.closest('#resm'))moreS();else onCard(e)});
 
-sc.addEventListener('click',e=>{if(e.target.closest('.showall')){setMode('all');return}const c=e.target.closest('.c');if(!c)return;const i=I[+c.dataset.i];
+sc.addEventListener('click',onCard);function onCard(e){if(e.target.closest('.showall')){setMode('all');return}const c=e.target.closest('.c');if(!c)return;const i=I[+c.dataset.i];
   $('dt2').innerHTML=`<button class="x dtc" data-close aria-label="Закрыть">×</button>${ph(i,true)}<div class="dtx"><h3>${esc(i.n)}</h3>
   ${i.a?i.a.map(a=>{const x=mech(a);return `<div class="pa">Акция ${esc(x.m)}${x.c?` — на товары: ${esc(x.c)}`:''}</div>`}).join(''):''}
   <div class="kv" style="margin-top:8px"><span>Цена${PC?' '+esc(pcName()):''}</span><b class="pr">${money(P(i))}</b></div>
@@ -332,7 +338,7 @@ sc.addEventListener('click',e=>{if(e.target.closest('.showall')){setMode('all');
   <div class="kv"><span>Штрих-код</span><b>${esc(i.b||'—')}</b></div>
   <div class="kv"><span>Наличие</span><b>${i.x?'Нет в наличии':'В наличии'}${i.nw?' · поступление на склад':''}${i.en?' · закончился':''}</b></div>
   <div class="kv"><span>Папка</span><b>${esc(pathOf(i.g).join(' › '))}</b></div></div>`;
-  need(i.f);fill();open('ovD')});
+  need(i.f);fill();open('ovD')}
 
 let rt;const _ro=(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!I.length)return;const oc=cols,orr=rows;layout();
   if(oc!==cols||orr!==rows){const p=pages[cur];build(p&&p.its[0]?p.its[0].id:null)}else go(cur,true)},150)});
