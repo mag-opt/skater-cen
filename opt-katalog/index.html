@@ -71,6 +71,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
     <div class="ttl" id="ttl"><span id="wh">Опт</span><small id="dt"></small></div>
     <button class="tb" id="bPrice" hidden aria-haspopup="true" aria-expanded="false"><b id="pcN">БАЗА</b> ▾</button>
     <button class="tb sbox" id="bSearch" aria-label="Поиск">🔍 Поиск товара</button>
+    <button class="tb cartb" id="bCart"><svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 2h3.2l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h9.6a1.5 1.5 0 0 0 1.5-1.1L22 6H5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 7h15l-1.8 6.6H7.4z" fill="#FFC83D"/><circle cx="9" cy="20" r="1.9" fill="currentColor"/><circle cx="18" cy="20" r="1.9" fill="currentColor"/></svg>Корзина <b id="cc"></b></button>
   </div>
   <div class="pm" id="pm" hidden><div class="seg" id="seg" role="radiogroup" aria-label="Цена"></div></div>
   <div class="flt" id="flt" role="tablist" aria-label="Что показывать">
@@ -95,7 +96,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
 .sh2 small:empty{display:none}
 .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,calc(50% - 5px)),1fr));gap:10px}
 .gr .ph{flex:none;aspect-ratio:1/1;min-height:0}
-.gr .tx{padding:8px 10px 10px}
+.gr .tx{padding:8px 10px 2px}
 .gr .nm{font-size:13px;line-height:1.25;-webkit-line-clamp:2;color:var(--ink);font-weight:600}
 .gr .ft{flex-wrap:wrap;justify-content:flex-start;align-items:baseline;column-gap:6px;row-gap:1px;margin-top:4px}
 .gr .pr{font-size:16px;flex:none}
@@ -125,6 +126,16 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
 @keyframes fl{50%{box-shadow:0 0 0 4px #ffb703}}
 .sec{grid-column:1/-1;display:none}
 .empty{flex:0 0 100%;display:grid;place-items:center;color:var(--mute);padding:20px;text-align:center}
+.hit{cursor:pointer;display:flex;flex-direction:column;flex:1}
+.qc{display:flex;gap:6px;padding:6px 8px 8px}
+.qadd{flex:1;min-height:48px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:800;font-size:16px}
+.qm,.qp{min-width:48px;min-height:48px;border:0;border-radius:12px;background:var(--brand2);color:var(--brand);font-size:26px;font-weight:800;line-height:1}
+.qp{background:var(--brand);color:#fff}
+.qn{flex:1;min-height:48px;border:2px solid #12a150;border-radius:12px;background:transparent;color:var(--ink);font-weight:800;font-size:17px;white-space:nowrap}
+.c.inc{border-color:#12a150;box-shadow:0 0 0 1px #12a150}
+.cbar{flex:1;min-height:54px;border:0;border-radius:14px;background:var(--brand2);color:var(--mute);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 14px}
+.cbar.on{background:#12a150;color:#fff;justify-content:space-between;font-size:16px}
+.cbar.on span{font-weight:800}
 </style>
 <main class="sc" id="sc" tabindex="0"><div class="empty">Загрузка…</div></main>
 
@@ -138,6 +149,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
 </style>
 
 
+<footer class="bot"><button class="cbar" id="cbar"><svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 2h3.2l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h9.6a1.5 1.5 0 0 0 1.5-1.1L22 6H5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 7h15l-1.8 6.6H7.4z" fill="#FFC83D"/><circle cx="9" cy="20" r="1.9" fill="currentColor"/><circle cx="18" cy="20" r="1.9" fill="currentColor"/></svg>Корзина пуста — нажмите «В корзину» на товаре</button></footer>
 <style>
 .ov{position:fixed;inset:0;background:rgba(5,10,25,.5);display:none;z-index:10}
 .ov.on{display:block}
@@ -179,7 +191,60 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
 </style>
 <div class="ov" id="ovToc"><div class="sh"><div class="shh"><h2>Каталог</h2><button class="x" data-close aria-label="Закрыть">×</button></div><div class="lst" id="toc"></div></div></div>
 <div class="ov" id="ovS"><div class="sh"><div class="shh"><input class="srch" id="q" type="search" placeholder="Название или штрих-код" autocomplete="off"><button class="x" data-close aria-label="Закрыть">×</button></div><div class="lst" id="res"><div class="hint">Введите часть названия или цифры штрих-кода.</div></div></div></div>
+<style>
+.cico{width:22px;height:22px;flex:none;vertical-align:-5px;margin-right:6px}.qadd .cico{color:#FFC83D}.cartb{background:#FFC83D!important;color:#1b2559!important;display:inline-flex;align-items:center}.cartb .cico{color:#1b2559}.cartb b{background:#1b2559!important;color:#fff!important}.cbar .cico{width:26px;height:26px;color:currentColor}.cbar.on .cico{color:#fff}.sbox{min-width:88px}@media (max-width:380px){.cartb{padding:0 7px!important}.cartb .cico{margin-right:3px}}.cbar.on span{white-space:nowrap}.cbar.on b{font-size:15px;display:flex;align-items:center;text-align:left;line-height:1.2}
+.cartb b{background:#fff;color:var(--brand);border-radius:999px;padding:0 7px;margin-left:4px;font-size:13px}
+.cartb b:empty{display:none}
+.qb{position:absolute;right:6px;bottom:6px;width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(10,20,50,.3)}
+.qb svg{width:22px;height:22px}
+.qb b{position:absolute;right:-5px;top:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--hot);color:#fff;font-size:12px;font-weight:800;line-height:20px;text-align:center;border:2px solid var(--card)}
+.qb.on{background:#12a150}
+.c.out .qb{opacity:.6}
+
+.qrow{display:flex;align-items:center;gap:8px;margin-top:12px}
+.qbtn{min-width:48px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--brand2);color:var(--brand);font-size:24px;font-weight:800}
+.qin{width:96px;min-height:48px;text-align:center;font:inherit;font-size:20px;font-weight:800;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.qu{color:var(--mute)}
+.addb{display:block;width:100%;margin-top:10px;background:var(--brand);min-height:48px;font-size:16px}
+.cl{padding:0 12px}
+.ci{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ci b{font-size:14px;font-weight:600}
+.ci .cs{font-size:12px;color:var(--mute)}
+.ci .cq{display:flex;align-items:center;gap:6px}
+.ci .cq button{min-width:40px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--brand2);color:var(--brand);font-size:20px;font-weight:800}
+.ci .cq input{width:64px;min-height:40px;text-align:center;font:inherit;font-size:16px;font-weight:700;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.ci .sum{font-weight:800;white-space:nowrap;align-self:center}
+.cf{padding:12px;border-top:1px solid var(--line);display:grid;gap:8px}
+.cf input,.cf textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.tot{display:flex;justify-content:space-between;font-size:17px;font-weight:800}
+.sendb{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;font-weight:800;font-size:15px;text-decoration:none;border:0;color:#fff}
+.s-copy{background:var(--brand2);color:var(--brand)}.s-vb{background:#7360f2}.s-wa{background:#1fa855}.s-ml{background:#d93025}.s-x{background:#1d6f42}
+.snd2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.snd2 .sendb{flex-direction:column;line-height:1.15}.sendb small{font-size:12px;font-weight:600;opacity:.9}
+.sendh{font-weight:800;margin-top:4px}.sent{position:fixed;inset:0;z-index:35;background:rgba(5,10,25,.55);display:grid;place-items:center;padding:20px}.sent[hidden],.snd2[hidden]{display:none}.sent>div{width:min(380px,100%);background:var(--card);color:var(--ink);border-radius:16px;padding:18px;display:grid;gap:12px;text-align:center;border:2px solid #1fa855}.sent b{font-size:19px}.sent p{margin:0;color:var(--mute);font-size:14px}.s-ml{flex-direction:column;line-height:1.15}.s-tg{background:#229ed9}.s-ok{background:#1fa855}.cf input.bad{border-color:#d93025;box-shadow:0 0 0 2px #d9302533}
+.cmsg{font-size:13px;color:var(--mute);text-align:center;min-height:18px}
+.ctx{width:100%;min-height:120px;font-size:13px}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#101a2e;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.dt .ph{aspect-ratio:auto;height:min(34vh,280px);flex:none;min-height:0}
+@media(max-width:480px){#bSearch{font-size:0;min-width:44px;padding:0 10px}#bSearch::before{content:'🔍 Поиск';font-size:13px}}
+</style>
+<div class="ov" id="ovC"><div class="sh"><div class="shh"><h2>Корзина</h2><button class="x" data-close aria-label="Закрыть">×</button></div>
+<div class="lst"><div class="cl" id="cl"></div>
+<div class="cf" id="cform">
+<div class="tot"><span id="cn"></span><span id="ct"></span></div>
+<input id="oName" placeholder="Фамилия клиента *" autocomplete="family-name" required>
+<input id="oPhone" type="hidden">
+<textarea id="oNote" placeholder="Комментарий к заказу (необязательно)" rows="2"></textarea>
+<div class="sendh">Отправить заказ в WhatsApp — выберите менеджера:</div>
+<a class="sendb s-vb snd" id="bVb1" href="#" target="_blank" rel="noopener" style="display:none">Отправить в Viber</a>
+<div class="snd2"><a class="sendb s-wa snd" id="bWa" href="#" target="_blank" rel="noopener" style="min-height:58px;font-size:16px">WhatsApp<small>Екатерина</small></a><a class="sendb s-wa snd" id="bWa2" href="#" target="_blank" rel="noopener" style="min-height:58px;font-size:16px">WhatsApp<small>Вера</small></a></div>
+<div class="snd2" hidden><a class="sendb s-vb" id="oldVb1" href="#" target="_blank" rel="noopener">Viber<small>095 928 59 53</small></a><a class="sendb s-vb" id="oldVb2" href="#" target="_blank" rel="noopener">Viber<small>067 921 57 31</small></a></div>
+<div class="cmsg" id="cmsg" style="font-size:15px;color:var(--ink)">Нажмите кнопку менеджера. Если телефон спросит «Открыть ссылку?» — нажмите <b>«Открыть»</b>. Откроется WhatsApp с готовым заказом — там нажмите <b>«Отправить»</b>.</div>
+<div class="sent" id="sent" hidden><div><b>Заказ отправлен?</b><p>Если вы отправили заказ в WhatsApp, корзину можно очистить.</p><div class="snd2"><button class="sendb s-ok" id="bSentY">Да, очистить</button><button class="sendb s-copy" id="bSentN">Нет, не очищать</button></div></div></div>
+<button class="tb" id="bClr" style="background:var(--brand2);color:var(--brand)">Очистить корзину</button>
+</div></div></div></div>
 <div class="ov" id="ovD"><div class="dt" id="dt2"></div></div>
+<div class="toast" id="toast"></div>
 
 <script>
 {
@@ -205,6 +270,8 @@ function deal(i){if(!i.a)return [];const out=[],p=P(i);
 const pe=(i,g)=>deal(i).map(x=>`<small class="pe" title="${esc(x.t)}">${num(x.v)}${g?' грн':''}</small>`).join('');
 function renderSeg(){$('pcN').textContent=pcName();$('seg').innerHTML=PC.map(c=>`<button class="sg" role="radio" data-k="${esc(c.k)}" aria-checked="${c.k===pk}">${esc(c.n)}</button>`).join('')}
 const conds=i=>(i.a||[]).map(mech).filter(x=>x.c).map(x=>x.m+' · '+x.c).join('; ');
+const CK='optk_cart_v1';let C={};try{C=JSON.parse(localStorage.getItem(CK)||'{}')||{}}catch(e){C={}}
+const kf=i=>(i.b||i.n)+'@'+G[top(i.g)].n;let KI={};
 let G=[],I=[],pages=[],secFirst={},mode='all',cmp=null,cur=0,per=6,cols=2,rows=3;
 const PH={},PL={};
 function need(c){if(!c||PH[c]||PL[c])return;PL[c]=1;
@@ -213,6 +280,34 @@ function fill(){document.querySelectorAll('img[data-b]:not([src])').forEach(m=>{
 function needPages(pi){for(let k=pi-1;k<=pi+2;k++){const p=pages[k];if(p)p.its.forEach(i=>need(i.f))}fill()}
 try{const m=localStorage.getItem('cat_mode');if(['all','promo','new','end','up','dn'].includes(m))mode=m}catch(e){}
 
+function setQ(i,q){const k=kf(i);if(q>0)C[k]=q;else delete C[k];try{localStorage.setItem(CK,JSON.stringify(C))}catch(e){}
+  document.querySelectorAll('.c[data-i="'+i.id+'"]').forEach(c=>{c.classList.toggle('inc',!!C[k]);const b=c.querySelector('.qc');if(b)b.innerHTML=qc(i)});updC()}
+function cartItems(){return Object.keys(C).map(k=>({i:KI[k],q:C[k]})).filter(x=>x.i)}
+const fmt=n=>n.toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2});
+function updC(){const it=cartItems();$('cc').textContent=it.length||'';const b=$('cbar');if(b){b.classList.toggle('on',it.length>0);const pcs=it.reduce((s,x)=>s+x.q,0);b.innerHTML=it.length?`<b>${CI}${pcs} шт · ${it.length} поз.</b><span>Отправить заказ ›</span>`:CI+'Корзина пуста — нажмите «В корзину» на товаре'}return it}
+function todayStr(){const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()}
+function orderText(app){const B=s=>app==='wa'?'*'+s+'*':app==='tg'?'**'+s+'**':s;const it=cartItems();let sum=0;
+  const lines=it.map((x,n)=>{const s=P(x.i)*x.q;sum+=s;const I=s=>app==='wa'?'_'+s+'_':app==='tg'?'__'+s+'__':s;const nmx=app?x.i.n.replace(/\*/g,'∗').replace(/[_~`]/g,' ').replace(/\s{2,}/g,' ').trim():x.i.n;return `${n+1}. ${B((x.i.b||'без штрих-кода')+' — '+x.q+' шт')}\n${I(nmx)} · ${G[top(x.i.g)].n}`});
+  const nm=$('oName').value.trim(),ph='',nt=$('oNote').value.trim();
+  return `ЗАКАЗ от ${todayStr()}\n${nm?'Клиент: '+nm+'\n':''}Цены: ${pcName()||'БАЗА'}\nПозиций: ${it.length}\n\n${lines.join('\n\n')}${nt?'\n\n\nКомментарий: '+nt:''}`}
+function renderCart(){const it=updC();
+  if(!it.length){$('cl').innerHTML='<div class="hint">Корзина пуста. Нажмите «+ В корзину» на товаре.</div>';$('cform').hidden=true;return}
+  $('cform').hidden=false;let sum=0;
+  $('cl').innerHTML=it.map(x=>{const s=P(x.i)*x.q;sum+=s;return `<div class="ci" data-i="${x.i.id}"><div><b>${esc(x.i.n)}</b><div class="cs">${money(P(x.i))} за шт · ${esc(G[top(x.i.g)].n)}</div></div><div class="sum">${fmt(s)} грн</div>
+  <div class="cq"><button data-d="-1" aria-label="Меньше">−</button><input type="number" min="0" inputmode="numeric" value="${x.q}" aria-label="Количество"><button data-d="1" aria-label="Больше">+</button></div></div>`}).join('');
+  $('cn').textContent=it.reduce((s,x)=>s+x.q,0)+' шт, '+it.length+' поз.';$('ct').textContent=fmt(sum)+' грн';links()}
+const MAIL='4950810@gmail.com',MGR=['380504950810'];
+function links(){const t=orderText(),e=encodeURIComponent(t),nm=$('oName').value.trim();
+  const _m='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(MAIL)+'&su='+encodeURIComponent('Заказ от '+todayStr()+(nm?' — '+nm:''))+'&body='+e;
+  MGR.forEach((n,k)=>{$('bVb'+(k+1)).href='viber://chat?number=%2B'+n+'&draft='+e});
+  const wt=encodeURIComponent(orderText('wa'));$('bWa').href='https://wa.me/380679215731?text='+wt;$('bWa2').href='https://wa.me/380967540191?text='+wt}
+document.addEventListener('click',e=>{const a=e.target.closest('.snd');if(!a)return;
+  const miss=['oName'].filter(k=>!$(k).value.trim());$('oName').classList.toggle('bad',miss.length>0);
+  if(miss.length){e.preventDefault();$(miss[0]).focus();$('cmsg').textContent='Укажите фамилию клиента.';toast('Укажите фамилию');return}
+  links();try{navigator.clipboard.writeText(orderText(a.id==='bTg'?'tg':a.id.indexOf('bWa')===0?'wa':'')).catch(()=>{})}catch(_){}
+  $('cmsg').textContent=a.id==='bTg'?'Telegram не вписывает текст сам: в чате зажмите поле сообщения, нажмите «Вставить» и «Отправить» — заказ уже скопирован.':a.id==='bMail'?'Если почта не открылась, напишите на 4950810@gmail.com и вставьте заказ (он уже скопирован) — или отправьте в Viber.':'Если текст заказа не появился в сообщении, нажмите там «Вставить»: заказ уже скопирован.';
+  clearTimeout(links.t);links.t=setTimeout(()=>{$('sent').hidden=false},1500)},true);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)}
 const sc=$('sc');
 function top(g){while(G[g].p>=0)g=G[g].p;return g}
 function pathOf(g){const a=[];while(g>=0){a.unshift(G[g].n);g=G[g].p}return a}
@@ -263,9 +358,9 @@ function ph(i,big){
   let bg=i.g;while(G[bg].p>=0&&G[G[bg].p].p>=0)bg=G[bg].p;const brand=G[bg].n;
   return `<div class="ph">${i.f?`<img alt="" data-c="${i.f}" data-b="${esc(i.b)}"${PH[i.f]&&PH[i.f][i.b]?` src="${PH[i.f][i.b]}"`:''}>`:`<i>${esc(brand)}</i>`}${i.a&&!big?`<div class="bd">${i.a.map(a=>{const x=mech(a);return `<span class="bw"><em>${esc(x.m)}</em>${x.c?`<small>${esc(x.c)}</small>`:''}</span>`}).join('')}</div>`:''}${i.x&&!big?'<span class="oos">Нет в наличии</span>':''}${i.nw&&!big?'<span class="bnew">Поступление</span>':''}${i.en&&!big?'<span class="bend">Закончился</span>':''}</div>`;
 }
-function card(i){
-  return `<button class="c${i.x?' out':''}" data-i="${i.id}">${ph(i)}<div class="tx"><div class="nm">${esc(i.n)}</div><div class="ft"><span class="pr">${money(P(i))}</span>${oldTag(i)}${pe(i,1)}<span class="bc">${esc(i.b||'')}</span></div></div></button>`;
-}
+const CI='<svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 2h3.2l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h9.6a1.5 1.5 0 0 0 1.5-1.1L22 6H5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 7h15l-1.8 6.6H7.4z" fill="#FFC83D"/><circle cx="9" cy="20" r="1.9" fill="currentColor"/><circle cx="18" cy="20" r="1.9" fill="currentColor"/></svg>';
+function qc(i){const q=C[kf(i)]||0;return q?`<button class="qm" data-a="-1" aria-label="Меньше">−</button><button class="qn" data-a="n" aria-label="Изменить количество">${q} шт</button><button class="qp" data-a="1" aria-label="Больше">+</button>`:`<button class="qadd" data-a="1">${CI}В корзину</button>`}
+function card(i){return `<div class="c${i.x?' out':''}${C[kf(i)]?' inc':''}" data-i="${i.id}"><div class="hit" data-a="o">${ph(i)}<div class="tx"><div class="nm">${esc(i.n)}</div><div class="ft"><span class="pr">${money(P(i))}</span>${oldTag(i)}${pe(i,1)}<span class="bc">${esc(i.b||'')}</span></div></div></div><div class="qc">${qc(i)}</div></div>`}
 function go_old(pi,instant){
   pi=Math.max(0,Math.min(pages.length-1,pi));
   sc.scrollTo({left:pi*sc.clientWidth,behavior:instant?'auto':'smooth'});
@@ -326,8 +421,9 @@ $('bSearch').onclick=()=>open('ovS');
 function pmShow(on){const b=$('bPrice'),m=$('pm');if(on){m.style.left=b.offsetLeft+'px';m.style.right='auto';m.style.top=(b.offsetTop+b.offsetHeight+4)+'px'}$('pm').hidden=!on;$('bPrice').setAttribute('aria-expanded',on)}
 $('bPrice').onclick=e=>{e.stopPropagation();pmShow($('pm').hidden)};
 document.addEventListener('click',e=>{if(!$('pm').hidden&&!e.target.closest('#pm'))pmShow(false)});
+$('cbar').onclick=()=>{renderCart();open('ovC')};
 $('seg').addEventListener('click',e=>{const b=e.target.closest('.sg');if(!b)return;pmShow(false);if(b.dataset.k===pk)return;pk=b.dataset.k;try{localStorage.setItem('price_cat',pk)}catch(e){}counts();
-  renderSeg();const y=sc.scrollTop;build(null);sc.scrollTop=y;$('q').dispatchEvent(new Event('input'))});
+  renderSeg();const y=sc.scrollTop;build(null);sc.scrollTop=y;$('q').dispatchEvent(new Event('input'));if($('ovC').classList.contains('on'))renderCart()});
 $('flt').addEventListener('click',e=>{const b=e.target.closest('.fc[data-m]');if(!b)return;setMode(b.dataset.m===mode?'all':b.dataset.m)});
 $('flt2').addEventListener('click',e=>{const b=e.target.closest('.fc[data-m]');if(!b)return;setMode(b.dataset.m===mode?'all':b.dataset.m)});
 document.addEventListener('keydown',e=>{if($('ovS').classList.contains('on')&&e.key!=='Escape')return;
@@ -347,20 +443,36 @@ $('res').addEventListener('click',e=>{const b=e.target.closest('.rs');if(!b)retu
   setTimeout(()=>{const c=sc.querySelector(`.c[data-i="${id}"]`);if(c){c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),3300)}},120)});
 
 sc.addEventListener('click',e=>{if(e.target.closest('.showall')){setMode('all');return}const c=e.target.closest('.c');if(!c)return;const i=I[+c.dataset.i];
+  const ab=e.target.closest('[data-a]'),act=ab?ab.dataset.a:'o';
+  if(act==='1'||act==='-1'){const q=Math.max(0,(C[kf(i)]||0)+(+act));setQ(i,q);if(act==='1'&&q===1)toast('Добавлено в корзину');return}
   $('dt2').innerHTML=`<button class="x dtc" data-close aria-label="Закрыть">×</button>${ph(i,true)}<div class="dtx"><h3>${esc(i.n)}</h3>
   ${i.a?i.a.map(a=>{const x=mech(a);return `<div class="pa">Акция ${esc(x.m)}${x.c?` — на товары: ${esc(x.c)}`:''}</div>`}).join(''):''}
   <div class="kv" style="margin-top:8px"><span>Цена${PC?' '+esc(pcName()):''}</span><b class="pr">${money(P(i))}</b></div>
   ${deal(i).map(x=>`<div class="kv"><span>${esc(x.t)}</span><b style="font-weight:600">${money(x.v)}</b></div>`).join('')}
-  <div class="kv"><span>Штрих-код</span><b>${esc(i.b||'—')}</b></div>
+  <div class="qrow"><button class="qbtn" data-q="-1" aria-label="Меньше">−</button><input class="qin" id="qv" type="number" min="0" step="1" inputmode="numeric" value="${C[kf(i)]||''}" placeholder="0" aria-label="Количество, шт"><button class="qbtn" data-q="1" aria-label="Больше">+</button><span class="qu">шт</span></div>
+  <button class="tb addb" id="bAdd" data-i="${i.id}">${C[kf(i)]?'Изменить в корзине':'Добавить в корзину'}</button>
+  <div class="kv" style="margin-top:10px"><span>Штрих-код</span><b>${esc(i.b||'—')}</b></div>
   <div class="kv"><span>Наличие</span><b>${i.x?'Нет в наличии':'В наличии'}${i.nw?' · поступление на склад':''}${i.en?' · закончился':''}</b></div>
   <div class="kv"><span>Папка</span><b>${esc(pathOf(i.g).join(' › '))}</b></div></div>`;
-  need(i.f);fill();open('ovD')});
+  need(i.f);fill();open('ovD');
+  if(act==='n')setTimeout(()=>{const q=$('qv');if(q){q.focus();q.select()}},80)});
+$('dt2').addEventListener('click',e=>{const s=e.target.closest('[data-q]');if(s){const q=$('qv');q.value=Math.max(0,(parseInt(q.value)||0)+(+s.dataset.q));return}
+  const a=e.target.closest('#bAdd');if(a){const i=I[+a.dataset.i];setQ(i,parseInt($('qv').value)||0);close();toast(C[kf(i)]?`В корзине: ${C[kf(i)]} шт`:'Убрано из корзины')}});
+
+
+$('bCart').onclick=()=>{renderCart();open('ovC')};
+$('cl').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const r=b.closest('.ci'),i=I[+r.dataset.i];setQ(i,Math.max(0,(C[kf(i)]||0)+(+b.dataset.d)));renderCart()});
+$('cl').addEventListener('change',e=>{const r=e.target.closest('.ci');if(!r)return;const i=I[+r.dataset.i];setQ(i,Math.max(0,parseInt(e.target.value)||0));renderCart()});
+['oName','oNote'].forEach(k=>{try{$(k).value=localStorage.getItem('optk_order_'+k)||''}catch(e){}$(k).addEventListener('input',()=>{try{localStorage.setItem('optk_order_'+k,$(k).value)}catch(e){}$(k).classList.remove('bad');if(!document.querySelector('.cf input.bad'))$('cmsg').textContent='Нажмите кнопку менеджера. Если телефон спросит «Открыть ссылку?» — нажмите «Открыть». В WhatsApp нажмите «Отправить».';links()})});
+$('bSentN').onclick=()=>{$('sent').hidden=true};
+$('bSentY').onclick=()=>{$('sent').hidden=true;$('oNote').value='';try{localStorage.removeItem('optk_order_oNote')}catch(e){}$('bClr').onclick();toast('Спасибо! Корзина очищена')};
+$('bClr').onclick=()=>{Object.keys(C).forEach(k=>delete C[k]);try{localStorage.setItem(CK,'{}')}catch(e){}document.querySelectorAll('.c[data-i]').forEach(c=>{c.classList.remove('inc');const b=c.querySelector('.qc');if(b)b.innerHTML=qc(I[+c.dataset.i])});renderCart();close()};
 
 let rt;const _ro=(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!I.length)return;const oc=cols,orr=rows;layout();
   if(oc!==cols||orr!==rows){const p=pages[cur];build(p&&p.its[0]?p.its[0].id:null)}else go(cur,true)},150)});
 
 fetch('catalog.json').then(r=>r.json()).then(d=>{
-  G=d.groups;I=d.items.filter(i=>{let g=i.g;while(g>=0){if(/удал[её]н/i.test(d.groups[g].n))return false;g=d.groups[g].p}return true}).map((i,k)=>(i.id=k,i));I.forEach(i=>{if(i.a){i.a=i.a.flatMap(a=>a.split(';')).map(s=>s.trim()).filter(s=>s&&!/чистюл/i.test(s));if(!i.a.length)delete i.a}});
+  G=d.groups;I=d.items.filter(i=>{let g=i.g;while(g>=0){if(/удал[её]н/i.test(d.groups[g].n))return false;g=d.groups[g].p}return true}).map((i,k)=>(i.id=k,i));I.forEach(i=>{if(i.a){i.a=i.a.flatMap(a=>a.split(';')).map(s=>s.trim()).filter(s=>s&&!/чистюл/i.test(s));if(!i.a.length)delete i.a}});KI={};I.forEach(i=>KI[kf(i)]=i);updC();
   {const m=(d.date||'').match(/(\d{1,2}\.\d{2})\.\d{2,4}/);$('dt').textContent=m?m[1]:''}if(d.wh)$('wh').textContent=d.wh;
   cmp=d.cmp||null;
   if(d.pc&&I.some(i=>'pv' in i||'po' in i)){PC=d.pc;if(!PC.some(c=>c.k===pk))pk='p';renderSeg();$('bPrice').hidden=false}else pk='p';
