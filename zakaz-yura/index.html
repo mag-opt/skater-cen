@@ -370,7 +370,7 @@ function build_old(keepItem){
 }
 function ph(i,big){
   let bg=i.g;while(G[bg].p>=0&&G[G[bg].p].p>=0)bg=G[bg].p;const brand=G[bg].n;
-  return `<div class="ph">${i.f?`<img alt="" data-c="${i.f}" data-b="${esc(i.b)}"${PH[i.f]&&PH[i.f][i.b]?` src="${PH[i.f][i.b]}"`:''}>`:`<i>${esc(brand)}</i>`}${i.a&&!big?`<div class="bd">${i.a.map(a=>{const x=mech(a);return `<span class="bw"><em>${esc(x.m)}</em>${x.c?`<small>${esc(x.c)}</small>`:''}</span>`}).join('')}</div>`:''}${i.x&&!big?'<span class="oos">Нет в наличии</span>':''}${i.nw&&!big?'<span class="bnew">Поступление</span>':''}${i.en&&!big?'<span class="bend">Закончился</span>':''}</div>`;
+  return `<div class="ph">${i.f?`<img alt="" data-c="${i.f}" data-b="${esc(i.b||i.n)}"${PH[i.f]&&PH[i.f][i.b||i.n]?` src="${PH[i.f][i.b||i.n]}"`:''}>`:`<i>${esc(brand)}</i>`}${i.a&&!big?`<div class="bd">${i.a.map(a=>{const x=mech(a);return `<span class="bw"><em>${esc(x.m)}</em>${x.c?`<small>${esc(x.c)}</small>`:''}</span>`}).join('')}</div>`:''}${i.x&&!big?'<span class="oos">Нет в наличии</span>':''}${i.nw&&!big?'<span class="bnew">Поступление</span>':''}${i.en&&!big?'<span class="bend">Закончился</span>':''}</div>`;
 }
 function card_old(i){
   return `<button class="c${i.x?' out':''}" data-i="${i.id}">${ph(i)}<div class="tx"><div class="nm">${esc(i.n)}</div><div class="ft"><span class="pr">${money(P(i))}</span>${pe(i,1)}<span class="bc">${esc(i.b||'')}</span></div></div></button>`;
