@@ -551,20 +551,28 @@ function drawCart(){
     (k.disc?`<div class="dsc"><span>Знижка 10%</span><span>−${money(k.disc)}</span></div>`:'')+
     `<div class="big"><span>До сплати</span><span>${money(k.total)}</span></div>`;
 }
+// Instagram обрізає повідомлення приблизно на 1000 знаків: сума й дані клієнта — зверху,
+// список товарів скорочується сам (штрихкоди лишаються, поки поміщаються; повний список — за посиланням).
+const MSG_MAX=950;
+const shortName=(n,m)=>{n=n.replace(/^Ялинков[аі] (скляна )?(прикраса|іграшка)\s*(зі скла )?/i,'').replace(/,?\s*колір\s*-\s*/i,', ');n=n[0].toUpperCase()+n.slice(1);
+  return n.length<=m?n:n.slice(0,m).replace(/\s+\S*$/,'').replace(/[\s,\-]+$/,'')+'…'};
 function orderText(){
   const k=calc();const link=new URL('z.html',location.href.split('#')[0].split('?')[0]).href+'#'+k.rows.map(([it,q])=>it.c+'-'+q).join('.');
-  const L=['Замовлення '+orderNo(k)+' — Точка чистоти','Фото замовлення: '+link,''];
-  k.rows.forEach(([it,q],i)=>L.push(`${i+1}. №${it.c}${it.b?' · ШК '+it.b:''} · ${it.n} — ${q} шт × ${money(price(it))}${it.u?' (ціна за 1 шт.)':''} = ${money(q*price(it))}${it.d?' (акція)':''}`));
-  L.push('',`Сума: ${money(k.sub)}`);
-  if(k.disc)L.push(`Знижка 10%: −${money(k.disc)}`);
-  L.push(`До сплати: ${money(k.total)}`);
   const f=getForm();
-  if(f.name||f.tel||f.np)L.push('');
-  if(f.name)L.push(`Ім'я: ${f.name}`);
-  if(f.tel)L.push(`Телефон: ${f.tel}`);
-  if(f.np)L.push(`Доставка НП: ${f.np}`);
-  if(f.com)L.push(`Коментар: ${f.com}`);
-  return L.join('\n');
+  const build=(bc,m)=>{
+    const L=['Замовлення '+orderNo(k),'До сплати: '+money(k.total)];
+    const who=[f.name,f.tel].filter(Boolean).join(', ');
+    if(who)L.push(who);
+    if(f.np)L.push('НП: '+f.np);
+    if(f.com)L.push('Коментар: '+f.com);
+    L.push('');
+    if(m)k.rows.forEach(([it,q])=>L.push(`№${it.c}${bc&&it.b?' · ШК '+it.b:''} · ${shortName(it.n,m)} — ${q} шт`));
+    else L.push(`Товарів: ${k.rows.length}, повний список за посиланням`);
+    L.push('','Фото і ціни: '+link);
+    return L.join('\n')};
+  let t='';
+  for(const [bc,m] of [[1,60],[1,34],[0,34],[0,0]]){t=build(bc,m);if(t.length<=MSG_MAX)break}
+  return t;
 }
 function orderNo(k){const sig=(k||calc()).rows.map(([it,q])=>it.c+'-'+q).join('.');let o={};try{o=JSON.parse(localStorage.getItem('tch_ono')||'{}')}catch(e){}
   if(o.sig!==sig||!o.no){const d=new Date(),z=x=>String(x).padStart(2,'0');o={sig,no:'Т-'+z(d.getDate())+z(d.getMonth()+1)+'-'+String(1000+Math.floor(Math.random()*9000))};localStorage.setItem('tch_ono',JSON.stringify(o))}
