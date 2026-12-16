@@ -24,7 +24,7 @@
 :root{
   --wine:#4a0d19;--wine2:#6b1426;--pine:#0f2b22;--gold:#d9b56c;--gold2:#f0d79c;
   --cream:#fbf7f0;--card:#fffdf9;--ink:#25141a;--mute:#7c6870;--line:#eadfd3;
-  --sale:#c8324a;--ok:#1f7a4d;--yel:#f6d23a;
+  --sale:#c8324a;--ok:#1f7a4d;--yel:#f6d23a;--cart:#ffc83d;
   --r:18px;--sh:0 6px 22px rgba(40,6,14,.16);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -66,7 +66,15 @@ button{cursor:pointer;border:0;background:none;padding:0}
 /* ---------- пошук і розділи ---------- */
 .bar{position:sticky;top:0;z-index:20;background:rgba(251,247,240,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);padding:10px 0 0}
-.search{margin:0 14px;position:relative}
+.srow{display:flex;gap:9px;align-items:center;margin:0 14px}
+.topcart{position:relative;flex:none;width:52px;height:48px;border-radius:14px;background:var(--cart);color:var(--wine);display:grid;place-items:center;box-shadow:0 3px 10px #b9860a40}
+.topcart .cico{width:27px;height:27px}
+.topcart b{position:absolute;right:-6px;top:-7px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--sale);color:#fff;font-size:12.5px;line-height:22px;text-align:center}
+.topcart b:empty{display:none}
+@keyframes bump{40%{transform:scale(1.18)}}
+.bump{animation:bump .35s ease}
+@media(prefers-reduced-motion:reduce){.bump{animation:none}}
+.search{flex:1;min-width:0;position:relative}
 .search input{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 40px 12px 42px;font-size:16px;outline:none}
 .search input:focus{border-color:var(--gold)}
 .search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
@@ -118,17 +126,22 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
 .pr{margin-top:auto;display:flex;flex-direction:column;gap:9px}
 .card .ctl .add{width:100%;height:40px;display:flex;justify-content:center;align-items:center;gap:6px;font-weight:800;font-size:14px}
 .card .ctl .qty{height:40px;justify-content:space-between}
-.card .ctl .qty button{width:46px;height:40px}
+.card .ctl .qty button{flex:1;height:40px}
 .price{line-height:1.1}
 .price s{display:block;color:var(--mute);font-size:12.5px}
 .price b{font-size:19px;font-weight:800;color:var(--ink);white-space:nowrap}
 .price.is-sale b{color:var(--sale)}
 .unit{display:inline-block;margin-top:4px;background:#fff4da;border:1px solid #f0d79c;color:#6b4a0c;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:7px}
-.add{flex:none;width:42px;height:42px;border-radius:13px;background:var(--wine);color:#fff;display:grid;place-items:center;box-shadow:0 3px 10px #4a0d1940}
+/* кошик: намальований значок і жовта кнопка, як в Оптовому замовленні (Елена 16.12.2026) */
+.cico{width:22px;height:22px;flex:none;display:block}.cico .cf{fill:var(--cart)}
+.add .cico .cf,.topcart .cico .cf,.cartbar button .cico .cf{fill:#fff}
+.add{flex:none;width:42px;height:42px;border-radius:13px;background:var(--cart);color:var(--wine);display:grid;place-items:center;box-shadow:0 3px 10px #b9860a40}
 .add:active{transform:scale(.94)}
-.qty{flex:none;display:flex;align-items:center;background:var(--wine);color:#fff;border-radius:13px;height:42px}
+.qty{flex:none;display:flex;align-items:center;background:var(--ok);color:#fff;border-radius:13px;height:42px}
 .qty button{width:34px;height:42px;color:#fff;font-size:22px;font-weight:600}
-.qty span{min-width:22px;text-align:center;font-weight:800}
+.qty input{width:40px;height:30px;border:0;border-radius:8px;background:#fff;color:var(--ink);text-align:center;font-weight:800;font-size:16px;padding:0;outline:none;-moz-appearance:textfield}
+.qty input:focus{box-shadow:0 0 0 2px var(--cart)}
+.qty input::-webkit-inner-spin-button,.qty input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(min-width:640px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:920px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -156,12 +169,14 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
 /* ---------- кошик внизу ---------- */
 .cartbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;max-width:560px;margin:0 auto;
   display:flex;align-items:center;gap:12px;background:var(--wine);color:#fff;border-radius:18px;padding:10px 10px 10px 16px;box-shadow:0 10px 30px rgba(40,6,14,.4);
-  transform:translateY(140%);transition:transform .25s ease}
-.cartbar.show{transform:none}
+  cursor:pointer}
+.cartbar>.cico{width:30px;height:30px}
+.cartbar.empty0{padding:9px 16px;background:var(--wine2)}
+.cartbar.empty0 button,.cartbar.empty0 .sum{display:none}
+.cartbar.empty0 .cnt{font-size:13.5px;opacity:1;line-height:1.3}
 .cartbar .cnt{font-size:12.5px;opacity:.85}
 .cartbar .sum{font-weight:800;font-size:18px}
-.cartbar .hint{font-size:12px;color:var(--gold2)}
-.cartbar button{margin-left:auto;background:var(--gold);color:#3a0a14;font-weight:800;border-radius:13px;padding:12px 16px;font-size:15px}
+.cartbar button{margin-left:auto;background:var(--cart);color:#3a0a14;font-weight:800;border-radius:13px;padding:12px 16px;font-size:15px}
 
 /* ---------- аркуші ---------- */
 .sheet{position:fixed;inset:0;z-index:50;display:none}
@@ -241,11 +256,11 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
 </header>
 
 <div class="bar">
-  <div class="search">
+  <div class="srow"><div class="search">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
     <input id="q" type="search" placeholder="Пошук: назва, частина слова або №" autocomplete="off" enterkeyhint="search">
     <button class="clr" id="qx" aria-label="Очистити">×</button>
-  </div>
+  </div><button class="topcart" id="topCart" aria-label="Відкрити кошик"><svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 2h3.2l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h9.6a1.5 1.5 0 0 0 1.5-1.1L22 6H5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 7h15l-1.8 6.6H7.4z" class="cf"/><circle cx="9" cy="20" r="1.9" fill="currentColor"/><circle cx="18" cy="20" r="1.9" fill="currentColor"/></svg><b id="tcN"></b></button></div>
   <div class="chips" id="chips"></div><div class="chips chips2" id="chips2"></div>
 </div>
 
@@ -254,18 +269,19 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
 <section class="terms">
   <div class="terms-box">
     <h3>Як замовити</h3>
-    <div class="term"><i>🛒</i><div><b>Оберіть товари</b> і натисніть «Кошик» унизу.</div></div>
+    <div class="term"><i>🛒</i><div><b>Оберіть товари:</b> кнопка «У кошик» під фото. Потім натисніть «Оформити» унизу.</div></div>
     <div class="term"><i>✉️</i><div><b>Надішліть замовлення</b> в Instagram — менеджер підтвердить наявність і суму.</div></div>
     <div class="term"><i>💳</i><div><b>Оплата:</b> повна передоплата на рахунок ФОП.</div></div>
     <div class="term"><i>📦</i><div><b>Доставка:</b> Новою поштою по всій Україні, за тарифами перевізника (оплачує покупець).</div></div>
   </div>
 </section>
 <div class="foot">Точка чистоти · <a href="https://www.instagram.com/tochka_chistoti/" target="_blank" rel="noopener">@tochka_chistoti</a></div>
-<div class="ver">Версія 54</div>
+<div class="ver">Версія 55</div>
 
-<div class="cartbar" id="cartbar">
-  <div><div class="cnt" id="cbCnt"></div><div class="sum" id="cbSum"></div><div class="hint" id="cbHint"></div></div>
-  <button id="openCart">Кошик →</button>
+<div class="cartbar empty0" id="cartbar">
+  <svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 2h3.2l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h9.6a1.5 1.5 0 0 0 1.5-1.1L22 6H5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 7h15l-1.8 6.6H7.4z" class="cf"/><circle cx="9" cy="20" r="1.9" fill="currentColor"/><circle cx="18" cy="20" r="1.9" fill="currentColor"/></svg>
+  <div><div class="cnt" id="cbCnt"></div><div class="sum" id="cbSum"></div></div>
+  <button id="openCart">Оформити ›</button>
 </div>
 
 <div class="sheet" id="cart"><div class="bg" data-close></div><div class="pane">
@@ -340,8 +356,8 @@ const PH_SVG='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke
 const phSrc=it=>(it.o?'../tochka/':'')+`ph/${it.c}.webp`+(it.i>1?`?v=${it.i}`:'');
 const phOf=c=>{const it=DATA.items.find(x=>x.c===c);return it?phSrc(it):`../tochka/ph/${c}.webp`};
 const imgTag=(it,cls='')=>it.i?`<img src="${phSrc(it)}" alt="${esc(it.n)}" loading="lazy" decoding="async"${cls}>`:`<div class="noph">${PH_SVG}Фото<br>незабаром</div>`;
-const plusSvg='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
-const ctrl=(it,lbl)=>cart[it.c]?`<div class="qty"><button data-dec="${it.c}" aria-label="Менше">−</button><span>${cart[it.c]}</span><button data-inc="${it.c}" aria-label="Більше">+</button></div>`:`<button class="add" data-inc="${it.c}" aria-label="Додати в кошик">${plusSvg}${lbl?'У кошик':''}</button>`;
+const CI='<svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 2h3.2l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h9.6a1.5 1.5 0 0 0 1.5-1.1L22 6H5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 7h15l-1.8 6.6H7.4z" class="cf"/><circle cx="9" cy="20" r="1.9" fill="currentColor"/><circle cx="18" cy="20" r="1.9" fill="currentColor"/></svg>';
+const ctrl=(it,lbl)=>cart[it.c]?`<div class="qty"><button data-dec="${it.c}" aria-label="Менше">−</button><input type="number" inputmode="numeric" min="0" max="999" data-q="${it.c}" value="${cart[it.c]}" aria-label="Кількість, шт."><button data-inc="${it.c}" aria-label="Більше">+</button></div>`:`<button class="add" data-inc="${it.c}" aria-label="Додати в кошик">${CI}${lbl?'У кошик':''}</button>`;
 const UNIT='<span class="unit">Ціна за 1 шт.</span>';
 const priceHtml=it=>(it.d?`<div class="price is-sale"><s>${money(it.p)}</s><b>${money(it.d)}</b>`:`<div class="price"><b>${money(it.p)}</b>`)+(it.u?'<br>'+UNIT:'')+'</div>';
 
@@ -531,12 +547,12 @@ function setQty(c,q){
   if($('view').classList.contains('open')&&$('view').dataset.c==c) $('vctl').innerHTML=ctrl(it,1);
   bar();if($('cart').classList.contains('open'))drawCart();
 }
+const pozN=n=>n+' '+(n%10===1&&n%100!==11?'позиція':n%10>1&&n%10<5&&(n%100<12||n%100>14)?'позиції':'позицій');
 function bar(){
   const k=calc();
-  $('cartbar').classList.toggle('show',k.n>0);
-  $('cbCnt').textContent=`${k.n} шт. у кошику`;
+  $('cartbar').classList.toggle('empty0',!k.n);$('tcN').textContent=k.n||'';
+  $('cbCnt').textContent=k.n?`${k.n} шт. · ${pozN(k.rows.length)}`:'Кошик порожній — натисніть «У кошик» під товаром';
   $('cbSum').textContent=money(k.total);
-  $('cbHint').textContent='';
 }
 function drawCart(){
   const k=calc();
@@ -545,7 +561,7 @@ function drawCart(){
     <div class="t"><div>${esc(it.n)}</div><small class="${it.d?'sl':''}">№ ${it.c} · ${money(price(it))}${it.u?' за 1 шт.':''}${it.d?' · акція':''}</small></div>
     <span class="ctl">${ctrl(it)}</span></div>`).join('');
   $('nudge').innerHTML='';$('ono').textContent='Номер замовлення: '+orderNo(k);
-  $('tot').innerHTML=`<div><span>Сума</span><span>${money(k.sub)}</span></div>`+
+  $('tot').innerHTML=`<div><span>Кількість</span><span><b>${k.n} шт.</b> · ${pozN(k.rows.length)}</span></div><div><span>Сума</span><span>${money(k.sub)}</span></div>`+
     (k.disc?`<div class="dsc"><span>Знижка 10%</span><span>−${money(k.disc)}</span></div>`:'')+
     `<div class="big"><span>До сплати</span><span>${money(k.total)}</span></div>`;
 }
@@ -563,7 +579,7 @@ function orderText(){
     if(who)L.push(who);
     if(f.np)L.push('НП: '+f.np);
     if(f.com)L.push('Коментар: '+f.com);
-    L.push('');
+    L.push('Усього: '+k.n+' шт. · '+pozN(k.rows.length),'');
     if(m)k.rows.forEach(([it,q],i)=>L.push(`${i+1}. №${it.c}${bc&&it.b?' · ШК '+it.b:''} · ${shortName(it.n,m)} — ${q} шт`));
     else L.push(`Товарів: ${k.rows.length}, повний список за посиланням`);
     L.push('','Фото і ціни: '+link);
@@ -598,7 +614,7 @@ function close(id){$(id).classList.remove('open');if(!document.querySelector('.s
 /* ---- події ---- */
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-inc],[data-dec],[data-view],[data-s],[data-close]');if(!t)return;
-  if(t.dataset.inc){const c=t.dataset.inc;if(!cart[c])toast('Додано в кошик');setQty(c,(cart[c]||0)+1)}
+  if(t.dataset.inc){const c=t.dataset.inc;if(!cart[c])toast('Додано в кошик');setQty(c,(cart[c]||0)+1);const b=$('topCart');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
   else if(t.dataset.dec){setQty(t.dataset.dec,(cart[t.dataset.dec]||0)-1)}
   else if(t.dataset.view){view(t.dataset.view)}
   else if(t.dataset.s){cur=t.dataset.s;chips();render();window.scrollTo({top:$('main').offsetTop-$('q').closest('.bar').offsetHeight-4,behavior:'smooth'});
@@ -608,7 +624,12 @@ document.addEventListener('click',e=>{
 });
 let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);$('qx').style.display=e.target.value?'block':'none';qt=setTimeout(async()=>{query=e.target.value.trim();await hashBc(query);render()},200)});
 $('qx').onclick=()=>{$('q').value='';$('qx').style.display='none';query='';render()};
-$('openCart').onclick=()=>{drawCart();open('cart')};
+$('topCart').onclick=$('cartbar').onclick=()=>{drawCart();open('cart')};
+// кількість можна вписати цифрою; рахуємо одразу під час набору, не чекаючи, поки клавіатура сховається
+document.addEventListener('input',e=>{const c=e.target.dataset.q,q=parseInt(e.target.value,10);if(c&&q>0){cart[c]=Math.min(999,q);save();bar()}});
+document.addEventListener('focusin',e=>{if(e.target.dataset.q)e.target.select()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.q)e.target.blur()});
+document.addEventListener('change',e=>{const c=e.target.dataset.q;if(c)setQty(c,parseInt(e.target.value,10)||0)});
 $('clr').onclick=()=>{if(confirm('Очистити кошик?')){for(const k in cart)delete cart[k];save();refreshAll()}};
 ['fName','fTel','fNp','fCom'].forEach((id,i)=>{$(id).value=form[['name','tel','np','com'][i]]||'';$(id).addEventListener('change',getForm)});
 
