@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -70,20 +70,20 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
   <div class="row">
     <div class="ttl" id="ttl"><span id="wh">Опт</span><small id="dt"></small></div>
     <button class="tb" id="bPrice" hidden aria-haspopup="true" aria-expanded="false"><b id="pcN">БАЗА</b> ▾</button>
-    <button class="tb sbox" id="bSearch" aria-label="Поиск">🔍 Поиск товара</button>
-    <button class="tb cartb" id="bCart"><svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 2h3.2l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h9.6a1.5 1.5 0 0 0 1.5-1.1L22 6H5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 7h15l-1.8 6.6H7.4z" fill="#FFC83D"/><circle cx="9" cy="20" r="1.9" fill="currentColor"/><circle cx="18" cy="20" r="1.9" fill="currentColor"/></svg>Корзина <b id="cc"></b></button>
+    <button class="tb sbox" id="bSearch" aria-label="Пошук">🔍 Пошук товару</button>
+    <button class="tb cartb" id="bCart"><svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 2h3.2l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h9.6a1.5 1.5 0 0 0 1.5-1.1L22 6H5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 7h15l-1.8 6.6H7.4z" fill="#FFC83D"/><circle cx="9" cy="20" r="1.9" fill="currentColor"/><circle cx="18" cy="20" r="1.9" fill="currentColor"/></svg>Кошик <b id="cc"></b></button>
   </div>
-  <div class="pm" id="pm" hidden><div class="seg" id="seg" role="radiogroup" aria-label="Цена"></div></div>
-  <div class="flt" id="flt" role="tablist" aria-label="Что показывать">
-    <button class="fc" role="tab" data-m="promo" aria-selected="false">Акции <i id="nPromo"></i></button>
+  <div class="pm" id="pm" hidden><div class="seg" id="seg" role="radiogroup" aria-label="Ціна"></div></div>
+  <div class="flt" id="flt" role="tablist" aria-label="Що показувати">
+    <button class="fc" role="tab" data-m="promo" aria-selected="false">Акції <i id="nPromo"></i></button>
     <button class="fc" id="bToc">Каталог</button>
-    <button class="fc" role="tab" data-m="new" aria-selected="false">Приход <i id="nNew"></i></button>
+    <button class="fc" role="tab" data-m="new" aria-selected="false">Прихід <i id="nNew"></i></button>
     <button class="fc" role="tab" data-m="end" aria-selected="false">Продано <i id="nEnd"></i></button>
   </div>
   <div class="crumb">
-    <div class="path"><span id="pUp">Загрузка каталога…</span><b id="pName"></b></div>
-    <div class="flt2" id="flt2"><button class="fc" role="tab" data-m="up" aria-selected="false">Подорожание ↑</button><button class="fc" role="tab" data-m="dn" aria-selected="false">Подешевение ↓</button></div>
-    <select class="tb ws" id="whSel" aria-label="Склад"><option value="-1">Все склады</option></select>
+    <div class="path"><span id="pUp">Завантаження каталогу…</span><b id="pName"></b></div>
+    <div class="flt2" id="flt2"><button class="fc" role="tab" data-m="up" aria-selected="false">Подорожчання ↑</button><button class="fc" role="tab" data-m="dn" aria-selected="false">Здешевлення ↓</button></div>
+    <select class="tb ws" id="whSel" aria-label="Склад"><option value="-1">Усі склади</option></select>
     <div class="pc" id="pc"></div>
   </div>
 </header>
@@ -137,7 +137,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
 .cbar.on{background:#12a150;color:#fff;justify-content:space-between;font-size:16px}
 .cbar.on span{font-weight:800}
 </style>
-<main class="sc" id="sc" tabindex="0"><div class="empty">Загрузка…</div></main>
+<main class="sc" id="sc" tabindex="0"><div class="empty">Завантаження…</div></main>
 
 <style>
 .bot{flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
@@ -149,7 +149,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
 </style>
 
 
-<footer class="bot"><button class="cbar" id="cbar"><svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 2h3.2l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h9.6a1.5 1.5 0 0 0 1.5-1.1L22 6H5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 7h15l-1.8 6.6H7.4z" fill="#FFC83D"/><circle cx="9" cy="20" r="1.9" fill="currentColor"/><circle cx="18" cy="20" r="1.9" fill="currentColor"/></svg>Корзина пуста — нажмите «В корзину» на товаре</button></footer>
+<footer class="bot"><button class="cbar" id="cbar"><svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 2h3.2l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h9.6a1.5 1.5 0 0 0 1.5-1.1L22 6H5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 7h15l-1.8 6.6H7.4z" fill="#FFC83D"/><circle cx="9" cy="20" r="1.9" fill="currentColor"/><circle cx="18" cy="20" r="1.9" fill="currentColor"/></svg>Кошик порожній — натисніть «В кошик» на товарі</button></footer>
 <style>
 .ov{position:fixed;inset:0;background:rgba(5,10,25,.5);display:none;z-index:10}
 .ov.on{display:block}
@@ -189,8 +189,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pa{background:#3a1814;color:#ffb3a8}}
 .dtc{position:absolute;right:8px;top:8px;z-index:2}
 </style>
-<div class="ov" id="ovToc"><div class="sh"><div class="shh"><h2>Каталог</h2><button class="x" data-close aria-label="Закрыть">×</button></div><div class="lst" id="toc"></div></div></div>
-<div class="ov" id="ovS"><div class="sh"><div class="shh"><input class="srch" id="q" type="search" placeholder="Что ищете? Например: салфетка" autocomplete="off"><button class="x" data-close aria-label="Закрыть">×</button></div><div class="lst" id="res"><div class="hint">Пишите как удобно: «салфетка», «серветка», «napkin», «salfetka» — можно с ошибками. Или цифры штрих-кода.</div></div></div></div>
+<div class="ov" id="ovToc"><div class="sh"><div class="shh"><h2>Каталог</h2><button class="x" data-close aria-label="Закрити">×</button></div><div class="lst" id="toc"></div></div></div>
+<div class="ov" id="ovS"><div class="sh"><div class="shh"><input class="srch" id="q" type="search" placeholder="Що шукаєте? Наприклад: серветка" autocomplete="off"><button class="x" data-close aria-label="Закрити">×</button></div><div class="lst" id="res"><div class="hint">Пишіть як зручно: «серветка», «салфетка», «napkin», «salfetka» — можна з помилками. Або цифри штрих-коду.</div></div></div></div>
 <style>
 .cico{width:22px;height:22px;flex:none;vertical-align:-5px;margin-right:6px}.qadd .cico{color:#FFC83D}.cartb{background:#FFC83D!important;color:#1b2559!important;display:inline-flex;align-items:center}.cartb .cico{color:#1b2559}.cartb b{background:#1b2559!important;color:#fff!important}.cbar .cico{width:26px;height:26px;color:currentColor}.cbar.on .cico{color:#fff}.sbox{min-width:88px}@media (max-width:380px){.cartb{padding:0 7px!important}.cartb .cico{margin-right:3px}}.cbar.on span{white-space:nowrap}.cbar.on b{font-size:15px;display:flex;align-items:center;text-align:left;line-height:1.2}
 .cartb b{background:#fff;color:var(--brand);border-radius:999px;padding:0 7px;margin-left:4px;font-size:13px}
@@ -227,22 +227,22 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
 .toast.on{opacity:1}
 .dt .ph{aspect-ratio:auto;height:min(34vh,280px);flex:none;min-height:0}
 #ovS .sh{width:min(1100px,100%)}#res{padding:0 10px 20px}#res .hint{padding:10px 2px}#res .gr{align-content:start}#resm{display:block;width:100%;min-height:48px;margin-top:12px;background:var(--brand2);color:var(--brand)}#resm[hidden]{display:none}
-@media(max-width:480px){#bSearch{font-size:0;min-width:44px;padding:0 10px}#bSearch::before{content:'🔍 Поиск';font-size:13px}}
+@media(max-width:480px){#bSearch{font-size:0;min-width:44px;padding:0 10px}#bSearch::before{content:'🔍 Пошук';font-size:13px}}
 </style>
-<div class="ov" id="ovC"><div class="sh"><div class="shh"><h2>Корзина</h2><button class="x" data-close aria-label="Закрыть">×</button></div>
+<div class="ov" id="ovC"><div class="sh"><div class="shh"><h2>Кошик</h2><button class="x" data-close aria-label="Закрити">×</button></div>
 <div class="lst"><div class="cl" id="cl"></div>
 <div class="cf" id="cform">
-<div class="tot"><span id="cn"></span><span id="ct"></span></div>
-<input id="oName" placeholder="Фамилия клиента *" autocomplete="family-name" required>
+<div class="tot"><div class="tq"><span>Кількість</span><b id="cn"></b></div><span>Сума</span><span id="ct"></span></div>
+<input id="oName" placeholder="Прізвище клієнта *" autocomplete="family-name" required>
 <input id="oPhone" type="hidden">
-<textarea id="oNote" placeholder="Комментарий к заказу (необязательно)" rows="2"></textarea>
-<div class="sendh">Отправить заказ в WhatsApp — выберите менеджера:</div>
-<a class="sendb s-vb snd" id="bVb1" href="#" target="_blank" rel="noopener" style="display:none">Отправить в Viber</a>
-<div class="snd2"><a class="sendb s-wa snd" id="bWa" href="#" target="_blank" rel="noopener" style="min-height:58px;font-size:16px">WhatsApp<small>Екатерина</small></a><a class="sendb s-wa snd" id="bWa2" href="#" target="_blank" rel="noopener" style="min-height:58px;font-size:16px">WhatsApp<small>Вера</small></a></div>
+<textarea id="oNote" placeholder="Коментар до замовлення (необов’язково)" rows="2"></textarea>
+<div class="sendh">Надіслати замовлення у WhatsApp — оберіть менеджера:</div>
+<a class="sendb s-vb snd" id="bVb1" href="#" target="_blank" rel="noopener" style="display:none">Надіслати у Viber</a>
+<div class="snd2"><a class="sendb s-wa snd" id="bWa" href="#" target="_blank" rel="noopener" style="min-height:58px;font-size:16px">WhatsApp<small>Катерина</small></a><a class="sendb s-wa snd" id="bWa2" href="#" target="_blank" rel="noopener" style="min-height:58px;font-size:16px">WhatsApp<small>Віра</small></a></div>
 <div class="snd2" hidden><a class="sendb s-vb" id="oldVb1" href="#" target="_blank" rel="noopener">Viber<small>095 928 59 53</small></a><a class="sendb s-vb" id="oldVb2" href="#" target="_blank" rel="noopener">Viber<small>067 921 57 31</small></a></div>
-<div class="cmsg" id="cmsg" style="font-size:15px;color:var(--ink)">Нажмите кнопку менеджера. Если телефон спросит «Открыть ссылку?» — нажмите <b>«Открыть»</b>. Откроется WhatsApp с готовым заказом — там нажмите <b>«Отправить»</b>.</div>
-<div class="sent" id="sent" hidden><div><b>Заказ отправлен?</b><p>Если вы отправили заказ в WhatsApp, корзину можно очистить.</p><div class="snd2"><button class="sendb s-ok" id="bSentY">Да, очистить</button><button class="sendb s-copy" id="bSentN">Нет, не очищать</button></div></div></div>
-<button class="tb" id="bClr" style="background:var(--brand2);color:var(--brand)">Очистить корзину</button>
+<div class="cmsg" id="cmsg" style="font-size:15px;color:var(--ink)">Натисніть кнопку менеджера. Якщо телефон запитає «Відкрити посилання?» — натисніть <b>«Відкрити»</b>. Відкриється WhatsApp із готовим замовленням — там натисніть <b>«Надіслати»</b>.</div>
+<div class="sent" id="sent" hidden><div><b>Замовлення надіслано?</b><p>Якщо ви надіслали замовлення у WhatsApp, кошик можна очистити.</p><div class="snd2"><button class="sendb s-ok" id="bSentY">Так, очистити</button><button class="sendb s-copy" id="bSentN">Ні, не очищати</button></div></div></div>
+<button class="tb" id="bClr" style="background:var(--brand2);color:var(--brand)">Очистити кошик</button>
 </div></div></div></div>
 <div class="ov" id="ovD"><div class="dt" id="dt2"></div></div>
 <div class="toast" id="toast"></div>
@@ -258,7 +258,7 @@ const mech=a=>{const all=[...a.matchAll(/\d+\s*\+\s*\d+/g)];let m='',c=a;
   else{let p=a.match(/(\d+(?:,\d+){2,})\s*%/);if(p)m='−'+p[1].split(',').join('/')+'%';else{p=a.match(/(\d+(?:[.,]\d+)?)\s*%/);if(p)m='−'+p[1]+'%'}
     c=a.replace(/-?\s*\d+(?:[.,]\d+)*\s*%/g,'').replace(/снижение|скидка/gi,'')}
   c=c.replace(/\s{2,}/g,' ').replace(/^[\s\-–,;:.\/]+|[\s\-–,;:.\/]+$/g,'').trim();
-  return {m:m||(a.length>14?'Акция':a),c}};
+  return {m:m||(a.length>14?'Акція':a),c}};
 const short=a=>mech(a).m;
 let PC=null,pk='p';try{const v=localStorage.getItem('price_cat');if(v)pk=v}catch(e){}
 const P=i=>{const v=i[pk];return typeof v==='number'?v:i.p};
@@ -266,8 +266,8 @@ const num=p=>p.toFixed(2).replace('.',',');
 const pcName=()=>{const c=PC&&PC.find(c=>c.k===pk);return c?c.n:''};
 function deal(i){if(!i.a)return [];const out=[],p=P(i);
   i.a.forEach(a=>{const m=mech(a).m;let r;
-    if((r=m.match(/^(\d+)\+(\d+)$/))){const n=+r[1],f=+r[2];if(n>0&&f>0)out.push({t:'При '+m+' за 1 шт',v:p*n/(n+f)})}
-    else if((r=m.match(/^−(\d+(?:[.,]\d+)?)%$/))){const q=parseFloat(r[1].replace(',','.'));if(q>0&&q<100)out.push({t:'Со скидкой '+m,v:p*(1-q/100)})}});
+    if((r=m.match(/^(\d+)\+(\d+)$/))){const n=+r[1],f=+r[2];if(n>0&&f>0)out.push({t:'За умови '+m+' за 1 шт',v:p*n/(n+f)})}
+    else if((r=m.match(/^−(\d+(?:[.,]\d+)?)%$/))){const q=parseFloat(r[1].replace(',','.'));if(q>0&&q<100)out.push({t:'Зі знижкою '+m,v:p*(1-q/100)})}});
   return out}
 const pe=(i,g)=>deal(i).map(x=>`<small class="pe" title="${esc(x.t)}">${num(x.v)}${g?' грн':''}</small>`).join('');
 function renderSeg(){$('pcN').textContent=pcName();$('seg').innerHTML=PC.map(c=>`<button class="sg" role="radio" data-k="${esc(c.k)}" aria-checked="${c.k===pk}">${esc(c.n)}</button>`).join('')}
@@ -286,28 +286,42 @@ function setQ(i,q){const k=kf(i);if(q>0)C[k]=q;else delete C[k];try{localStorage
   document.querySelectorAll('.c[data-i="'+i.id+'"]').forEach(c=>{c.classList.toggle('inc',!!C[k]);const b=c.querySelector('.qc');if(b)b.innerHTML=qc(i)});updC()}
 function cartItems(){return Object.keys(C).map(k=>({i:KI[k],q:C[k]})).filter(x=>x.i)}
 const fmt=n=>n.toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2});
-function updC(){const it=cartItems();$('cc').textContent=it.length||'';const b=$('cbar');if(b){b.classList.toggle('on',it.length>0);const pcs=it.reduce((s,x)=>s+x.q,0);b.innerHTML=it.length?`<b>${CI}${pcs} шт · ${it.length} поз.</b><span>Отправить заказ ›</span>`:CI+'Корзина пуста — нажмите «В корзину» на товаре'}return it}
+const pozN=n=>n+' '+(n%10===1&&n%100!==11?'позиція':n%10>1&&n%10<5&&(n%100<12||n%100>14)?'позиції':'позицій');
+const pcsN=it=>it.reduce((s,x)=>s+x.q,0),sumN=it=>it.reduce((s,x)=>s+P(x.i)*x.q,0);
+function updC(){const it=cartItems(),n=pcsN(it);$('cc').textContent=n||'';const b=$('cbar');if(b){b.classList.toggle('on',n>0);b.innerHTML=n?`${CI}<b class="cbt"><small>${n} шт · ${pozN(it.length)}</small>${fmt(sumN(it))} грн</b><span class="cbo">Оформити ›</span>`:CI+'Кошик порожній — натисніть «В кошик» на товарі'}return it}
+// количество можно вписать цифрой: считаем сразу при наборе, карточку не перерисовываем
+function liveQ(i,q,el){const k=kf(i);C[k]=Math.min(9999,q);try{localStorage.setItem(CK,JSON.stringify(C))}catch(e){}
+  document.querySelectorAll('.c[data-i="'+i.id+'"] input.qn').forEach(x=>{if(x!==el)x.value=C[k]});return updC()}
+document.addEventListener('focusin',e=>{if(e.target.matches('input.qn,.cq input'))e.target.select()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.qn,.cq input'))e.target.blur()});
+document.addEventListener('input',e=>{const el=e.target,q=parseInt(el.value,10);if(!(q>0))return;
+  if(el.matches('input.qn'))liveQ(I[+el.closest('.c').dataset.i],q,el);
+  else if(el.matches('.cq input')){const r=el.closest('.ci'),i=I[+r.dataset.i],it=liveQ(i,q,el);document.querySelectorAll('.c[data-i="'+i.id+'"] input.qn').forEach(x=>x.value=C[kf(i)]);r.querySelector('.sum').textContent=fmt(P(i)*C[kf(i)])+' грн';totC(it)}});
+document.addEventListener('change',e=>{const el=e.target;if(!el.matches('input.qn'))return;const i=I[+el.closest('.c').dataset.i];
+  if(parseInt(el.value,10)>0){el.value=C[kf(i)]||el.value;return}
+  setTimeout(()=>{if(el.isConnected&&!(parseInt(el.value,10)>0))setQ(i,0)},250)});
+function totC(it){$('cn').textContent=pcsN(it)+' шт · '+pozN(it.length);$('ct').textContent=fmt(sumN(it))+' грн';links()}
 function todayStr(){const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()}
 function orderText(app){const B=s=>app==='wa'?'*'+s+'*':app==='tg'?'**'+s+'**':s;const it=cartItems();let sum=0;
-  const lines=it.map((x,n)=>{const s=P(x.i)*x.q;sum+=s;const I=s=>app==='wa'?'_'+s+'_':app==='tg'?'__'+s+'__':s;const nmx=app?x.i.n.replace(/\*/g,'∗').replace(/[_~`]/g,' ').replace(/\s{2,}/g,' ').trim():x.i.n;return `${n+1}. ${B((x.i.b||'без штрих-кода')+' — '+x.q+' шт')}\n${I(nmx)} · ${G[top(x.i.g)].n}`});
+  const lines=it.map((x,n)=>{const s=P(x.i)*x.q;sum+=s;const I=s=>app==='wa'?'_'+s+'_':app==='tg'?'__'+s+'__':s;const nmx=app?x.i.n.replace(/\*/g,'∗').replace(/[_~`]/g,' ').replace(/\s{2,}/g,' ').trim():x.i.n;return `${n+1}. ${B((x.i.b||'без штрих-коду')+' — '+x.q+' шт')}\n${I(nmx)} · ${G[top(x.i.g)].n}`});
   const nm=$('oName').value.trim(),ph='',nt=$('oNote').value.trim();
-  return `ЗАКАЗ от ${todayStr()}\n${nm?'Клиент: '+nm+'\n':''}Цены: ${pcName()||'БАЗА'}\nПозиций: ${it.length}\n\n${lines.join('\n\n')}${nt?'\n\n\nКомментарий: '+nt:''}`}
+  return `ЗАМОВЛЕННЯ від ${todayStr()}\n${nm?'Клієнт: '+nm+'\n':''}Ціни: ${pcName()||'БАЗА'}\nУсього: ${pcsN(it)} шт · ${pozN(it.length)}\n\n${lines.join('\n\n')}${nt?'\n\n\nКоментар: '+nt:''}`}
 function renderCart(){const it=updC();
-  if(!it.length){$('cl').innerHTML='<div class="hint">Корзина пуста. Нажмите «+ В корзину» на товаре.</div>';$('cform').hidden=true;return}
+  if(!it.length){$('cl').innerHTML='<div class="hint">Кошик порожній. Натисніть «В кошик» на товарі.</div>';$('cform').hidden=true;return}
   $('cform').hidden=false;let sum=0;
   $('cl').innerHTML=it.map(x=>{const s=P(x.i)*x.q;sum+=s;return `<div class="ci" data-i="${x.i.id}"><div><b>${esc(x.i.n)}</b><div class="cs">${money(P(x.i))} за шт · ${esc(G[top(x.i.g)].n)}</div></div><div class="sum">${fmt(s)} грн</div>
-  <div class="cq"><button data-d="-1" aria-label="Меньше">−</button><input type="number" min="0" inputmode="numeric" value="${x.q}" aria-label="Количество"><button data-d="1" aria-label="Больше">+</button></div></div>`}).join('');
-  $('cn').textContent=it.reduce((s,x)=>s+x.q,0)+' шт, '+it.length+' поз.';$('ct').textContent=fmt(sum)+' грн';links()}
+  <div class="cq"><button data-d="-1" aria-label="Менше">−</button><input type="number" min="0" inputmode="numeric" value="${x.q}" aria-label="Кількість"><button data-d="1" aria-label="Більше">+</button></div></div>`}).join('');
+  totC(it)}
 const MAIL='4950810@gmail.com',MGR=['380504950810'];
 function links(){const t=orderText(),e=encodeURIComponent(t),nm=$('oName').value.trim();
-  const _m='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(MAIL)+'&su='+encodeURIComponent('Заказ от '+todayStr()+(nm?' — '+nm:''))+'&body='+e;
+  const _m='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(MAIL)+'&su='+encodeURIComponent('Замовлення від '+todayStr()+(nm?' — '+nm:''))+'&body='+e;
   MGR.forEach((n,k)=>{$('bVb'+(k+1)).href='viber://chat?number=%2B'+n+'&draft='+e});
   const wt=encodeURIComponent(orderText('wa'));$('bWa').href='https://wa.me/380679215731?text='+wt;$('bWa2').href='https://wa.me/380967540191?text='+wt}
 document.addEventListener('click',e=>{const a=e.target.closest('.snd');if(!a)return;
   const miss=['oName'].filter(k=>!$(k).value.trim());$('oName').classList.toggle('bad',miss.length>0);
-  if(miss.length){e.preventDefault();$(miss[0]).focus();$('cmsg').textContent='Укажите фамилию клиента.';toast('Укажите фамилию');return}
+  if(miss.length){e.preventDefault();$(miss[0]).focus();$('cmsg').textContent='Вкажіть прізвище клієнта.';toast('Вкажіть прізвище');return}
   links();try{navigator.clipboard.writeText(orderText(a.id==='bTg'?'tg':a.id.indexOf('bWa')===0?'wa':'')).catch(()=>{})}catch(_){}
-  $('cmsg').textContent=a.id==='bTg'?'Telegram не вписывает текст сам: в чате зажмите поле сообщения, нажмите «Вставить» и «Отправить» — заказ уже скопирован.':a.id==='bMail'?'Если почта не открылась, напишите на 4950810@gmail.com и вставьте заказ (он уже скопирован) — или отправьте в Viber.':'Если текст заказа не появился в сообщении, нажмите там «Вставить»: заказ уже скопирован.';
+  $('cmsg').textContent=a.id==='bTg'?'Telegram не вписує текст сам: у чаті затисніть поле повідомлення, натисніть «Вставити» і «Надіслати» — замовлення вже скопійовано.':a.id==='bMail'?'Якщо пошта не відкрилася, напишіть на 4950810@gmail.com і вставте замовлення (його вже скопійовано) — або надішліть у Viber.':'Якщо текст замовлення не з’явився в повідомленні, натисніть там «Вставити»: замовлення вже скопійовано.';
   clearTimeout(links.t);links.t=setTimeout(()=>{$('sent').hidden=false},1500)},true);
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)}
 const sc=$('sc');
@@ -316,7 +330,7 @@ function pathOf(g){const a=[];while(g>=0){a.unshift(G[g].n);g=G[g].p}return a}
 function isUnder(g,anc){while(g>=0){if(g===anc)return true;g=G[g].p}return false}
 const OLD=i=>{const v=i[pk==='pv'?'opv':pk==='po'?'opo':'op'];return typeof v==='number'?v:null};
 const FL={promo:i=>i.a&&i.a.length&&!i.x,new:i=>i.nw,end:i=>i.en,up:i=>{const o=OLD(i);return o!=null&&P(i)>o+.004},dn:i=>{const o=OLD(i);return o!=null&&P(i)<o-.004}};
-const oldTag=i=>{const o=OLD(i);if(o==null||Math.abs(P(i)-o)<.005)return '';const u=P(i)>o;return `<small class="pold ${u?'up':'dn'}">${u?'↑':'↓'} было ${money(o)} (${u?'+':'−'}${(Math.abs(P(i)-o)/o*100).toFixed(1).replace('.',',')}%)</small>`};
+const oldTag=i=>{const o=OLD(i);if(o==null||Math.abs(P(i)-o)<.005)return '';const u=P(i)>o;return `<small class="pold ${u?'up':'dn'}">${u?'↑':'↓'} було ${money(o)} (${u?'+':'−'}${(Math.abs(P(i)-o)/o*100).toFixed(1).replace('.',',')}%)</small>`};
 let whf=-1;
 function base(){return whf>=0?I.filter(i=>top(i.g)===whf):I}
 function vis(){const a=base();return FL[mode]?a.filter(FL[mode]):a}
@@ -326,13 +340,13 @@ function setMode(m,keep){mode=m;counts();try{localStorage.setItem('cat_mode',m)}
   document.querySelectorAll('.fc').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
   const p=pages[cur];build(keep!=null?keep:(p&&p.its[0]?p.its[0].id:null))}
 function emptyMsg(){
-  const since=cmp&&cmp.prev?` по сравнению с прайсом ${esc(cmp.prev)}`:'';
-  if(mode==='new')return cmp?`Поступлений нет${since}.`:'Здесь появятся товары, которые пришли на склад. Список заполнится после следующей загрузки прайса: он сравнивается с предыдущим.';
-  if(mode==='end')return cmp?`Ничего не закончилось${since}.`:'Здесь появятся товары, которые закончились на складе. Список заполнится после следующей загрузки прайса: он сравнивается с предыдущим.';
-  if(mode==='promo')return 'Сейчас акционных товаров нет.';
-  if(mode==='up')return 'Ничего не подорожало по сравнению с прошлым прайсом.';
-  if(mode==='dn')return 'Ничего не подешевело по сравнению с прошлым прайсом.';
-  return 'Нет товаров для показа';
+  const since=cmp&&cmp.prev?` порівняно з прайсом ${esc(cmp.prev)}`:'';
+  if(mode==='new')return cmp?`Надходжень немає${since}.`:'Тут з’являться товари, які надійшли на склад. Список заповниться після наступного завантаження прайсу: він порівнюється з попереднім.';
+  if(mode==='end')return cmp?`Нічого не закінчилося${since}.`:'Тут з’являться товари, які закінчилися на складі. Список заповниться після наступного завантаження прайсу: він порівнюється з попереднім.';
+  if(mode==='promo')return 'Зараз акційних товарів немає.';
+  if(mode==='up')return 'Нічого не подорожчало порівняно з минулим прайсом.';
+  if(mode==='dn')return 'Нічого не подешевшало порівняно з минулим прайсом.';
+  return 'Немає товарів для показу';
 }
 
 function layout_old(){
@@ -348,7 +362,7 @@ function build_old(keepItem){
   pages=[];secFirst={};
   G.forEach((g,gi)=>{const its=byG[gi];if(!its)return;const n=Math.ceil(its.length/per);secFirst[gi]=pages.length;
     for(let k=0;k<n;k++)pages.push({g:gi,k,n,its:its.slice(k*per,k*per+per)})});
-  if(!pages.length){sc.innerHTML=`<div class="empty"><div>${emptyMsg()}<br><br><button class="tb showall" style="background:var(--brand)">Показать все товары</button></div></div>`;renderToc();
+  if(!pages.length){sc.innerHTML=`<div class="empty"><div>${emptyMsg()}<br><br><button class="tb showall" style="background:var(--brand)">Показати всі товари</button></div></div>`;renderToc();
     ['pName','pUp','pc','pt'].forEach(k=>$(k).textContent='');$('pUp').textContent=' ';$('prog').style.width='0';$('bPrev').disabled=$('bFwd').disabled=true;return}
   sc.innerHTML=pages.map((p,pi)=>`<section class="pg" style="grid-template-columns:repeat(${cols},minmax(0,1fr));grid-template-rows:repeat(${rows},minmax(0,1fr))" data-p="${pi}">${p.its.map(card).join('')}</section>`).join('');
   renderToc();
@@ -358,10 +372,10 @@ function build_old(keepItem){
 }
 function ph(i,big){
   let bg=i.g;while(G[bg].p>=0&&G[G[bg].p].p>=0)bg=G[bg].p;const brand=G[bg].n;
-  return `<div class="ph">${i.f?`<img alt="" data-c="${i.f}" data-b="${esc(i.b||i.n)}"${PH[i.f]&&PH[i.f][i.b||i.n]?` src="${PH[i.f][i.b||i.n]}"`:''}>`:`<i>${esc(brand)}</i>`}${i.a&&!big?`<div class="bd">${i.a.map(a=>{const x=mech(a);return `<span class="bw"><em>${esc(x.m)}</em>${x.c?`<small>${esc(x.c)}</small>`:''}</span>`}).join('')}</div>`:''}${i.x&&!big?'<span class="oos">Нет в наличии</span>':''}${i.nw&&!big?'<span class="bnew">Поступление</span>':''}${i.en&&!big?'<span class="bend">Закончился</span>':''}</div>`;
+  return `<div class="ph">${i.f?`<img alt="" data-c="${i.f}" data-b="${esc(i.b||i.n)}"${PH[i.f]&&PH[i.f][i.b||i.n]?` src="${PH[i.f][i.b||i.n]}"`:''}>`:`<i>${esc(brand)}</i>`}${i.a&&!big?`<div class="bd">${i.a.map(a=>{const x=mech(a);return `<span class="bw"><em>${esc(x.m)}</em>${x.c?`<small>${esc(x.c)}</small>`:''}</span>`}).join('')}</div>`:''}${i.x&&!big?'<span class="oos">Немає в наявності</span>':''}${i.nw&&!big?'<span class="bnew">Надходження</span>':''}${i.en&&!big?'<span class="bend">Закінчився</span>':''}</div>`;
 }
 const CI='<svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 2h3.2l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h9.6a1.5 1.5 0 0 0 1.5-1.1L22 6H5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 7h15l-1.8 6.6H7.4z" fill="#FFC83D"/><circle cx="9" cy="20" r="1.9" fill="currentColor"/><circle cx="18" cy="20" r="1.9" fill="currentColor"/></svg>';
-function qc(i){const q=C[kf(i)]||0;return q?`<button class="qm" data-a="-1" aria-label="Меньше">−</button><button class="qn" data-a="n" aria-label="Изменить количество">${q} шт</button><button class="qp" data-a="1" aria-label="Больше">+</button>`:`<button class="qadd" data-a="1">${CI}В корзину</button>`}
+function qc(i){const q=C[kf(i)]||0;return q?`<button class="qm" data-a="-1" aria-label="Менше">−</button><input class="qn" data-a="i" type="number" inputmode="numeric" min="0" max="9999" value="${q}" aria-label="Кількість, шт"><button class="qp" data-a="1" aria-label="Більше">+</button>`:`<button class="qadd" data-a="1">${CI}В кошик</button>`}
 function card(i){return `<div class="c${i.x?' out':''}${C[kf(i)]?' inc':''}" data-i="${i.id}"><div class="hit" data-a="o">${ph(i)}<div class="tx"><div class="nm">${esc(i.n)}</div><div class="ft"><span class="pr">${money(P(i))}</span>${oldTag(i)}${pe(i,1)}<span class="bc">${esc(i.b||'')}</span></div></div></div><div class="qc">${qc(i)}</div></div>`}
 function go_old(pi,instant){
   pi=Math.max(0,Math.min(pages.length-1,pi));
@@ -373,7 +387,7 @@ function setCur_old(pi){
   const path=pathOf(p.g);
   $('pName').textContent=path[path.length-1];
   $('pUp').textContent=path.length>1?path.slice(0,-1).join(' › '):' ';
-  $('pc').textContent=`стр. ${p.k+1} из ${p.n}`;
+  $('pc').textContent=`стор. ${p.k+1} з ${p.n}`;
   $('pt').textContent=`${pi+1} / ${pages.length}`;
   $('prog').style.width=((pi+1)/pages.length*100)+'%';
   $('bPrev').disabled=pi===0;$('bFwd').disabled=pi===pages.length-1;
@@ -382,10 +396,10 @@ function setCur_old(pi){
 }
 function layout(){}
 let io=null;
-function build(keepItem){
+function build(keepItem){updC();
   const byG={};vis().forEach(i=>{(byG[i.g]=byG[i.g]||[]).push(i)});
   pages=[];G.forEach((g,gi)=>{if(byG[gi])pages.push({g:gi,its:byG[gi]})});
-  if(!pages.length){sc.innerHTML=`<div class="empty"><div>${emptyMsg()}<br><br><button class="tb showall" style="background:var(--brand)">Показать все товары</button></div></div>`;renderToc();$('pName').textContent='';$('pUp').textContent=' ';$('pc').textContent='';return}
+  if(!pages.length){sc.innerHTML=`<div class="empty"><div>${emptyMsg()}<br><br><button class="tb showall" style="background:var(--brand)">Показати всі товари</button></div></div>`;renderToc();$('pName').textContent='';$('pUp').textContent=' ';$('pc').textContent='';return}
   sc.innerHTML=pages.map((p,pi)=>{const path=pathOf(p.g);return `<section class="pg" data-p="${pi}"><h2 class="sh2"><small>${esc(path.slice(0,-1).join(' › '))}</small>${esc(path[path.length-1])}</h2><div class="gr">${p.its.map(card).join('')}</div></section>`}).join('');
   renderToc();
   if(io)io.disconnect();
@@ -407,7 +421,7 @@ function renderToc(){
   const depth=g=>{let d=0;while(G[g].p>=0){d++;g=G[g].p}return d};
   const kids=G.map(()=>0);G.forEach((g,gi)=>{if(g.p>=0&&cnt[gi])kids[g.p]++});
   const shown=gi=>{let g=G[gi].p;while(g>=0){if(!OPEN.has(g))return false;g=G[g].p}return true};
-  $('toc').innerHTML='<button class="tn tall" data-all="1"><b>↑ Все товары с начала</b></button>'+G.map((g,gi)=>cnt[gi]?`<div class="tr" data-r="${gi}"${shown(gi)?'':' hidden'} style="padding-left:${depth(gi)*16}px">${kids[gi]?`<button class="tg" data-t="${gi}" aria-label="Раскрыть" aria-expanded="${OPEN.has(gi)}">${OPEN.has(gi)?'▾':'▸'}</button>`:'<span class="tg0"></span>'}<button class="tn l${depth(gi)}" data-g="${gi}"><b>${esc(g.n)}</b><small>${cnt[gi]}</small></button></div>`:'').join('');
+  $('toc').innerHTML='<button class="tn tall" data-all="1"><b>↑ Усі товари з початку</b></button>'+G.map((g,gi)=>cnt[gi]?`<div class="tr" data-r="${gi}"${shown(gi)?'':' hidden'} style="padding-left:${depth(gi)*16}px">${kids[gi]?`<button class="tg" data-t="${gi}" aria-label="Розкрити" aria-expanded="${OPEN.has(gi)}">${OPEN.has(gi)?'▾':'▸'}</button>`:'<span class="tg0"></span>'}<button class="tn l${depth(gi)}" data-g="${gi}"><b>${esc(g.n)}</b><small>${cnt[gi]}</small></button></div>`:'').join('');
   const p=pages[cur];if(p&&p.g>=0){const t=document.querySelector(`.tn[data-g="${p.g}"]`);if(t)t.classList.add('cur')}
 }
 $('toc').addEventListener('click',e=>{const t=e.target.closest('.tg');if(t){const g=+t.dataset.t;if(OPEN.has(g))OPEN.delete(g);else OPEN.add(g);renderToc();return}
@@ -433,15 +447,15 @@ document.addEventListener('keydown',e=>{if($('ovS').classList.contains('on')&&e.
 
 // ===== поиск с фотографиями: карточки как в каталоге, фото подгружаются по мере прокрутки =====
 let SR=[],SN=0,SQ='',ioS=null;
-const HINT='Пишите как удобно: «салфетка», «серветка», «napkin», «salfetka» — по-русски, по-украински, по-английски, можно с ошибками. Или цифры штрих-кода.';
+const HINT='Пишіть як зручно: «серветка», «салфетка», «napkin», «salfetka» — українською, російською, англійською, можна з помилками. Або цифри штрих-коду.';
 function moreS(){const g=$('resg');if(!g||SN>=SR.length)return;const part=SR.slice(SN,SN+40);SN+=part.length;
   g.insertAdjacentHTML('beforeend',part.map(card).join(''));
   [...g.children].slice(-part.length).forEach(c=>ioS.observe(c));const e=$('resm');e.hidden=SN>=SR.length}
 function runS(){const q=$('q').value.trim();if(q.length<2){SR=[];SQ='';$('res').innerHTML='<div class="hint">'+HINT+'</div>';return}
   if(!I.length||!window.SS)return;const key=q+'|'+pk;if(key===SQ)return;SQ=key;
   const F=SS.find(I,q,g=>pathOf(g).slice(1).join(' '));SR=F.r;SN=0;if(ioS)ioS.disconnect();
-  if(!SR.length){$('res').innerHTML='<div class="hint">Ничего не найдено. Попробуйте одно короткое слово, например «гель».</div>';return}
-  $('res').innerHTML=`<div class="hint">${F.soft?'Точно такого нет — вот похожие товары':'Найдено'}: <b>${F.n}</b>${SR.length>F.n?', ниже — похожие товары':''}</div><div class="gr" id="resg"></div><button class="tb" id="resm" hidden>Показать ещё</button>`;
+  if(!SR.length){$('res').innerHTML='<div class="hint">Нічого не знайдено. Спробуйте одне коротке слово, наприклад «гель».</div>';return}
+  $('res').innerHTML=`<div class="hint">${F.soft?'Точно такого немає — ось схожі товари':'Знайдено'}: <b>${F.n}</b>${SR.length>F.n?', нижче — схожі товари':''}</div><div class="gr" id="resg"></div><button class="tb" id="resm" hidden>Показати ще</button>`;
   ioS=new IntersectionObserver(es=>{let a=false;es.forEach(en=>{if(!en.isIntersecting)return;if(en.target.id==='resm'){a=true;return}need(I[+en.target.dataset.i].f);ioS.unobserve(en.target)});fill();if(a)moreS()},{root:$('res'),rootMargin:'500px 0px'});
   moreS();ioS.observe($('resm'));$('res').scrollTop=0}
 let qt;$('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(runS,150)});
@@ -450,28 +464,29 @@ $('res').addEventListener('click',e=>{if(e.target.closest('#resm'))moreS();else 
 
 sc.addEventListener('click',onCard);function onCard(e){if(e.target.closest('.showall')){setMode('all');return}const c=e.target.closest('.c');if(!c)return;const i=I[+c.dataset.i];
   const ab=e.target.closest('[data-a]'),act=ab?ab.dataset.a:'o';
-  if(act==='1'||act==='-1'){const q=Math.max(0,(C[kf(i)]||0)+(+act));setQ(i,q);if(act==='1'&&q===1)toast('Добавлено в корзину');return}
-  $('dt2').innerHTML=`<button class="x dtc" data-close aria-label="Закрыть">×</button>${ph(i,true)}<div class="dtx"><h3>${esc(i.n)}</h3>
-  ${i.a?i.a.map(a=>{const x=mech(a);return `<div class="pa">Акция ${esc(x.m)}${x.c?` — на товары: ${esc(x.c)}`:''}</div>`}).join(''):''}
-  <div class="kv" style="margin-top:8px"><span>Цена${PC?' '+esc(pcName()):''}</span><b class="pr">${money(P(i))}</b></div>
+  if(act==='i'||(act==='o'&&e.target.closest('.qc')))return;
+  if(act==='1'||act==='-1'){if(act==='1'){const b=$('bCart');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}const q=Math.max(0,(C[kf(i)]||0)+(+act));setQ(i,q);if(act==='1'&&q===1)toast('Додано в кошик');return}
+  $('dt2').innerHTML=`<button class="x dtc" data-close aria-label="Закрити">×</button>${ph(i,true)}<div class="dtx"><h3>${esc(i.n)}</h3>
+  ${i.a?i.a.map(a=>{const x=mech(a);return `<div class="pa">Акція ${esc(x.m)}${x.c?` — на товари: ${esc(x.c)}`:''}</div>`}).join(''):''}
+  <div class="kv" style="margin-top:8px"><span>Ціна${PC?' '+esc(pcName()):''}</span><b class="pr">${money(P(i))}</b></div>
   ${deal(i).map(x=>`<div class="kv"><span>${esc(x.t)}</span><b style="font-weight:600">${money(x.v)}</b></div>`).join('')}
-  <div class="qrow"><button class="qbtn" data-q="-1" aria-label="Меньше">−</button><input class="qin" id="qv" type="number" min="0" step="1" inputmode="numeric" value="${C[kf(i)]||''}" placeholder="0" aria-label="Количество, шт"><button class="qbtn" data-q="1" aria-label="Больше">+</button><span class="qu">шт</span></div>
-  <button class="tb addb" id="bAdd" data-i="${i.id}">${C[kf(i)]?'Изменить в корзине':'Добавить в корзину'}</button>
-  <div class="kv" style="margin-top:10px"><span>Штрих-код</span><b>${esc(i.b||'—')}</b></div>
-  <div class="kv"><span>Наличие</span><b>${i.x?'Нет в наличии':'В наличии'}${i.nw?' · поступление на склад':''}${i.en?' · закончился':''}</b></div>
-  <div class="kv"><span>Папка</span><b>${esc(pathOf(i.g).join(' › '))}</b></div></div>`;
+  <div class="qrow"><button class="qbtn" data-q="-1" aria-label="Менше">−</button><input class="qin" id="qv" type="number" min="0" step="1" inputmode="numeric" value="${C[kf(i)]||''}" placeholder="0" aria-label="Кількість, шт"><button class="qbtn" data-q="1" aria-label="Більше">+</button><span class="qu">шт</span></div>
+  <button class="tb addb" id="bAdd" data-i="${i.id}">${C[kf(i)]?'Змінити в кошику':'Додати в кошик'}</button>
+  <div class="kv" style="margin-top:10px"><span>Штрихкод</span><b>${esc(i.b||'—')}</b></div>
+  <div class="kv"><span>Наявність</span><b>${i.x?'Немає в наявності':'Є в наявності'}${i.nw?' · надходження на склад':''}${i.en?' · закінчився':''}</b></div>
+  <div class="kv"><span>Група</span><b>${esc(pathOf(i.g).join(' › '))}</b></div></div>`;
   need(i.f);fill();open('ovD');
   if(act==='n')setTimeout(()=>{const q=$('qv');if(q){q.focus();q.select()}},80)}
 $('dt2').addEventListener('click',e=>{const s=e.target.closest('[data-q]');if(s){const q=$('qv');q.value=Math.max(0,(parseInt(q.value)||0)+(+s.dataset.q));return}
-  const a=e.target.closest('#bAdd');if(a){const i=I[+a.dataset.i];setQ(i,parseInt($('qv').value)||0);close();toast(C[kf(i)]?`В корзине: ${C[kf(i)]} шт`:'Убрано из корзины')}});
+  const a=e.target.closest('#bAdd');if(a){const i=I[+a.dataset.i];setQ(i,parseInt($('qv').value)||0);close();toast(C[kf(i)]?`У кошику: ${C[kf(i)]} шт`:'Прибрано з кошика')}});
 
 
 $('bCart').onclick=()=>{renderCart();open('ovC')};
 $('cl').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const r=b.closest('.ci'),i=I[+r.dataset.i];setQ(i,Math.max(0,(C[kf(i)]||0)+(+b.dataset.d)));renderCart()});
-$('cl').addEventListener('change',e=>{const r=e.target.closest('.ci');if(!r)return;const i=I[+r.dataset.i];setQ(i,Math.max(0,parseInt(e.target.value)||0));renderCart()});
-['oName','oNote'].forEach(k=>{try{$(k).value=localStorage.getItem('optk_order_'+k)||''}catch(e){}$(k).addEventListener('input',()=>{try{localStorage.setItem('optk_order_'+k,$(k).value)}catch(e){}$(k).classList.remove('bad');if(!document.querySelector('.cf input.bad'))$('cmsg').textContent='Нажмите кнопку менеджера. Если телефон спросит «Открыть ссылку?» — нажмите «Открыть». В WhatsApp нажмите «Отправить».';links()})});
+$('cl').addEventListener('change',e=>{const r=e.target.closest('.ci');if(!r)return;const i=I[+r.dataset.i];const el=e.target;if(parseInt(el.value,10)>0){el.value=C[kf(i)]||el.value;return}setTimeout(()=>{if(el.isConnected&&!(parseInt(el.value,10)>0)){setQ(i,0);renderCart()}},250)});
+['oName','oNote'].forEach(k=>{try{$(k).value=localStorage.getItem('optk_order_'+k)||''}catch(e){}$(k).addEventListener('input',()=>{try{localStorage.setItem('optk_order_'+k,$(k).value)}catch(e){}$(k).classList.remove('bad');if(!document.querySelector('.cf input.bad'))$('cmsg').textContent='Натисніть кнопку менеджера. Якщо телефон запитає «Відкрити посилання?» — натисніть «Відкрити». У WhatsApp натисніть «Надіслати».';links()})});
 $('bSentN').onclick=()=>{$('sent').hidden=true};
-$('bSentY').onclick=()=>{$('sent').hidden=true;$('oNote').value='';try{localStorage.removeItem('optk_order_oNote')}catch(e){}$('bClr').onclick();toast('Спасибо! Корзина очищена')};
+$('bSentY').onclick=()=>{$('sent').hidden=true;$('oNote').value='';try{localStorage.removeItem('optk_order_oNote')}catch(e){}$('bClr').onclick();toast('Дякуємо! Кошик очищено')};
 $('bClr').onclick=()=>{Object.keys(C).forEach(k=>delete C[k]);try{localStorage.setItem(CK,'{}')}catch(e){}document.querySelectorAll('.c[data-i]').forEach(c=>{c.classList.remove('inc');const b=c.querySelector('.qc');if(b)b.innerHTML=qc(I[+c.dataset.i])});renderCart();close()};
 
 let rt;const _ro=(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!I.length)return;const oc=cols,orr=rows;layout();
@@ -487,8 +502,28 @@ fetch('catalog.json').then(r=>r.json()).then(d=>{
   counts();
   document.querySelectorAll('.fc').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===mode));
   build(null);
-}).catch(()=>{sc.innerHTML='<div class="empty">Не удалось загрузить каталог. Проверьте интернет и обновите страницу.</div>'});
+}).catch(()=>{sc.innerHTML='<div class="empty">Не вдалося завантажити каталог. Перевірте інтернет і оновіть сторінку.</div>'});
 }
 </script>
+<style>
+/* корзина как в «Точке чистоти» (просьба Елены 16.12.2026) */
+.qadd{background:#FFC83D!important;color:#1b2559!important}
+.qadd .cico{color:#1b2559!important}.qadd .cico path[fill="#FFC83D"],.cartb .cico path[fill="#FFC83D"]{fill:#fff}
+.c.inc .qc{background:#12a150;border-radius:12px;margin:6px 8px 8px;padding:0;gap:0;align-items:center}
+.c.inc .qm,.c.inc .qp{flex:1;min-width:0;padding:0;background:transparent;color:#fff;min-height:48px}
+.c.inc input.qn{flex:none;width:58px;min-height:36px;height:36px;border:0;border-radius:9px;background:#fff;color:#101a2e;text-align:center;font:inherit;font-weight:800;font-size:17px;padding:0;outline:none;-moz-appearance:textfield;appearance:textfield}
+.c.inc input.qn:focus{box-shadow:0 0 0 3px #FFC83D}
+#bCart{flex:none}
+@media(max-width:480px){#bCart{font-size:0!important;padding:0 14px!important}#bCart .cico{width:26px;height:26px;margin:0!important}}
+input.qn::-webkit-inner-spin-button,input.qn::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.cartb{position:relative;overflow:visible!important}
+.cartb b{position:absolute;right:-6px;top:-6px;margin:0!important;min-width:22px;height:22px;padding:0 5px!important;border-radius:11px;background:#e0263c!important;color:#fff!important;font-size:12.5px!important;line-height:22px;text-align:center}
+@keyframes bump{40%{transform:scale(1.14)}}.bump{animation:bump .35s ease}
+.cbar.on{padding:6px 8px 6px 14px}
+.cbar.on b.cbt{display:flex;flex-direction:column;align-items:flex-start;gap:1px;margin-right:auto;font-size:18px;line-height:1.15}
+.cbar.on b.cbt small{font-size:13px;font-weight:700;opacity:.95}
+.cbar.on span.cbo{background:#FFC83D;color:#1b2559;border-radius:11px;padding:11px 14px;font-size:15px}
+.tot{flex-wrap:wrap}.tot .tq{flex:1 0 100%;display:flex;justify-content:space-between;font-size:15px;font-weight:600;margin-bottom:4px}
+</style>
 </body>
 </html>
