@@ -276,7 +276,7 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
   </div>
 </section>
 <div class="foot">Точка чистоти · <a href="https://www.instagram.com/tochka_chistoti/" target="_blank" rel="noopener">@tochka_chistoti</a></div>
-<div class="ver">Версія 55</div>
+<div class="ver">Версія 56</div>
 
 <div class="cartbar empty0" id="cartbar">
   <svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 2h3.2l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h9.6a1.5 1.5 0 0 0 1.5-1.1L22 6H5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 7h15l-1.8 6.6H7.4z" class="cf"/><circle cx="9" cy="20" r="1.9" fill="currentColor"/><circle cx="18" cy="20" r="1.9" fill="currentColor"/></svg>
@@ -414,6 +414,27 @@ const LAT={a:'а',b:'б',c:'к',d:'д',e:'е',f:'ф',g:'г',h:'х',i:'и',j:'д�
 const lat2cy=w=>w.replace(/sh/g,'ш').replace(/ch/g,'ч').replace(/zh/g,'ж').replace(/kh/g,'х').replace(/ts/g,'ц').replace(/[a-z]/g,c=>LAT[c]);
 const SYNF={};for(const k in SYN){const v=SYN[k],fk=fold(k);if(fk.length<3||(fk!==k&&fk.length<4))continue;SYNF[fk]=(Array.isArray(v)?v:[v]).map(fold)}
 const EX={'кон':['кин','коник','коня']};
+/* ---- англійські слова та неперемкнута розкладка (Елена 16.12.2026) ---- */
+const EN={};'pan:сковор,каструл|frying:сковор|skillet:сковор|wok:вок,сковор|pot:каструл|saucepan:каструл,ківш|casserole:каструл,форм|stewpot:каструл|ladle:ополон,ківш|kettle:чайник|teapot:чайник,заварн|tea:чай|coffee:кав|cup:чашк,кухл,кружк|mug:кружк,кухл,чашк|saucer:блюдц|plate:таріл|dish:блюд,таріл,форм|platter:блюд|bowl:салатн,миск,піал|salad:салат|soup:суп,таріл|glass:келих,склянк,стакан,бокал|wineglass:келих,бокал|goblet:келих,бокал|tumbler:склянк,стакан|shot:чарк|wine:вин|champagne:шампан|beer:пив|whiskey:віск|whisky:віск|jug:глек,глечик,графин,кувшин|pitcher:глек,глечик,графин,кувшин|carafe:графин,карафа|decanter:декантер,графин|bottle:пляш,бутил|knife:ніж ,ножі,ножа,ножів|scissors:ножиц|spoon:ложк,ложок|teaspoon:ложк,ложок|fork:вилк,вилок,виделк,виделок|cutlery:столов,вилк,виделк,ложк|lid:кришк|cover:кришк|thermos:термос|flask:термос,фляг|board:дошк|cutting:дошк,обробн|grater:терк|colander:друшл|sieve:сит|strainer:сит,друшл|whisk:вінчик|spatula:лопат|turner:лопат|tongs:щипц|peeler:овочечист,чистк|rolling:качалк|funnel:лійк|mold:форм|mould:форм|baking:випіч,запік,бісквіт,деко,форм|bakeware:форм,деко|cake:торт,кекс,бісквіт|muffin:кекс,мафін|pizza:піц|container:ємн,контейнер|jar:банк|canister:банк,ємн|box:короб,бокс,ящик|lunchbox:ланч|storage:зберіган,ємн,банк|tray:піднос,таця,таць|basket:кошик,корзин|stand:підставк|holder:тримач,підставк|towel:рушник|napkin:серветк|tablecloth:скатерт|runner:ранер,доріжк|scales:ваги|scale:ваги|kitchen:кухон,кухн|butter:маслян|sugar:цукор,цукр|salt:сіль,солон|pepper:перц|spice:спец|vase:ваз|flower:квіт|flowers:квіт|branch:гілк,гілоч|wreath:вінок,вінк|garland:гірлянд|lights:гірлянд|light:гірлянд,світил|lamp:ламп,світил|led:led|candle:свічк,свічок|candlestick:свічник|lantern:ліхтар|star:зірк,зіроч|snowflake:сніжин|snow:сніг,сніжин,сніго|snowman:сніговик|santa:санта,миколай,мороз|claus:санта,миколай,мороз|angel:янгол|deer:олен|reindeer:олен|bear:ведмед,ведмеж|teddy:тедді,ведмед|bird:птах,пташ|house:будин|gnome:гном|elf:ельф|nutcracker:лускун|horse:кін ,коник,коня|rabbit:кролик,зайч,заєць|bunny:кролик,зайч,заєць|owl:сов|christmas:новоріч,різдв,ялин|xmas:новоріч,різдв,ялин|tree:ялин|ball:кул|bauble:кул|ornament:прикрас,підвіс,іграш|decoration:прикрас,декор|decor:декор|figurine:фігур|figure:фігур|toy:іграш|bow:бант|ribbon:стрічк|set:набір,набор|gift:подарун|glassware:келих,склянк,стакан|dinnerware:таріл,сервіз|tableware:таріл,сервіз|porcelain:порцелян,фарфор|ceramic:керам|glasses:келих,склянк,стакан,бокал|wooden:дерев,бамбук|wood:дерев,бамбук|bamboo:бамбук|cast:чавун|iron:чавун|silicone:силікон|steel:нерж,сталь|white:біл|black:чорн|red:червон|green:зелен|blue:синій,синя,синє,блакит|pink:рожев|gold:золот|golden:золот|silver:сріб,срібл|grey:сір|gray:сір|brown:коричн|beige:беж|big:велик|large:велик|small:мал|deep:глибок'.split('|').forEach(x=>{const [k,v]=x.split(':');EN[k]=1;EX['@'+k]=v.split(',').map(fold)});
+const LAY={q:'й',w:'ц',e:'у',r:'к',t:'е',y:'н',u:'г',i:'ш',o:'щ',p:'з','[':'х',']':'ї',a:'ф',s:'і',d:'в',f:'а',g:'п',h:'р',j:'о',k:'л',l:'д',';':'ж',"'":'є',z:'я',x:'ч',c:'с',v:'м',b:'и',n:'т',m:'ь',',':'б','.':'ю','`':'ё'};
+const YAL={'ы':'s','э':"'",'ъ':']'};for(const k in LAY)YAL[LAY[k]]=k;
+const enKey=w=>EN[w]?w:w.length>3&&w.endsWith('es')&&EN[w.slice(0,-2)]?w.slice(0,-2):w.endsWith('s')&&EN[w.slice(0,-1)]?w.slice(0,-1):w==='knives'?'knife':'';
+const KN={};
+const known=w=>w in KN?KN[w]:KN[w]=variants(w).some(v=>DATA.items.some(i=>hay(i).includes(' '+v)));
+const clean=w=>w.replace(/[^a-zа-яіїєґ0-9]+/g,'');
+function qword(raw){  // слово, як його набрали → слово, за яким шукаємо
+  const w=clean(norm(raw).replace(/^№/,''));
+  if(!w||/^\d+$/.test(w))return w;
+  const lat=/[a-z]/.test(w),e=lat&&enKey(w);if(e)return '@'+e;
+  const lit=fold(lat?lat2cy(w):w);
+  if(raw.length<3||known(lit))return lit;
+  const T=lat?LAY:YAL,c=clean([...raw].map(x=>T[x]||x).join(''));
+  if(c.length>2){
+    if(lat){const f=fold(c);if(known(f))return f}
+    else {const e2=enKey(c);if(e2)return '@'+e2;const f=fold(lat2cy(c));if(/^[a-z]+$/.test(c)&&c.length>3&&known(f))return f}}
+  if(lat&&w.length>3){const k=Object.keys(EN).find(k=>k.length>3&&k[0]===w[0]&&lev(w,k,1)<=1);if(k)return '@'+k}
+  return lit;
+}
 // для схожих: о≈а, е≈и (як чуємо, так і пишемо)
 const vf=s=>s.replace(/о/g,'а').replace(/е/g,'и');
 function lev(a,b,max){
@@ -435,12 +456,14 @@ function words(i){
 const SECTNAME={};
 function hay(i){return ' '+words(i).join(' ')+' '}
 function wordHit(s,w,i){
+  if(w[0]==='@'&&(' '+i.n.toLowerCase().replace(/[^a-z0-9]+/g,' ')+' ').includes(' '+w.slice(1)+' ')) return true;
   if(/^\d+$/.test(w)){ if(String(i.c)===w) return true; return s.includes(' '+w) }
   return variants(w).some(x=>s.includes(' '+x));
 }
 let bcHash=null,fuzzy=false;
 const FV={};
 function fvars(w){  // слово з помилкою + схожі слова зі словника (бакал → бокал → келих)
+  if(w[0]==='@')return variants(w);
   if(FV[w])return FV[w];const r=new Set([variants(w)[0]]);const a=vf(w);
   for(const k in SYNF){if(k.length<4)continue;const b=vf(k);if(lev(a.slice(0,b.length),b,1)<=1)SYNF[k].forEach(x=>r.add(x))}
   return FV[w]=[...r];
@@ -459,9 +482,7 @@ function filtered(){
       const hit=a.filter(i=>i.h===bcHash);
       if(hit.length) return hit;
     }
-    const ws=norm(query).split(/\s+/).filter(Boolean).map(w=>w.replace(/^№/,''));
-    const ws2=ws.map(w=>w.replace(/[^a-zа-яіїєґ0-9]+/g,'')).filter(Boolean);
-    const wf=ws2.map(w=>/^\d+$/.test(w)?w:fold(/[a-z]/.test(w)?lat2cy(w):w));
+    const wf=query.toLowerCase().split(/\s+/).map(qword).filter(Boolean);
     const strict=a.filter(i=>{const s=hay(i);return wf.every(w=>wordHit(s,w,i))});
     fuzzy=false;
     if(strict.length) a=strict;
