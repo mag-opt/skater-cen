@@ -278,7 +278,7 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
   </div>
 </section>
 <div class="foot">Точка чистоти · <a href="https://www.instagram.com/tochka_chistoti/" target="_blank" rel="noopener">@tochka_chistoti</a></div>
-<div class="ver">Версія 64-проба</div>
+<div class="ver">Версія 65-проба</div>
 
 <div class="cartbar empty0" id="cartbar">
   <svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 2h3.2l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h9.6a1.5 1.5 0 0 0 1.5-1.1L22 6H5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 7h15l-1.8 6.6H7.4z" class="cf"/><circle cx="9" cy="20" r="1.9" fill="currentColor"/><circle cx="18" cy="20" r="1.9" fill="currentColor"/></svg>
@@ -549,10 +549,11 @@ function setQty(c,q){
   if($('view').classList.contains('open')&&$('view').dataset.c==c) $('vctl').innerHTML=ctrl(it,1);
   bar();if($('cart').classList.contains('open'))drawCart();
 }
+const pozN=n=>n+' '+(n%10===1&&n%100!==11?'позиція':n%10>1&&n%10<5&&(n%100<12||n%100>14)?'позиції':'позицій');
 function bar(){
   const k=calc();
   $('cartbar').classList.toggle('empty0',!k.n);$('tcN').textContent=k.n||'';
-  $('cbCnt').textContent=k.n?`${k.n} шт. у кошику`:'Кошик порожній — натисніть «У кошик» під товаром';
+  $('cbCnt').textContent=k.n?`${k.n} шт. · ${pozN(k.rows.length)}`:'Кошик порожній — натисніть «У кошик» під товаром';
   $('cbSum').textContent=money(k.total);
 }
 function drawCart(){
@@ -562,7 +563,7 @@ function drawCart(){
     <div class="t"><div>${esc(it.n)}</div><small class="${it.d?'sl':''}">№ ${it.c} · ${money(price(it))}${it.u?' за 1 шт.':''}${it.d?' · акція':''}</small></div>
     <span class="ctl">${ctrl(it)}</span></div>`).join('');
   $('nudge').innerHTML='';$('ono').textContent='Номер замовлення: '+orderNo(k);
-  $('tot').innerHTML=`<div><span>Сума</span><span>${money(k.sub)}</span></div>`+
+  $('tot').innerHTML=`<div><span>Кількість</span><span><b>${k.n} шт.</b> · ${pozN(k.rows.length)}</span></div><div><span>Сума</span><span>${money(k.sub)}</span></div>`+
     (k.disc?`<div class="dsc"><span>Знижка 10%</span><span>−${money(k.disc)}</span></div>`:'')+
     `<div class="big"><span>До сплати</span><span>${money(k.total)}</span></div>`;
 }
@@ -580,7 +581,7 @@ function orderText(){
     if(who)L.push(who);
     if(f.np)L.push('НП: '+f.np);
     if(f.com)L.push('Коментар: '+f.com);
-    L.push('');
+    L.push('Усього: '+k.n+' шт. · '+pozN(k.rows.length),'');
     if(m)k.rows.forEach(([it,q],i)=>L.push(`${i+1}. №${it.c}${bc&&it.b?' · ШК '+it.b:''} · ${shortName(it.n,m)} — ${q} шт`));
     else L.push(`Товарів: ${k.rows.length}, повний список за посиланням`);
     L.push('','Фото і ціни: '+link);
@@ -626,7 +627,8 @@ document.addEventListener('click',e=>{
 let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);$('qx').style.display=e.target.value?'block':'none';qt=setTimeout(async()=>{query=e.target.value.trim();await hashBc(query);render()},200)});
 $('qx').onclick=()=>{$('q').value='';$('qx').style.display='none';query='';render()};
 $('topCart').onclick=$('cartbar').onclick=()=>{drawCart();open('cart')};
-// кількість можна вписати цифрою
+// кількість можна вписати цифрою; рахуємо одразу під час набору, не чекаючи, поки клавіатура сховається
+document.addEventListener('input',e=>{const c=e.target.dataset.q,q=parseInt(e.target.value,10);if(c&&q>0){cart[c]=Math.min(999,q);save();bar()}});
 document.addEventListener('focusin',e=>{if(e.target.dataset.q)e.target.select()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.q)e.target.blur()});
 document.addEventListener('change',e=>{const c=e.target.dataset.q;if(c)setQty(c,parseInt(e.target.value,10)||0)});
