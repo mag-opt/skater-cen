@@ -55,7 +55,7 @@ fetch('catalog.json?v='+Date.now().toString().slice(0,7)).then(r=>r.json()).then
     const it=BY[c];const r=MAP&&MAP[c];
     const name=it?it.n:(r?r[2]:'Товар більше не в каталозі');
     let pr='';
-    if(it){const p=it.d||it.p;sub+=p*q;if(!it.d)reg+=p*q;pr=`${money(p)}${it.u?' за 1 шт.':''}${it.d?' · акція':''} · разом ${money(p*q)}`}
+    if(it){const p=it.d||it.p;sub+=p*q;if(!it.d)reg+=p*q;pr=`${money(p)}${it.u?' за 1 '+(it.u===1?'шт.':it.u):''}${it.d?' · акція':''} · разом ${money(p*q)}`}
     pcs+=q;
     const img=it&&it.i?`<img src="ph/${c}.webp${it.i>1?'?v='+it.i:''}" alt="" loading="lazy">`:'<div class="np"></div>';
     // артикул — з таблиці Елени (якщо завантажена на телефоні); штрихкод — завжди з каталогу (поле b), інакше з таблиці
