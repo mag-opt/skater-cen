@@ -276,7 +276,7 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
   </div>
 </section>
 <div class="foot">Точка чистоти · <a href="https://www.instagram.com/tochka_chistoti/" target="_blank" rel="noopener">@tochka_chistoti</a></div>
-<div class="ver">Версія 73</div>
+<div class="ver">Версія 74</div>
 
 <div class="cartbar empty0" id="cartbar">
   <svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 2h3.2l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h9.6a1.5 1.5 0 0 0 1.5-1.1L22 6H5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 7h15l-1.8 6.6H7.4z" class="cf"/><circle cx="9" cy="20" r="1.9" fill="currentColor"/><circle cx="18" cy="20" r="1.9" fill="currentColor"/></svg>
@@ -688,7 +688,7 @@ if(!WHATSAPP_PHONE)$('sWa').style.display='none';
 
 function refreshAll(){document.querySelectorAll('.card').forEach(el=>{const c=el.id.slice(1);el.querySelector('.ctl').innerHTML=ctrl(BY[c],1)});bar();drawCart()}
 
-fetch('catalog.json?v=70').then(r=>r.json()).then(d=>{
+fetch('catalog.json?v=71').then(r=>r.json()).then(d=>{
   // «Новинка» стоїть 15 днів від дати nd, потім зникає сама
   d.items.forEach(i=>{if(i.nw&&i.nd&&Date.now()>=Date.parse(i.nd)+15*864e5)i.nw=0});
   DATA=d;SECT=d.sections;GROUPS=d.groups||[];GROUPS.forEach(g=>g[2].forEach(k=>GOF[k]=g));SECT.forEach(x=>SECTNAME[x[0]]=x[1]);const ord={};SECT.forEach((s,i)=>ord[s[0]]=i);d.items.sort((a,b)=>ord[a.s]-ord[b.s]);d.items.forEach(i=>BY[i.c]=i);
