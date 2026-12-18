@@ -302,7 +302,7 @@ $('toc').addEventListener('click',e=>{const t=e.target.closest('.tg');if(t){cons
 function open(id){$(id).classList.add('on');if(id==='ovS')setTimeout(()=>$('q').focus(),50);if(id==='ovToc'){const c=document.querySelector('.tn.cur');if(c)c.scrollIntoView({block:'center'})}}
 function close(){if($('ovD').classList.contains('on')&&$('ovS').classList.contains('on')){$('ovD').classList.remove('on');return}document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'))}
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))close()}));
-$('bToc').onclick=()=>{OPEN=new Set();const p=pages[cur];if(p&&p.g>=0){let g=G[p.g].p;while(g>=0){OPEN.add(g);g=G[g].p}}renderToc();open('ovToc')};
+$('bToc').onclick=()=>{if(mode!=='all'){const p0=pages[cur];setMode('all',p0&&p0.its[0]?p0.its[0].id:null)}OPEN=new Set();const p=pages[cur];if(p&&p.g>=0){let g=G[p.g].p;while(g>=0){OPEN.add(g);g=G[g].p}}renderToc();open('ovToc')};
 $('bSearch').onclick=()=>open('ovS');
 
 function pmShow(on){const b=$('bPrice'),m=$('pm');if(on){m.style.left=b.offsetLeft+'px';m.style.right='auto';m.style.top=(b.offsetTop+b.offsetHeight+4)+'px'}$('pm').hidden=!on;$('bPrice').setAttribute('aria-expanded',on)}
