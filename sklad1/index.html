@@ -174,7 +174,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offse
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=p=>p.toFixed(2).replace('.',',')+' грн';
-const mech=a=>{const all=[...a.matchAll(/\d+\s*\+\s*\d+/g)];let m='',c=a;
+const mech=a=>{a=a.replace(/^\s*\d+\s*\/\s*(?=скидка)/i,'');const all=[...a.matchAll(/\d+\s*\+\s*\d+/g)];let m='',c=a;
   if(all.length){const l=all[all.length-1];m=l[0].replace(/\s/g,'');c=a.slice(0,l.index)+a.slice(l.index+l[0].length)}
   else{let p=a.match(/(\d+(?:,\d+){2,})\s*%/);if(p)m='−'+p[1].split(',').join('/')+'%';else{p=a.match(/(\d+(?:[.,]\d+)?)\s*%/);if(p)m='−'+p[1]+'%'}
     c=a.replace(/-?\s*\d+(?:[.,]\d+)*\s*%/g,'').replace(/снижение|скидка/gi,'')}
@@ -189,8 +189,10 @@ function deal(i){if(!i.a)return [];const out=[],p=P(i);
   i.a.forEach(a=>{const m=mech(a).m;let r;
     if((r=m.match(/^(\d+)\+(\d+)$/))){const n=+r[1],f=+r[2];if(n>0&&f>0)out.push({t:'При '+m+' за 1 шт',v:p*n/(n+f)})}
     else if((r=m.match(/^−(\d+(?:[.,]\d+)?)%$/))){const q=parseFloat(r[1].replace(',','.'));if(q>0&&q<100)out.push({t:'Со скидкой '+m,v:p*(1-q/100)})}});
+  const sk=[],nm=[];i.a.forEach(a=>{const m=mech(a).m;let r;if(r=m.match(/^(\d+)\+(\d+)$/))nm.push(+r[1]/(+r[1]+ +r[2]));else if(r=m.match(/^−(\d+(?:[.,]\d+)?)%$/))sk.push(1-parseFloat(r[1].replace(',','.'))/100)});
+  if(out.length===2&&sk.length===1&&nm.length===1){const M=i.a.map(a=>mech(a).m).find(m=>/\+/.test(m)),q=out.find(x=>!x.t.includes(M));return [q,{t:'При условии '+M+' за 1 шт, вместе со скидкой',v:p*sk[0]*nm[0],b:1}]}
   return out}
-const pe=(i,g)=>deal(i).map(x=>`<small class="pe" title="${esc(x.t)}">${num(x.v)}${g?' грн':''}</small>`).join('');
+const pe=(i,g)=>deal(i).map(x=>`<small class="pe"${x.b?' style="color:#c62828;font-weight:700"':''} title="${esc(x.t)}">${num(x.v)}${g?' грн':''}</small>`).join('');
 function renderSeg(){$('pcN').textContent=pcName();$('seg').innerHTML=PC.map(c=>`<button class="sg" role="radio" data-k="${esc(c.k)}" aria-checked="${c.k===pk}">${esc(c.n)}</button>`).join('')}
 const conds=i=>(i.a||[]).map(mech).filter(x=>x.c).map(x=>x.m+' · '+x.c).join('; ');
 let G=[],I=[],pages=[],secFirst={},mode='all',cmp=null,cur=0,per=6,cols=2,rows=3;
@@ -333,7 +335,7 @@ sc.addEventListener('click',onCard);function onCard(e){if(e.target.closest('.sho
   $('dt2').innerHTML=`<button class="x dtc" data-close aria-label="Закрыть">×</button>${ph(i,true)}<div class="dtx"><h3>${esc(i.n)}</h3>
   ${i.a?i.a.map(a=>{const x=mech(a);return `<div class="pa">Акция ${esc(x.m)}${x.c?` — на товары: ${esc(x.c)}`:''}</div>`}).join(''):''}
   <div class="kv" style="margin-top:8px"><span>Цена${PC?' '+esc(pcName()):''}</span><b class="pr">${money(P(i))}</b></div>
-  ${deal(i).map(x=>`<div class="kv"><span>${esc(x.t)}</span><b style="font-weight:600">${money(x.v)}</b></div>`).join('')}
+  ${deal(i).map(x=>`<div class="kv"${x.b?' style="color:#c62828;font-weight:700"':''}><span${x.b?' style="color:inherit"':''}>${esc(x.t)}</span><b style="font-weight:${x.b?700:600};${x.b?'color:inherit':''}">${money(x.v)}</b></div>`).join('')}
   ${PC?`<div class="kv"><span>Все категории</span><b style="font-weight:500">${PC.map(c=>esc(c.n)+' '+num(typeof i[c.k]==='number'?i[c.k]:i.p)).join(' · ')}</b></div>`:''}
   <div class="kv"><span>Штрих-код</span><b>${esc(i.b||'—')}</b></div>
   <div class="kv"><span>Наличие</span><b>${i.x?'Нет в наличии':'В наличии'}${i.nw?' · поступление на склад':''}${i.en?' · закончился':''}</b></div>
