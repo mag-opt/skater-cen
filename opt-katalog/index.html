@@ -494,7 +494,7 @@ let rt;const _ro=(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!I.length)return;c
 
 fetch('catalog.json').then(r=>r.json()).then(d=>{
   G=d.groups;I=d.items.filter(i=>{let g=i.g;while(g>=0){if(/удал[её]н/i.test(d.groups[g].n))return false;g=d.groups[g].p}return true}).map((i,k)=>(i.id=k,i));I.forEach(i=>{if(i.a){i.a=i.a.flatMap(a=>a.split(';')).map(s=>s.trim()).filter(s=>s&&!/чистюл/i.test(s));if(!i.a.length)delete i.a}});KI={};I.forEach(i=>KI[kf(i)]=i);updC();
-  {const m=(d.date||'').match(/(\d{1,2}\.\d{2})\.\d{2,4}/);$('dt').textContent=m?m[1]:''}if(d.wh)$('wh').textContent=d.wh;
+  {const m=(d.date||'').match(/(\d{1,2}\.\d{2})\.\d{2,4}/);$('dt').textContent=d.upd||(m?m[1]:'')}if(d.wh)$('wh').textContent=d.wh;
   cmp=d.cmp||null;
   if(d.pc&&I.some(i=>'pv' in i||'po' in i)){PC=d.pc;if(!PC.some(c=>c.k===pk))pk='p';renderSeg();$('bPrice').hidden=false}else pk='p';
   G.forEach((g,gi)=>{if(g.p<0){const o=document.createElement('option');o.value=gi;o.textContent=g.n;$('whSel').appendChild(o)}});
