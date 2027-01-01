@@ -291,7 +291,7 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
   </div>
 </section>
 <div class="foot">Точка чистоти · <a href="https://www.instagram.com/tochka_chistoti/" target="_blank" rel="noopener">@tochka_chistoti</a></div>
-<div class="ver">Версія 165-проба</div>
+<div class="ver">Версія 166-проба</div>
 
 <div class="cartbar empty0" id="cartbar">
   <svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 2h3.2l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h9.6a1.5 1.5 0 0 0 1.5-1.1L22 6H5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 7h15l-1.8 6.6H7.4z" class="cf"/><circle cx="9" cy="20" r="1.9" fill="currentColor"/><circle cx="18" cy="20" r="1.9" fill="currentColor"/></svg>
@@ -524,8 +524,10 @@ function filtered(){
   }
   if(cur==='sale'){a=a.filter(SL);
     if(!query){const by={};for(const i of a)(by[i.s]=by[i.s]||[]).push(i);  // Акції по папках: спочатку сковороди, далі більші папки (Елена 01.01.2027)
-      const ks=Object.keys(by).sort((x,y)=>x==='skovorody'?-1:y==='skovorody'?1:by[y].length-by[x].length);
-      a=[];for(const k of ks)for(const i of ordS(by[k],k))a.push(Object.assign(Object.create(i),{_s:k}))}}
+      const SF=DATA.sfirst||[],f0=(DATA.items.find(i=>i.c===SF[0])||{}).s,pr=k=>k===f0?0:k==='skovorody'?1:2;  // Акції починаються з колекції sfirst (Елена 01.01.2027: Lady Diamond), далі сковороди
+      const ks=Object.keys(by).sort((x,y)=>pr(x)-pr(y)||by[y].length-by[x].length);
+      const sfo=(arr)=>[...SF.map(c=>arr.find(i=>i.c===c)).filter(Boolean),...arr.filter(i=>!SF.includes(i.c))];
+      a=[];for(const k of ks)for(const i of sfo(ordS(by[k],k)))a.push(Object.assign(Object.create(i),{_s:k}))}}
     else if(cur==='new') a=a.filter(i=>i.nw&&(!NWD||i.nd===NWD));
   else if(cur==='nov'){const s=new Set(DATA.nov||[]);a=a.filter(i=>i.nw&&s.has(i.c))}  // банер «Новинки в асортименті» — лише новий товар Бона Ді (Елена 01.01.2027)  // посилання «тільки новинки» для Олени (29.12.2026): ?s=new&d=ГГГГ-ММ-ДД
   else if(cur.startsWith('g:')){const g=grpOf(cur);
@@ -546,11 +548,11 @@ function homeG(){
   const sale=DATA.items.filter(SL);let h='';
   const gt=([k,n,ss,cv])=>`<button class="gt${k==='ny'?' sale':''}" data-s="g:${k}"><img src="${phOf(cv)}" alt="" loading="lazy"><div class="tl"><b>${n}</b><span>${cnt(ss)} товарів</span><small>${ss.map(x=>SECTNAME[x]).join(' · ')}</small></div></button>`
   for(const g of GROUPS) if(g[0]!=='ny') h+=gt(g);   // Новий рік — в самому кінці, після Акцій (Елена 01.01.2027)
-  if(sale.length){const cv=sale.find(i=>i.i&&i.s==='skovorody')||sale.find(i=>i.i);h+=`<button class="gt sale" data-s="sale">${cv?`<img src="${phSrc(cv)}" alt="" loading="lazy">`:''}<div class="tl"><b>Акції</b><span>${sale.length} товарів зі знижкою</span></div></button>`}
+  if(sale.length){const cv=sale.find(i=>i.i&&i.c===DATA.scov)||sale.find(i=>i.i&&i.s==='skovorody')||sale.find(i=>i.i);h+=`<button class="gt sale" data-s="sale">${cv?`<img src="${phSrc(cv)}" alt="" loading="lazy">`:''}<div class="tl"><b>Акції</b><span>${sale.length} товарів зі знижкою</span></div></button>`}
   for(const g of GROUPS) if(g[0]==='ny') h+=gt(g);
   const ci=(k,n,cv,c='')=>`<button data-s="${k}"><i><img src="${cv}" alt="" loading="lazy"></i><div class="${c}">${n}</div></button>`;
   let cr='';for(const g of GROUPS) if(g[0]!=='ny') cr+=ci('g:'+g[0],g[1].split(' ')[0],phOf(g[3]));
-  if(sale.length){const cv=sale.find(i=>i.i&&i.s==='skovorody')||sale.find(i=>i.i);cr+=ci('sale','Акції −%',phSrc(cv),'sl')}
+  if(sale.length){const cv=sale.find(i=>i.i&&i.c===DATA.scov)||sale.find(i=>i.i&&i.s==='skovorody')||sale.find(i=>i.i);cr+=ci('sale','Акції −%',phSrc(cv),'sl')}
   for(const g of GROUPS) if(g[0]==='ny') cr+=ci('g:'+g[0],'Новий рік',phOf(g[3]),'sl');
   const NV=new Set(DATA.nov||[]),nw=false&&DATA.items.some(i=>i.nw&&NV.has(i.c));  // банер сховано (Елена 01.01.2027: «поки прибери»)  // банер «Новинки» — стиль Елени 01.01.2027
   $('main').innerHTML=`<div class="circ">${cr}</div>${nw?'<button class="nov" data-s="nov"><div><b>Новинки<br>в асортименті</b><span>Дивитись →</span></div></button>':''}<div class="sec-h"><h2>Каталог</h2></div><div class="gtiles">${h}</div>`;
@@ -720,7 +722,7 @@ if(!WHATSAPP_PHONE)$('sWa').style.display='none';
 
 function refreshAll(){document.querySelectorAll('.card').forEach(el=>{const c=el.id.slice(1);el.querySelector('.ctl').innerHTML=ctrl(BY[c],1)});bar();drawCart()}
 
-fetch('catalog.json?v=p165').then(r=>r.json()).then(d=>{
+fetch('catalog.json?v=p166').then(r=>r.json()).then(d=>{
   // «Новинка» стоїть 15 днів від дати nd, потім зникає сама
   d.items.forEach(i=>{if(i.nw&&i.nd&&Date.now()>=Date.parse(i.nd)+15*864e5)i.nw=0});
   DATA=d;SECT=d.sections;GROUPS=d.groups||[];GROUPS.forEach(g=>g[2].forEach(k=>GOF[k]=g));SECT.forEach(x=>SECTNAME[x[0]]=x[1]);const ord={};SECT.forEach((s,i)=>ord[s[0]]=i);d.items.sort((a,b)=>ord[a.s]-ord[b.s]);d.items.forEach(i=>BY[i.c]=i);
