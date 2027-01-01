@@ -42,7 +42,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .top .logo b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:25px;letter-spacing:.2em;text-transform:uppercase;line-height:1.1}
 .top .logo span{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
 .top .logo span::before,.top .logo span::after{content:"";width:44px;height:1px;background:#cbbcad}
-.top .ig{width:30px;color:var(--ink);display:flex}.top .sp{width:30px}
+.top .ig{width:42px;color:var(--ink);display:flex}.top .lg{width:42px;height:42px;border-radius:50%;flex:none;box-shadow:0 0 0 1px #e3d6c8}
 .hero{position:relative;overflow:hidden;background:#f1e8df;min-height:300px;display:flex;align-items:center}
 .hero .ph{position:absolute;right:0;top:0;bottom:0;width:62%;background:url(hero.webp) center/cover no-repeat}
 .hero .ph::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f1e8df 0%,rgba(241,232,223,.6) 22%,transparent 48%)}
@@ -59,7 +59,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .circ button{flex:0 0 80px;text-align:center;font-size:13px;color:var(--ink)}
 .circ i{width:80px;height:80px;border-radius:50%;background:var(--beige);overflow:hidden;display:grid;place-items:center;box-shadow:0 0 0 1px #e3d6c8,0 0 0 4px var(--cream),0 0 0 5px #e9dfd4;margin:5px auto 7px;isolation:isolate}
 .circ img{width:118%;height:auto;mix-blend-mode:multiply;display:block}
-.circ .sl{color:var(--sale);font-weight:700}
+.circ .sl{font-weight:600}
 .nov{display:flex;align-items:center;width:100%;min-height:132px;margin:2px 0 18px;border-radius:16px;overflow:hidden;text-align:left;
   background:linear-gradient(90deg,#e6d9cb 0%,#e6d9cb 38%,rgba(230,217,203,0) 62%),url(nov.webp) right center/auto 100% no-repeat,#e6d9cb}
 .nov div{padding:16px 20px}
@@ -96,7 +96,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .gt .tl b{font-family:"Cormorant Garamond",serif;font-size:21px;hyphens:auto;overflow-wrap:break-word;line-height:1.05;font-weight:600}.gt .tl b::after{content:" \2192";font-family:Manrope,sans-serif;font-weight:400;font-size:17px;color:var(--mute)}
 .gt .tl span{font-size:12px;color:var(--mute)}
 .gt .tl small{display:none}
-.gt.sale{background:#f3dcd3}.gt.sale .tl b{color:var(--sale)}
+.gt.sale{}
 .subt{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}.subt::-webkit-scrollbar{display:none}
 .st{flex:0 0 108px;background:#fff;border-radius:16px;box-shadow:0 1px 0 var(--line),0 3px 10px rgba(60,20,30,.07);overflow:hidden;text-align:center}
 .st img{width:100%;height:84px;object-fit:contain;padding:6px;display:block}
@@ -106,8 +106,8 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .fz{margin:-4px 4px 12px;color:var(--mute);font-size:13px}
 .chip{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;white-space:nowrap;color:#4b333b}
 .chip.on{background:var(--wine);border-color:var(--wine);color:#fff}
-.chip.sale{color:var(--sale);border-color:#f1c4cc}
-.chip.sale.on{background:var(--sale);border-color:var(--sale);color:#fff}
+.chip.sale{}
+.chip.sale.on{}
 
 /* ---------- сітка товарів ---------- */
 main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
@@ -249,11 +249,11 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
 <div style="background:#c0392b;color:#fff;text-align:center;padding:8px;font:600 14px sans-serif">ПРОБНА СТОРІНКА — лише для перегляду, не для клієнтів</div>
 
 <div class="top">
-  <span class="sp"></span>
-  <div class="logo"><b>Точка чистоти</b><span>Все для дому</span></div>
   <a class="ig" href="https://www.instagram.com/tochka_chistoti/" target="_blank" rel="noopener" aria-label="Instagram">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
   </a>
+  <div class="logo"><b>Точка чистоти</b><span>Все для дому</span></div>
+  <img class="lg" src="../tochka/icon.png" alt="Точка чистоти">
 </div>
 <header class="hero">
   <div class="ph"></div>
@@ -291,7 +291,7 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
   </div>
 </section>
 <div class="foot">Точка чистоти · <a href="https://www.instagram.com/tochka_chistoti/" target="_blank" rel="noopener">@tochka_chistoti</a></div>
-<div class="ver">Версія 163-проба</div>
+<div class="ver">Версія 164-проба</div>
 
 <div class="cartbar empty0" id="cartbar">
   <svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 2h3.2l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h9.6a1.5 1.5 0 0 0 1.5-1.1L22 6H5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 7h15l-1.8 6.6H7.4z" class="cf"/><circle cx="9" cy="20" r="1.9" fill="currentColor"/><circle cx="18" cy="20" r="1.9" fill="currentColor"/></svg>
@@ -720,7 +720,7 @@ if(!WHATSAPP_PHONE)$('sWa').style.display='none';
 
 function refreshAll(){document.querySelectorAll('.card').forEach(el=>{const c=el.id.slice(1);el.querySelector('.ctl').innerHTML=ctrl(BY[c],1)});bar();drawCart()}
 
-fetch('catalog.json?v=p163').then(r=>r.json()).then(d=>{
+fetch('catalog.json?v=p164').then(r=>r.json()).then(d=>{
   // «Новинка» стоїть 15 днів від дати nd, потім зникає сама
   d.items.forEach(i=>{if(i.nw&&i.nd&&Date.now()>=Date.parse(i.nd)+15*864e5)i.nw=0});
   DATA=d;SECT=d.sections;GROUPS=d.groups||[];GROUPS.forEach(g=>g[2].forEach(k=>GOF[k]=g));SECT.forEach(x=>SECTNAME[x[0]]=x[1]);const ord={};SECT.forEach((s,i)=>ord[s[0]]=i);d.items.sort((a,b)=>ord[a.s]-ord[b.s]);d.items.forEach(i=>BY[i.c]=i);
