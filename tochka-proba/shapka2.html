@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Шапка магазину — нові варіанти</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:#ecebe8;color:#222}
+.top{max-width:900px;margin:0 auto;padding:26px 18px 6px}
+.top h1{margin:0 0 6px;font-size:24px}
+.top p{margin:0;color:#555;font-size:15px;line-height:1.5}
+.wrap{display:flex;flex-wrap:wrap;gap:34px 26px;justify-content:center;padding:26px 14px 60px}
+.v{width:390px;max-width:100%}
+.v>h2{font-size:19px;margin:0 0 4px}
+.v>.why{font-size:13.5px;color:#555;margin:0 0 10px;line-height:1.45;min-height:58px}
+.phone{border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 10px 34px #0002;border:1px solid #0001}
+img{display:block}
+.logo{width:46px;height:46px;border-radius:50%;flex:none}
+/* загальний шматок магазину під шапкою */
+.shop{padding:12px 14px 18px}
+.s{display:flex;align-items:center;gap:8px;border-radius:14px;padding:11px 14px;font-size:14px;color:#888}
+.s svg{flex:none}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.t{border-radius:16px;overflow:hidden;position:relative;aspect-ratio:1/1}
+.t img{width:100%;height:100%;object-fit:cover}
+.t b{position:absolute;left:10px;bottom:9px;font-size:15px}
+.chips{display:flex;gap:7px;margin-top:11px;overflow:hidden}
+.chip{white-space:nowrap;border-radius:99px;padding:7px 13px;font-size:12.5px;font-weight:700}
+
+/* ===== 1. Фірмовий жовтий ===== */
+.v1 .hd{background:#f6d23a;padding:18px 18px 74px;position:relative}
+.v1 .br{display:flex;align-items:center;gap:11px}
+.v1 .br .logo{box-shadow:0 0 0 3px #1a1a1a}
+.v1 .br b{font-family:Unbounded;font-size:15px;letter-spacing:.02em;color:#1a1a1a}
+.v1 .br span{display:block;font-size:12px;color:#3b3413;font-weight:600}
+.v1 h3{font-family:Unbounded;font-weight:800;font-size:31px;line-height:1.05;margin:18px 0 8px;color:#1a1a1a}
+.v1 .hd p{margin:0;font-size:14px;color:#3b3413;font-weight:600;max-width:20em}
+.v1 .strip{display:flex;gap:9px;padding:0 14px;margin-top:-58px;position:relative}
+.v1 .strip div{flex:1;background:#fff;border-radius:16px;box-shadow:0 6px 18px #0002;aspect-ratio:1/1;overflow:hidden;display:grid;place-items:center}
+.v1 .strip img{width:118%;height:auto}
+.v1 .s{background:#f4f3ef}
+.v1 .t{background:#f4f3ef}.v1 .t b{color:#1a1a1a;background:#f6d23a;padding:3px 9px;border-radius:8px;font-size:13px}
+.v1 .chip{background:#1a1a1a;color:#f6d23a}.v1 .chip.o{background:#f4f3ef;color:#1a1a1a}
+
+/* ===== 2. Як стрічка Instagram ===== */
+.v2 .hd{padding:16px 16px 6px;text-align:center}
+.v2 .br{display:flex;align-items:center;gap:12px;text-align:left}
+.v2 .br .logo{width:64px;height:64px;padding:3px;background:conic-gradient(#f6d23a,#e8a93a,#a41c2b,#f6d23a)}
+.v2 .br .logo img{width:100%;height:100%;border-radius:50%;border:3px solid #fff}
+.v2 .br b{display:block;font-size:17px}
+.v2 .br span{font-size:12.5px;color:#666}
+.v2 .nums{display:flex;gap:16px;margin-left:auto;font-size:12px;color:#666;text-align:center}
+.v2 .nums i{display:block;font-style:normal;font-weight:800;font-size:15px;color:#222}
+.v2 h3{font-family:"Playfair Display";font-size:27px;margin:14px 0 4px;font-weight:700}
+.v2 h3 em{color:#a41c2b}
+.v2 .hd p{margin:0 0 12px;font-size:13.5px;color:#555}
+.v2 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.v2 .grid div{aspect-ratio:1/1;overflow:hidden;background:#fff;display:grid;place-items:center;position:relative}
+.v2 .grid img{width:125%;height:auto}
+.v2 .grid u{position:absolute;left:5px;bottom:5px;text-decoration:none;background:#fff;color:#a41c2b;font-weight:800;font-size:11.5px;padding:2px 6px;border-radius:6px;box-shadow:0 1px 4px #0002}
+.v2 .s{background:#efefef}
+.v2 .t{background:#f6f6f6}.v2 .t b{color:#222;background:#fff;padding:3px 9px;border-radius:8px;font-size:13px;box-shadow:0 1px 4px #0002}
+.v2 .chip{background:#222;color:#fff}.v2 .chip.o{background:#efefef;color:#222}
+
+/* ===== 3. Журнал про дім ===== */
+.v3 .hd{background:#f7f1e8;padding:16px 18px 20px;position:relative;overflow:hidden;min-height:300px}
+.v3 .br{display:flex;align-items:center;gap:10px;position:relative;z-index:2}
+.v3 .br .logo{width:36px;height:36px}
+.v3 .br b{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#6b5a45}
+.v3 .sun{position:absolute;right:-70px;top:50px;width:240px;height:240px;border-radius:50%;background:#f6d23a}
+.v3 .big{position:absolute;right:-12px;top:112px;width:200px;height:200px;border-radius:50%;background:#fff;z-index:1;overflow:hidden;display:grid;place-items:center;box-shadow:0 10px 30px #0002}.v3 .big img{width:135%;height:auto}
+.v3 h3{position:relative;z-index:2;font-family:"Cormorant Garamond";font-weight:600;font-size:42px;line-height:.95;margin:40px 0 10px;color:#2a2118}
+.v3 h3 i{font-weight:500}
+.v3 .hd p{position:relative;z-index:2;margin:0;font-size:13.5px;color:#5d5040;max-width:11em;line-height:1.45}
+.v3 .shop{background:#f7f1e8;padding-top:0}
+.v3 .s{background:#fff;border:1px solid #e6dccd}
+.v3 .t{background:#fff}.v3 .t b{font-family:"Cormorant Garamond";font-size:20px;color:#2a2118}
+.v3 .chip{background:#2a2118;color:#f7f1e8}.v3 .chip.o{background:#fff;color:#2a2118;border:1px solid #e6dccd}
+
+/* ===== 4. Рухома вітрина ===== */
+.v4 .hd{padding:16px 0 14px;background:#fff}
+.v4 .br{display:flex;align-items:center;gap:11px;padding:0 16px}
+.v4 .br b{font-family:Unbounded;font-weight:700;font-size:17px}
+.v4 .br span{display:block;font-size:12px;color:#777}
+.v4 h3{font-family:Unbounded;font-weight:700;font-size:25px;line-height:1.12;margin:16px 16px 6px}
+.v4 h3 mark{background:linear-gradient(transparent 58%,#f6d23a 58%);color:inherit;padding:0 2px}
+.v4 .hd p{margin:0 16px 14px;font-size:13.5px;color:#555}
+.v4 .run{overflow:hidden}
+.v4 .line{display:flex;gap:10px;width:max-content;animation:go 28s linear infinite}
+.v4 .line div{width:118px;height:118px;border-radius:18px;background:#f5f4f1;display:grid;place-items:center;overflow:hidden}
+.v4 .line img{width:140%;height:auto;mix-blend-mode:multiply}
+@keyframes go{to{transform:translateX(-50%)}}
+.v4 .bn{display:flex;justify-content:space-between;gap:6px;white-space:nowrap;font-size:11px!important;margin:14px 16px 0;padding:9px;border-radius:12px;background:#1a1a1a;color:#fff;font-size:12px;font-weight:700}
+.v4 .bn i{font-style:normal;color:#f6d23a}
+.v4 .s{background:#f5f4f1}
+.v4 .t{background:#f5f4f1}.v4 .t b{font-family:Unbounded;font-size:12.5px;font-weight:700}
+.v4 .chip{background:#f6d23a;color:#1a1a1a}.v4 .chip.o{background:#f5f4f1}
+
+/* ===== 5. Графіт і жовтий ===== */
+.v5 .hd{background:#1c1c1e;color:#fff;padding:18px 18px 22px;position:relative;overflow:hidden}
+.v5 .br{display:flex;align-items:center;gap:11px}
+.v5 .br b{font-family:Unbounded;font-size:15px;font-weight:700}
+.v5 .br span{display:block;font-size:12px;color:#aaa}
+.v5 h3{font-family:Unbounded;font-weight:700;font-size:25px;line-height:1.1;margin:20px 0 8px;max-width:10em}
+.v5 h3 span{color:#f6d23a}
+.v5 .hd p{margin:0 0 16px;font-size:13.5px;color:#bbb;max-width:17em}
+.v5 .circ{display:flex;gap:10px}
+.v5 .circ div{width:74px;height:74px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 3px #f6d23a}
+.v5 .circ img{width:135%;height:auto}
+.v5 .btn{display:inline-block;margin-top:16px;background:#f6d23a;color:#1c1c1e;font-weight:800;font-size:14px;padding:11px 18px;border-radius:12px}
+.v5 .shop{background:#f4f4f2}
+.v5 .s{background:#fff}
+.v5 .t{background:#fff}.v5 .t b{color:#1c1c1e;font-weight:800;font-size:14px}
+.v5 .chip{background:#1c1c1e;color:#f6d23a}.v5 .chip.o{background:#fff;color:#1c1c1e}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Шапка магазину — 5 нових варіантів</h1>
+  <p>Зроблено за вашим Instagram: жовтий значок з візком, білий фон, справжні фото ваших товарів. Під кожною шапкою — як виглядатиме пошук і папки в тих самих кольорах. Варіант 4 — фото самі повільно їдуть стрічкою.</p>
+</div>
+
+<div class="wrap">
+
+<!-- 1 -->
+<section class="v v1">
+  <h2>1. Фірмовий жовтий</h2>
+  <p class="why">Кольори вашого значка в Instagram: сонячний жовтий і чорний. Яскраво, впізнавано, видно здалеку. Фото товарів на білих картках «виходять» з жовтого.</p>
+  <div class="phone">
+    <div class="hd">
+      <div class="br"><img class="logo" src="../tochka/icon.png" alt=""><div><b>Точка чистоти</b><span>Все для будинку</span></div></div>
+      <h3>Все для дому в один дотик</h3>
+      <p>Посуд, кухня, декор і побутові дрібниці. Замовлення — в Instagram.</p>
+    </div>
+    <div class="strip">
+      <div><img src="../tochka/ph/2665.webp" alt=""></div>
+      <div><img src="../tochka/ph/1249.webp" alt=""></div>
+      <div><img src="../tochka/ph/1774.webp" alt=""></div>
+    </div>
+    <div class="shop">
+      <div class="s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Пошук: назва або №</div>
+      <div class="chips"><span class="chip">Каталог</span><span class="chip o">Кухня</span><span class="chip o">Посуд</span><span class="chip o">Акції −%</span></div>
+      <div class="tiles"><div class="t"><img src="../tochka/ph/2953.webp" alt=""><b>Посуд</b></div><div class="t"><img src="../tochka/ph/1759.webp" alt=""><b>Кухня</b></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="v v2">
+  <h2>2. Як ваша сторінка в Instagram</h2>
+  <p class="why">Покупець з Instagram одразу «впізнає» місце: кругла аватарка, сітка фото 3×3 з цінами — як у ваших рекламних картинках з червоною ціною.</p>
+  <div class="phone">
+    <div class="hd">
+      <div class="br"><div class="logo"><img src="../tochka/icon.png" alt=""></div><div><b>tochka_chistoti</b><span>Точка чистоти · все для будинку</span></div></div>
+      <h3>Красиво вдома — <em>просто</em></h3>
+      <p>Обирайте товари і надсилайте замовлення в Direct</p>
+    </div>
+    <div class="grid">
+      <div><img src="../tochka/ph/2953.webp" alt=""><u>207 грн</u></div>
+      <div><img src="../tochka/ph/2040.webp" alt=""></div>
+      <div><img src="../tochka/ph/1249.webp" alt=""></div>
+      <div><img src="../tochka/ph/469.webp" alt=""></div>
+      <div><img src="../tochka/ph/2665.webp" alt=""><u>−20%</u></div>
+      <div><img src="../tochka/ph/361.webp" alt=""></div>
+    </div>
+    <div class="shop">
+      <div class="s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Пошук: назва або №</div>
+      <div class="chips"><span class="chip">Каталог</span><span class="chip o">Кухня</span><span class="chip o">Посуд</span><span class="chip o">Акції −%</span></div>
+      <div class="tiles"><div class="t"><img src="../tochka/ph/1246.webp" alt=""><b>Посуд</b></div><div class="t"><img src="../tochka/ph/1774.webp" alt=""><b>Кухня</b></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="v v3">
+  <h2>3. Журнал про дім</h2>
+  <p class="why">Спокійно і дорого, як обкладинка журналу: великий красивий шрифт, одне велике фото на жовтому «сонці» з вашого значка. Теплий кремовий фон.</p>
+  <div class="phone">
+    <div class="hd">
+      <div class="br"><img class="logo" src="../tochka/icon.png" alt=""><b>Точка чистоти</b></div>
+      <div class="sun"></div>
+      <div class="big"><img src="../tochka/ph/2953.webp" alt=""></div>
+      <h3>Дім,<br><i>де</i><br>затишно</h3>
+      <p>Посуд, кухня і декор, які хочеться мати вдома</p>
+    </div>
+    <div class="shop">
+      <div class="s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Пошук: назва або №</div>
+      <div class="chips"><span class="chip">Каталог</span><span class="chip o">Кухня</span><span class="chip o">Посуд</span><span class="chip o">Акції −%</span></div>
+      <div class="tiles"><div class="t"><img src="../tochka/ph/2040.webp" alt=""><b>Келихи</b></div><div class="t"><img src="../tochka/ph/469.webp" alt=""><b>Декор</b></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="v v4">
+  <h2>4. Рухома вітрина</h2>
+  <p class="why">Білий, сучасний. Під заголовком фото товарів самі повільно пропливають, як вітрина магазину. Знизу чорна смужка з головними умовами.</p>
+  <div class="phone">
+    <div class="hd">
+      <div class="br"><img class="logo" src="../tochka/icon.png" alt=""><div><b>Точка чистоти</b><span>Все для будинку</span></div></div>
+      <h3>Усе для <mark>дому</mark> і&nbsp;кухні</h3>
+      <p>Понад 2000 товарів у наявності</p>
+      <div class="run"><div class="line">
+        <div><img src="../tochka/ph/2665.webp" alt=""></div><div><img src="../tochka/ph/1249.webp" alt=""></div><div><img src="../tochka/ph/1774.webp" alt=""></div><div><img src="../tochka/ph/2040.webp" alt=""></div><div><img src="../tochka/ph/1759.webp" alt=""></div><div><img src="../tochka/ph/2953.webp" alt=""></div><div><img src="../tochka/ph/361.webp" alt=""></div><div><img src="../tochka/ph/1246.webp" alt=""></div>
+        <div><img src="../tochka/ph/2665.webp" alt=""></div><div><img src="../tochka/ph/1249.webp" alt=""></div><div><img src="../tochka/ph/1774.webp" alt=""></div><div><img src="../tochka/ph/2040.webp" alt=""></div><div><img src="../tochka/ph/1759.webp" alt=""></div><div><img src="../tochka/ph/2953.webp" alt=""></div><div><img src="../tochka/ph/361.webp" alt=""></div><div><img src="../tochka/ph/1246.webp" alt=""></div>
+      </div></div>
+      <div class="bn"><span><i>●</i> Нова пошта</span><span><i>●</i> Знижки до −50%</span><span><i>●</i> Замовлення в Direct</span></div>
+    </div>
+    <div class="shop">
+      <div class="s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Пошук: назва або №</div>
+      <div class="chips"><span class="chip">Каталог</span><span class="chip o">Кухня</span><span class="chip o">Посуд</span><span class="chip o">Акції −%</span></div>
+      <div class="tiles"><div class="t"><img src="../tochka/ph/2953.webp" alt=""><b>ПОСУД</b></div><div class="t"><img src="../tochka/ph/1759.webp" alt=""><b>КУХНЯ</b></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="v v5">
+  <h2>5. Графіт і жовтий</h2>
+  <p class="why">Темний, стильний, «преміум». Жовтий з вашого значка тут як яскравий акцент. Фото в білих кружечках, велика жовта кнопка «Дивитись акції».</p>
+  <div class="phone">
+    <div class="hd">
+      <div class="br"><img class="logo" src="../tochka/icon.png" alt=""><div><b>Точка чистоти</b><span>Все для будинку</span></div></div>
+      <h3>Посуд і кухня <span>для вашого дому</span></h3>
+      <p>Тисячі товарів у наявності. Доставка Новою поштою.</p>
+      <div class="circ">
+        <div><img src="../tochka/ph/2665.webp" alt=""></div><div><img src="../tochka/ph/2040.webp" alt=""></div><div><img src="../tochka/ph/1774.webp" alt=""></div><div><img src="../tochka/ph/1249.webp" alt=""></div>
+      </div>
+      <span class="btn">Дивитись акції −%</span>
+    </div>
+    <div class="shop">
+      <div class="s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Пошук: назва або №</div>
+      <div class="chips"><span class="chip">Каталог</span><span class="chip o">Кухня</span><span class="chip o">Посуд</span><span class="chip o">Акції −%</span></div>
+      <div class="tiles"><div class="t"><img src="../tochka/ph/2953.webp" alt=""><b>Посуд</b></div><div class="t"><img src="../tochka/ph/1759.webp" alt=""><b>Кухня</b></div></div>
+    </div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
