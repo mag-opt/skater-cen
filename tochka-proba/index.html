@@ -278,7 +278,7 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
   </div>
 </section>
 <div class="foot">Точка чистоти · <a href="https://www.instagram.com/tochka_chistoti/" target="_blank" rel="noopener">@tochka_chistoti</a></div>
-<div class="ver">Версія 150-проба</div>
+<div class="ver">Версія 151-проба</div>
 
 <div class="cartbar empty0" id="cartbar">
   <svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 2h3.2l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h9.6a1.5 1.5 0 0 0 1.5-1.1L22 6H5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 7h15l-1.8 6.6H7.4z" class="cf"/><circle cx="9" cy="20" r="1.9" fill="currentColor"/><circle cx="18" cy="20" r="1.9" fill="currentColor"/></svg>
@@ -389,8 +389,9 @@ function chips(){
 function chips2(){
   const sale=DATA.items.filter(i=>i.d).length, g=grpOf(cur);
   let h=`<button class="chip${cur==='home'?' on':''}" data-s="home">Усі розділи</button>`;
-  for(const x of GROUPS) h+=`<button class="chip${g&&g[0]===x[0]?' on':''}" data-s="g:${x[0]}">${x[1]}</button>`;
+  for(const x of GROUPS) if(x[0]!=='ny') h+=`<button class="chip${g&&g[0]===x[0]?' on':''}" data-s="g:${x[0]}">${x[1]}</button>`;
   if(sale) h+=`<button class="chip sale${cur==='sale'?' on':''}" data-s="sale">Акції −%</button>`;
+  for(const x of GROUPS) if(x[0]==='ny') h+=`<button class="chip sale${g&&g[0]===x[0]?' on':''}" data-s="g:${x[0]}">${x[1]}</button>`;
   h+=`<button class="chip${cur==='all'?' on':''}" data-s="all">Усі товари</button>`;
   $('chips').innerHTML=h;
   let h2='';
@@ -524,8 +525,10 @@ function home(){
 const cnt=ks=>DATA.items.filter(i=>ks.some(k=>inS(i,k))).length;
 function homeG(){
   const sale=DATA.items.filter(i=>i.d);let h='';
-  for(const [k,n,ss,cv] of GROUPS) h+=`<button class="gt" data-s="g:${k}"><img src="${phOf(cv)}" alt="" loading="lazy"><div class="tl"><b>${n}</b><span>${cnt(ss)} товарів</span><small>${ss.map(x=>SECTNAME[x]).join(' · ')}</small></div></button>`;
+  const gt=([k,n,ss,cv])=>`<button class="gt${k==='ny'?' sale':''}" data-s="g:${k}"><img src="${phOf(cv)}" alt="" loading="lazy"><div class="tl"><b>${n}</b><span>${cnt(ss)} товарів</span><small>${ss.map(x=>SECTNAME[x]).join(' · ')}</small></div></button>`
+  for(const g of GROUPS) if(g[0]!=='ny') h+=gt(g);   // Новий рік — в самому кінці, після Акцій (Елена 01.01.2027)
   if(sale.length){const cv=sale.find(i=>i.i);h+=`<button class="gt sale" data-s="sale">${cv?`<img src="${phSrc(cv)}" alt="" loading="lazy">`:''}<div class="tl"><b>Акції</b><span>${sale.length} товарів зі знижкою</span></div></button>`}
+  for(const g of GROUPS) if(g[0]==='ny') h+=gt(g);
   $('main').innerHTML=`<div class="sec-h"><h2>Каталог</h2></div><div class="gtiles">${h}</div>`;
 }
 function homeOld(){
@@ -693,7 +696,7 @@ if(!WHATSAPP_PHONE)$('sWa').style.display='none';
 
 function refreshAll(){document.querySelectorAll('.card').forEach(el=>{const c=el.id.slice(1);el.querySelector('.ctl').innerHTML=ctrl(BY[c],1)});bar();drawCart()}
 
-fetch('catalog.json?v=p150').then(r=>r.json()).then(d=>{
+fetch('catalog.json?v=p151').then(r=>r.json()).then(d=>{
   // «Новинка» стоїть 15 днів від дати nd, потім зникає сама
   d.items.forEach(i=>{if(i.nw&&i.nd&&Date.now()>=Date.parse(i.nd)+15*864e5)i.nw=0});
   DATA=d;SECT=d.sections;GROUPS=d.groups||[];GROUPS.forEach(g=>g[2].forEach(k=>GOF[k]=g));SECT.forEach(x=>SECTNAME[x[0]]=x[1]);const ord={};SECT.forEach((s,i)=>ord[s[0]]=i);d.items.sort((a,b)=>ord[a.s]-ord[b.s]);d.items.forEach(i=>BY[i.c]=i);
