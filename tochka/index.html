@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Точка чистоти — каталог</title>
-<meta name="description" content="Точка чистоти · Новорічна колекція: прикраси, кулі, фігурки, декор і посуд. Замовлення в Instagram.">
+<meta name="description" content="Точка чистоти · Стильний дім: посуд, кухня, декор та текстиль. Замовлення в Instagram.">
 <meta name="theme-color" content="#4a0d19">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Точка чистоти">
-<meta property="og:title" content="Точка чистоти · Новорічна колекція">
+<meta property="og:title" content="Точка чистоти · Стильний дім">
 <meta property="og:description" content="Оберіть товари і надішліть замовлення в один дотик.">
 <meta property="og:image" content="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -22,10 +22,10 @@
    IDEA: різдвяна вітрина ввечері — бордовий оксамит, золото, ялинкова зелень
    COLOUR and TYPE: бордо + темна хвоя, золоті акценти, кремові картки; Cormorant Garamond для заголовків, Manrope для тексту */
 :root{
-  --wine:#4a0d19;--wine2:#6b1426;--pine:#0f2b22;--gold:#d9b56c;--gold2:#f0d79c;
-  --cream:#fbf7f0;--card:#fffdf9;--ink:#25141a;--mute:#7c6870;--line:#eadfd3;
-  --sale:#c8324a;--ok:#1f7a4d;--yel:#f6d23a;--cart:#ffc83d;
-  --r:18px;--sh:0 6px 22px rgba(40,6,14,.16);
+  --wine:#3f2c24;--wine2:#5a4034;--pine:#5a4034;--gold:#b8935a;--gold2:#e3cfa9;
+  --cream:#f7f2ec;--card:#fffdfa;--ink:#2e221c;--mute:#85766b;--line:#e8ddd1;
+  --sale:#b8412f;--ok:#4f7a4a;--yel:#f2c94c;--cart:#f2c94c;--beige:#efe6dc;
+  --r:18px;--sh:0 6px 22px rgba(60,40,25,.12);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
@@ -35,39 +35,42 @@ button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 .serif{font-family:"Cormorant Garamond",Georgia,serif}
 
-/* ---------- шапка ---------- */
-.hero{position:relative;overflow:hidden;color:#fff;
-  background:radial-gradient(120% 90% at 85% 0%,#8a1d33 0%,transparent 55%),
-             radial-gradient(90% 80% at 0% 100%,#173f31 0%,transparent 60%),
-             linear-gradient(160deg,var(--wine) 0%,#2b0710 100%);
-  padding:calc(14px + env(safe-area-inset-top)) 18px 22px}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
-  background-image:radial-gradient(1.6px 1.6px at 12% 22%,#fff8 50%,transparent 51%),
-    radial-gradient(1.2px 1.2px at 32% 68%,#fff6 50%,transparent 51%),
-    radial-gradient(1.8px 1.8px at 58% 30%,#f0d79c 50%,transparent 51%),
-    radial-gradient(1.2px 1.2px at 74% 78%,#fff7 50%,transparent 51%),
-    radial-gradient(1.5px 1.5px at 90% 46%,#fff6 50%,transparent 51%),
-    radial-gradient(1px 1px at 46% 10%,#fff8 50%,transparent 51%),
-    radial-gradient(1.3px 1.3px at 22% 88%,#f0d79c 50%,transparent 51%)}
-.brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
-.brand img{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 2px var(--gold),0 4px 14px #0006}
-.brand b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
-.brand span{font-size:12.5px;color:#f3e4e7;opacity:.85}
-.brand a{margin-left:auto;color:#fff;opacity:.9;display:flex}
-.hero h1{position:relative;z-index:1;margin:18px 0 6px;font-weight:700;font-size:40px;line-height:1.02;letter-spacing:.005em}
-.hero h1 i{color:var(--gold2);font-weight:600}
-.hero p{position:relative;z-index:1;margin:0;font-size:14.5px;color:#f1e3e6;opacity:.9;max-width:34em}
-.promo{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin-top:16px;
-  background:linear-gradient(100deg,#d9b56c,#f3dea6 55%,#d9b56c);color:#3a0a14;border-radius:14px;padding:11px 14px;box-shadow:0 6px 18px #0005}
-.promo .pct{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:34px;line-height:1}
-.promo div{font-size:13.5px;line-height:1.3}
-.promo b{font-weight:800}
+/* ---------- шапка (стиль «Стильний дім», Елена 01.01.2027) ---------- */
+.top{display:flex;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;background:var(--cream)}
+.top .logo{flex:1;text-align:center;color:var(--ink)}
+.top .logo b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:25px;letter-spacing:.2em;text-transform:uppercase;line-height:1.1}
+.top .logo span{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.top .logo span::before,.top .logo span::after{content:"";width:44px;height:1px;background:#cbbcad}
+.top .ig{width:30px;color:var(--ink);display:flex}.top .sp{width:30px}
+.hero{position:relative;overflow:hidden;background:#f1e8df;min-height:300px;display:flex;align-items:center}
+.hero .ph{position:absolute;right:0;top:0;bottom:0;width:62%;background:url(hero.webp) center/cover no-repeat}
+.hero .ph::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f1e8df 0%,rgba(241,232,223,.6) 22%,transparent 48%)}
+.hero .tx{position:relative;z-index:1;padding:26px 18px 28px;max-width:62%}
+.hero h1{margin:0 0 4px;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:44px;line-height:.92;color:#3a2a22}
+.hero .wave{display:block;width:150px;height:14px;margin:0 0 12px;color:var(--yel)}
+.hero p{margin:0 0 18px;font-size:14.5px;line-height:1.45;color:#4a3b32}
+.hero .go{display:inline-flex;align-items:center;gap:10px;background:var(--yel);color:var(--wine);font-weight:600;box-shadow:0 4px 14px #c9a12a40;font-size:14.5px;padding:12px 18px;border-radius:4px}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);background:var(--cream);padding:14px 8px;border-bottom:1px solid var(--line)}
+.perks div{display:flex;align-items:center;gap:8px;padding:0 8px;font-size:12px;line-height:1.3;color:#3a2a22}
+.perks div+div{border-left:1px solid #dccfc2}
+.perks svg{flex:none;width:28px;height:28px;color:#3a2a22}
+.circ{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 16px;scrollbar-width:none}.circ::-webkit-scrollbar{display:none}
+.circ button{flex:0 0 80px;text-align:center;font-size:13px;color:var(--ink)}
+.circ i{width:80px;height:80px;border-radius:50%;background:var(--beige);overflow:hidden;display:grid;place-items:center;box-shadow:0 0 0 1px #e3d6c8,0 0 0 4px var(--cream),0 0 0 5px #e9dfd4;margin:5px auto 7px;isolation:isolate}
+.circ img{width:118%;height:auto;mix-blend-mode:multiply;display:block}
+.circ .sl{color:var(--sale);font-weight:700}
+.nov{display:flex;align-items:center;width:100%;min-height:132px;margin:2px 0 18px;border-radius:16px;overflow:hidden;text-align:left;
+  background:linear-gradient(90deg,#e6d9cb 0%,#e6d9cb 38%,rgba(230,217,203,0) 62%),url(nov.webp) right center/auto 100% no-repeat,#e6d9cb}
+.nov div{padding:16px 20px}
+.nov b{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:31px;line-height:1;color:#3a2a22}
+.nov span{display:inline-block;margin-top:10px;font-size:14px;color:#3a2a22}
+@media(min-width:640px){.hero{min-height:380px}.hero h1{font-size:58px}}
 
 /* ---------- пошук і розділи ---------- */
-.bar{position:sticky;top:0;z-index:20;background:rgba(251,247,240,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+.bar{position:sticky;top:0;z-index:20;background:rgba(247,242,236,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);padding:10px 0 0}
 .srow{display:flex;gap:9px;align-items:center;margin:0 14px}
-.topcart{position:relative;flex:none;width:52px;height:48px;border-radius:14px;background:var(--cart);color:var(--wine);display:grid;place-items:center;box-shadow:0 3px 10px #b9860a40}
+.topcart{position:relative;flex:none;width:52px;height:48px;border-radius:14px;background:var(--cart);color:var(--wine);display:grid;place-items:center;box-shadow:0 3px 10px #c9a12a40}
 .topcart .cico{width:27px;height:27px}
 .topcart b{position:absolute;right:-6px;top:-7px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--sale);color:#fff;font-size:12.5px;line-height:22px;text-align:center}
 .topcart b:empty{display:none}
@@ -84,15 +87,15 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .chips::-webkit-scrollbar{display:none}
 .chips2{padding-top:0;display:none}.chips2.show{display:flex}
 .chips2 .chip{font-size:13px;padding:6px 12px;background:#fff7f0}
-.gtiles{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:640px){.gtiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.gt{position:relative;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--line),0 4px 16px rgba(60,20,30,.08);text-align:left;display:flex;width:100%;min-height:150px}
-.gt img{width:42%;object-fit:contain;padding:12px;background:#fff}
-.gt .tl{flex:1;background:var(--wine);color:#fff;padding:16px 14px;display:flex;flex-direction:column;justify-content:center;gap:6px}
-.gt .tl b{font-family:"Cormorant Garamond",serif;font-size:27px;line-height:1.05;font-weight:700}
-.gt .tl span{font-size:12.5px;color:var(--gold2)}
-.gt .tl small{font-size:12px;opacity:.85;line-height:1.35}
-.gt.sale .tl{background:var(--sale)}.gt.sale .tl span{color:#fff}
+.gtiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:640px){.gtiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.gt{position:relative;border-radius:14px;overflow:hidden;background:var(--beige);text-align:left;display:flex;flex-direction:column;width:100%;aspect-ratio:1/1.08}
+.gt img{width:100%;flex:1;min-height:0;object-fit:contain;padding:10px 10px 0;mix-blend-mode:multiply}
+.gt .tl{color:var(--ink);padding:6px 14px 13px;display:flex;flex-direction:column;gap:1px}
+.gt .tl b{font-family:"Cormorant Garamond",serif;font-size:21px;hyphens:auto;overflow-wrap:break-word;line-height:1.05;font-weight:600}.gt .tl b::after{content:" \2192";font-family:Manrope,sans-serif;font-weight:400;font-size:17px;color:var(--mute)}
+.gt .tl span{font-size:12px;color:var(--mute)}
+.gt .tl small{display:none}
+.gt.sale{background:#f3dcd3}.gt.sale .tl b{color:var(--sale)}
 .subt{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}.subt::-webkit-scrollbar{display:none}
 .st{flex:0 0 108px;background:#fff;border-radius:16px;box-shadow:0 1px 0 var(--line),0 3px 10px rgba(60,20,30,.07);overflow:hidden;text-align:center}
 .st img{width:100%;height:84px;object-fit:contain;padding:6px;display:block}
@@ -135,7 +138,7 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
 /* кошик: намальований значок і жовта кнопка, як в Оптовому замовленні (Елена 16.12.2026) */
 .cico{width:22px;height:22px;flex:none;display:block}.cico .cf{fill:var(--cart)}
 .add .cico .cf,.topcart .cico .cf,.cartbar button .cico .cf{fill:#fff}
-.add{flex:none;width:42px;height:42px;border-radius:13px;background:var(--cart);color:var(--wine);display:grid;place-items:center;box-shadow:0 3px 10px #b9860a40}
+.add{flex:none;width:42px;height:42px;border-radius:13px;background:var(--cart);color:var(--wine);display:grid;place-items:center;box-shadow:0 3px 10px #c9a12a40}
 .add:active{transform:scale(.94)}
 .qty{flex:none;display:flex;align-items:center;background:var(--ok);color:#fff;border-radius:13px;height:42px}
 .qty button{width:34px;height:42px;color:#fff;font-size:22px;font-weight:600}
@@ -176,7 +179,7 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
 .cartbar.empty0 .cnt{font-size:13.5px;opacity:1;line-height:1.3}
 .cartbar .cnt{font-size:12.5px;opacity:.85}
 .cartbar .sum{font-weight:800;font-size:18px}
-.cartbar button{margin-left:auto;background:var(--cart);color:#3a0a14;font-weight:800;border-radius:13px;padding:12px 16px;font-size:15px}
+.cartbar button{margin-left:auto;background:var(--cart);color:var(--wine);font-weight:800;border-radius:13px;padding:12px 16px;font-size:15px}
 
 /* ---------- аркуші ---------- */
 .sheet{position:fixed;inset:0;z-index:50;display:none}
@@ -243,17 +246,27 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
 </head>
 <body>
 
+<div class="top">
+  <span class="sp"></span>
+  <div class="logo"><b>Точка чистоти</b><span>Все для дому</span></div>
+  <a class="ig" href="https://www.instagram.com/tochka_chistoti/" target="_blank" rel="noopener" aria-label="Instagram">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+  </a>
+</div>
 <header class="hero">
-  <div class="brand">
-    <img src="icon.png" alt="">
-    <div><b>Точка чистоти</b><span>Все для будинку</span></div>
-    <a href="https://www.instagram.com/tochka_chistoti/" target="_blank" rel="noopener" aria-label="Instagram">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-    </a>
+  <div class="ph"></div>
+  <div class="tx">
+    <h1>Все для<br>вашого дому</h1>
+    <svg class="wave" viewBox="0 0 150 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 10C40 2 80 2 147 7"/></svg>
+    <p>Посуд, кухня, декор та текстиль</p>
+    <button class="go" onclick="document.querySelector('.bar').scrollIntoView({behavior:'smooth'})">До каталогу <svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6h18M13 1l5 5-5 5"/></svg></button>
   </div>
-  <h1 class="serif">Новорічна<br><i>колекція</i></h1>
-  <p>Ялинкові прикраси, фігурки, декор і святковий посуд. Оберіть товари — і надішліть замовлення в один дотик.</p>
 </header>
+<div class="perks">
+  <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h17v14H2zM19 13h6l4 5v4h-10z"/><circle cx="8" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg>Доставка Новою поштою</div>
+  <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="4" width="24" height="24" rx="7"/><circle cx="16" cy="16" r="5.5"/><circle cx="23" cy="9" r="1" fill="currentColor"/></svg>Замовлення в Instagram</div>
+  <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 10l11-6 11 6v12l-11 6-11-6zM5 10l11 6 11-6M16 16v12"/></svg>Тільки товар у наявності</div>
+</div>
 
 <div class="bar">
   <div class="srow"><div class="search">
@@ -276,7 +289,7 @@ main{padding:14px 12px 0;max-width:1100px;margin:0 auto}
   </div>
 </section>
 <div class="foot">Точка чистоти · <a href="https://www.instagram.com/tochka_chistoti/" target="_blank" rel="noopener">@tochka_chistoti</a></div>
-<div class="ver">Версія 139</div>
+<div class="ver">Версія 140</div>
 
 <div class="cartbar empty0" id="cartbar">
   <svg class="cico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 2h3.2l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h9.6a1.5 1.5 0 0 0 1.5-1.1L22 6H5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 7h15l-1.8 6.6H7.4z" class="cf"/><circle cx="9" cy="20" r="1.9" fill="currentColor"/><circle cx="18" cy="20" r="1.9" fill="currentColor"/></svg>
@@ -370,26 +383,29 @@ function card(it){
 
 let GROUPS=[];const GOF={};
 // товар може стояти в кількох папках (поле x) — Елена 14.12.2026: клієнт шукає там, куди зайшов
+// Акції — тільки справжні акції, без новорічного розпродажу (Елена 01.01.2027)
+const SL=i=>i.d&&!(GOF[i.s]&&GOF[i.s][0]==='ny');
 const inS=(i,k)=>i.s===k||(i.x&&i.x.includes(k));
-const ordS=(a,k)=>{const o=DATA.sorder&&DATA.sorder[k];if(!o)return [...a.filter(i=>i.s===k),...a.filter(i=>i.s!==k)];const r=new Map(o.map((c,j)=>[c,j]));return a.slice().sort((x,y)=>(r.has(x.c)?r.get(x.c):1e6)-(r.has(y.c)?r.get(y.c):1e6))};
+const ordS0=(a,k)=>{const o=DATA.sorder&&DATA.sorder[k];if(!o)return [...a.filter(i=>i.s===k),...a.filter(i=>i.s!==k)];const r=new Map(o.map((c,j)=>[c,j]));return a.slice().sort((x,y)=>(r.has(x.c)?r.get(x.c):1e6)-(r.has(y.c)?r.get(y.c):1e6))};
+const isNY=s=>GOF[s]&&GOF[s][0]==='ny';
+const ordS=(a,k)=>{const r=ordS0(a,k);if(isNY(k))return r;return [...r.filter(i=>!isNY(i.s)),...r.filter(i=>isNY(i.s))]};  // новорічне — в самий низ звичайних папок (Елена 01.01.2027)
 const grpOf=k=>k.startsWith('g:')?GROUPS.find(g=>g[0]===k.slice(2)):GOF[k];
 function chips(){
   if(GROUPS.length) return chips2();
-  const sale=DATA.items.filter(i=>i.d).length;
-  let h=`<button class="chip${cur==='home'?' on':''}" data-s="home">Усі розділи</button>`;
+  const sale=DATA.items.filter(SL).length;
+  let h=`<button class="chip${cur==='home'?' on':''}" data-s="home">Каталог</button>`;
   for(const [k,n] of SECT) h+=`<button class="chip${cur===k?' on':''}" data-s="${k}">${n}</button>`;
-  h+=`<button class="chip${cur==='all'?' on':''}" data-s="all">Усі товари</button>`;
   if(sale) h+=`<button class="chip sale${cur==='sale'?' on':''}" data-s="sale">Акції −%</button>`;  // в кінці — це як розпродаж (Елена 13.12.2026)
   $('chips').innerHTML=h;
 }
 
 
 function chips2(){
-  const sale=DATA.items.filter(i=>i.d).length, g=grpOf(cur);
-  let h=`<button class="chip${cur==='home'?' on':''}" data-s="home">Усі розділи</button>`;
-  for(const x of GROUPS) h+=`<button class="chip${g&&g[0]===x[0]?' on':''}" data-s="g:${x[0]}">${x[1]}</button>`;
+  const sale=DATA.items.filter(SL).length, g=grpOf(cur);
+  let h=`<button class="chip${cur==='home'?' on':''}" data-s="home">Каталог</button>`;
+  for(const x of GROUPS) if(x[0]!=='ny') h+=`<button class="chip${g&&g[0]===x[0]?' on':''}" data-s="g:${x[0]}">${x[1]}</button>`;
   if(sale) h+=`<button class="chip sale${cur==='sale'?' on':''}" data-s="sale">Акції −%</button>`;
-  h+=`<button class="chip${cur==='all'?' on':''}" data-s="all">Усі товари</button>`;
+  for(const x of GROUPS) if(x[0]==='ny') h+=`<button class="chip sale${g&&g[0]===x[0]?' on':''}" data-s="g:${x[0]}">${x[1]}</button>`;
   $('chips').innerHTML=h;
   let h2='';
   if(g){h2=`<button class="chip${cur==='g:'+g[0]?' on':''}" data-s="g:${g[0]}">Усе разом</button>`;
@@ -504,8 +520,12 @@ function filtered(){
     const first=i=>{const w0=norm(i.n).replace(/[^a-zа-яіїєґ0-9]+/g,' ').trim().split(' ').slice(0,2).map(fold);const hit=x=>wf.some(w=>(fuzzy?fvars(w):variants(w)).some(v=>x&&x.startsWith(v)));return hit(w0[0])?0:hit(w0[1])?1:2};
     a=a.map((i,k)=>[first(i),k,i]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>x[2]);
   }
-  if(cur==='sale') a=a.filter(i=>i.d);
-    else if(cur==='new') a=a.filter(i=>i.nw&&(!NWD||i.nd===NWD));  // посилання «тільки новинки» для Олени (29.12.2026): ?s=new&d=ГГГГ-ММ-ДД
+  if(cur==='sale'){a=a.filter(SL);
+    if(!query){const by={};for(const i of a)(by[i.s]=by[i.s]||[]).push(i);  // Акції по папках: спочатку сковороди, далі більші папки (Елена 01.01.2027)
+      const ks=Object.keys(by).sort((x,y)=>x==='skovorody'?-1:y==='skovorody'?1:by[y].length-by[x].length);
+      a=[];for(const k of ks)for(const i of ordS(by[k],k))a.push(Object.assign(Object.create(i),{_s:k}))}}
+    else if(cur==='new') a=a.filter(i=>i.nw&&(!NWD||i.nd===NWD));
+  else if(cur==='nov'){const s=new Set(DATA.nov||[]);a=a.filter(i=>i.nw&&s.has(i.c))}  // банер «Новинки в асортименті» — лише новий товар Бона Ді (Елена 01.01.2027)  // посилання «тільки новинки» для Олени (29.12.2026): ?s=new&d=ГГГГ-ММ-ДД
   else if(cur.startsWith('g:')){const g=grpOf(cur);
     if(query) a=a.filter(i=>g[2].some(k=>inS(i,k)));
     else {const out=[],seen=new Set();  // «Усе разом»: папка за папкою, кожен товар один раз
@@ -521,13 +541,20 @@ function home(){
 }
 const cnt=ks=>DATA.items.filter(i=>ks.some(k=>inS(i,k))).length;
 function homeG(){
-  const sale=DATA.items.filter(i=>i.d);let h='';
-  for(const [k,n,ss,cv] of GROUPS) h+=`<button class="gt" data-s="g:${k}"><img src="${phOf(cv)}" alt="" loading="lazy"><div class="tl"><b>${n}</b><span>${cnt(ss)} товарів</span><small>${ss.map(x=>SECTNAME[x]).join(' · ')}</small></div></button>`;
-  if(sale.length){const cv=sale.find(i=>i.i);h+=`<button class="gt sale" data-s="sale">${cv?`<img src="${phSrc(cv)}" alt="" loading="lazy">`:''}<div class="tl"><b>Акції</b><span>${sale.length} товарів зі знижкою</span></div></button>`}
-  $('main').innerHTML=`<div class="sec-h"><h2>Каталог</h2></div><div class="gtiles">${h}</div>`;
+  const sale=DATA.items.filter(SL);let h='';
+  const gt=([k,n,ss,cv])=>`<button class="gt${k==='ny'?' sale':''}" data-s="g:${k}"><img src="${phOf(cv)}" alt="" loading="lazy"><div class="tl"><b>${n}</b><span>${cnt(ss)} товарів</span><small>${ss.map(x=>SECTNAME[x]).join(' · ')}</small></div></button>`
+  for(const g of GROUPS) if(g[0]!=='ny') h+=gt(g);   // Новий рік — в самому кінці, після Акцій (Елена 01.01.2027)
+  if(sale.length){const cv=sale.find(i=>i.i&&i.s==='skovorody')||sale.find(i=>i.i);h+=`<button class="gt sale" data-s="sale">${cv?`<img src="${phSrc(cv)}" alt="" loading="lazy">`:''}<div class="tl"><b>Акції</b><span>${sale.length} товарів зі знижкою</span></div></button>`}
+  for(const g of GROUPS) if(g[0]==='ny') h+=gt(g);
+  const ci=(k,n,cv,c='')=>`<button data-s="${k}"><i><img src="${cv}" alt="" loading="lazy"></i><div class="${c}">${n}</div></button>`;
+  let cr='';for(const g of GROUPS) if(g[0]!=='ny') cr+=ci('g:'+g[0],g[1].split(' ')[0],phOf(g[3]));
+  if(sale.length){const cv=sale.find(i=>i.i&&i.s==='skovorody')||sale.find(i=>i.i);cr+=ci('sale','Акції −%',phSrc(cv),'sl')}
+  for(const g of GROUPS) if(g[0]==='ny') cr+=ci('g:'+g[0],'Новий рік',phOf(g[3]),'sl');
+  const NV=new Set(DATA.nov||[]),nw=DATA.items.some(i=>i.nw&&NV.has(i.c));  // банер «Новинки» — стиль Елени 01.01.2027
+  $('main').innerHTML=`<div class="circ">${cr}</div>${nw?'<button class="nov" data-s="nov"><div><b>Новинки<br>в асортименті</b><span>Дивитись →</span></div></button>':''}<div class="sec-h"><h2>Каталог</h2></div><div class="gtiles">${h}</div>`;
 }
 function homeOld(){
-  const sale=DATA.items.filter(i=>i.d);
+  const sale=DATA.items.filter(SL);
   let h='';
   for(const [k,n,cv] of SECT){const c=DATA.items.filter(i=>i.s===k).length;h+=`<button class="tile" data-s="${k}">${cv?`<img src="${phOf(cv)}" alt="" loading="lazy">`:''}<div class="tl"><b>${n}</b><span>${c} товарів</span></div></button>`}
   if(sale.length){const cv=sale.find(i=>i.i);h+=`<button class="tile sale" data-s="sale">${cv?`<img src="${phSrc(cv)}" alt="" loading="lazy">`:''}<div class="tl"><b>Акції</b><span>${sale.length} товарів зі знижкою</span></div></button>`}
@@ -537,9 +564,9 @@ function render(){
   if(cur==='home'&&!query){home();return}
   list=filtered();shown=0;
   const g=grpOf(cur);lastS=null;
-  heads=!query&&(cur.startsWith('g:')||cur==='all');
-  const title=query?`Пошук: «${esc(query)}»`:cur==='all'||cur==='home'?'Усі товари':cur==='sale'?'Акції':cur==='new'?'Новинки':g&&cur==='g:'+g[0]?g[1]:SECT.find(s=>s[0]===cur)[1];
-  const back=query?'':g&&cur!=='g:'+g[0]?`<button class="back" data-s="g:${g[0]}">← ${g[1]}</button>`:'<button class="back" data-s="home">← Усі розділи</button>';
+  heads=!query&&(cur.startsWith('g:')||cur==='all'||cur==='sale');
+  const title=query?`Пошук: «${esc(query)}»`:cur==='all'||cur==='home'?'Каталог':cur==='sale'?'Акції':cur==='new'||cur==='nov'?'Новинки':g&&cur==='g:'+g[0]?g[1]:SECT.find(s=>s[0]===cur)[1];
+  const back=query?'':g&&cur!=='g:'+g[0]?`<button class="back" data-s="g:${g[0]}">← ${g[1]}</button>`:'<button class="back" data-s="home">← Каталог</button>';
   const sub=!query&&g&&cur==='g:'+g[0]?`<div class="subt">${g[2].map(k=>{const s=SECT.find(x=>x[0]===k);return `<button class="st" data-s="${k}">${s[2]?`<img src="${phOf(s[2])}" alt="" loading="lazy">`:''}<div>${s[1]}</div></button>`}).join('')}</div>`:'';
   $('main').innerHTML=`${back}<div class="sec-h"><h2>${title}</h2><span>${list.length} шт.</span></div>${query&&fuzzy&&list.length?'<div class="fz">Точного збігу немає — ось схожі товари:</div>':''}${sub}<div class="grid" id="grid"></div><div id="sent2"></div>`;
   if(!list.length){$('grid').outerHTML='<div class="empty">Нічого не знайдено. Спробуйте інше слово.</div>';return}
@@ -636,7 +663,7 @@ function fromLink(){
   const p=new URLSearchParams(location.search),n=(p.get('n')||'').replace(/\D/g,''),k=p.get('s'),q=(p.get('q')||'').trim();
   if(n){const it=BY[n];if(it){cur=it.s;return ()=>view(it.c)}return ()=>toast('Цього товару зараз немає в наявності')}
   if(k==='new')NWD=(p.get('d')||'').trim();
-    if(k&&(SECTNAME[k]||k==='sale'||k==='new'||k==='all'||GROUPS.some(g=>'g:'+g[0]===k))){cur=k;return}
+    if(k&&(SECTNAME[k]||k==='sale'||k==='new'||k==='nov'||k==='all'||GROUPS.some(g=>'g:'+g[0]===k))){cur=k;return}
   if(q){query=q;$('q').value=q;$('qx').style.display='block'}
 }
 let NWD='';
@@ -691,7 +718,7 @@ if(!WHATSAPP_PHONE)$('sWa').style.display='none';
 
 function refreshAll(){document.querySelectorAll('.card').forEach(el=>{const c=el.id.slice(1);el.querySelector('.ctl').innerHTML=ctrl(BY[c],1)});bar();drawCart()}
 
-fetch('catalog.json?v=139').then(r=>r.json()).then(d=>{
+fetch('catalog.json?v=140').then(r=>r.json()).then(d=>{
   // «Новинка» стоїть 15 днів від дати nd, потім зникає сама
   d.items.forEach(i=>{if(i.nw&&i.nd&&Date.now()>=Date.parse(i.nd)+15*864e5)i.nw=0});
   DATA=d;SECT=d.sections;GROUPS=d.groups||[];GROUPS.forEach(g=>g[2].forEach(k=>GOF[k]=g));SECT.forEach(x=>SECTNAME[x[0]]=x[1]);const ord={};SECT.forEach((s,i)=>ord[s[0]]=i);d.items.sort((a,b)=>ord[a.s]-ord[b.s]);d.items.forEach(i=>BY[i.c]=i);
