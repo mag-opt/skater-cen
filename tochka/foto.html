@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Фото товарів</title>
+<style>
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f6f1ea;color:#2b2622}
+header{background:#fff;padding:14px 16px;border-bottom:1px solid #e6dccf;position:sticky;top:0;z-index:2}
+h1{margin:0 0 4px;font-size:20px}
+.note{font-size:14px;color:#6b5f55;line-height:1.4}
+h2{font-size:17px;margin:22px 16px 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;padding:0 12px}
+.card{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #ebe2d6;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:720/500;object-fit:contain;background:#fff}
+.noph{width:100%;aspect-ratio:720/500;display:grid;place-items:center;background:#efe6da;color:#8a7c6e;font-size:14px}
+.in{padding:8px 10px 10px;font-size:13px;line-height:1.35;flex:1;display:flex;flex-direction:column;gap:4px}
+.no{font-weight:700;font-size:15px}
+.bc{color:#6b5f55;font-family:monospace;font-size:13px}
+.in a{color:#8a5a12;font-size:13px;margin-top:auto}
+.cnt{font-size:14px;color:#6b5f55;margin:0 16px}
+</style></head><body>
+<header><h1 id="t"></h1><div class="note" id="note"></div></header>
+<div id="list"><p class="cnt">Завантаження…</p></div>
+<script>
+const NEED=new URLSearchParams(location.search).get('m')==='need';
+const GROUPS=['tex','khim','kosm'];
+document.getElementById('t').textContent=NEED?'Потрібні фото товарів':'Перевірка фото товарів';
+document.getElementById('note').textContent=NEED
+ ?'Цих товарів ще немає на фото. Сфотографуйте товар на білому фоні, без коробки поруч, та надішліть фото з номером товару (№).'
+ :'Перевірте, чи фото відповідає товару (назва, об\u2019єм, вид, колір). Якщо ні — напишіть номер товару (№).';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+fetch('catalog.json?x='+Date.now()).then(r=>r.json()).then(D=>{
+  const sec={};D.sections.forEach(s=>sec[s[0]]=s[1]);
+  let h='',total=0;
+  D.groups.filter(g=>GROUPS.includes(g[0])).forEach(g=>{
+    g[2].forEach(sk=>{
+      const order=D.sorder&&D.sorder[sk]||[];
+      const its=D.items.filter(i=>i.s===sk&&(NEED?!i.i:!!i.i))
+        .sort((a,b)=>{const x=order.indexOf(a.c),y=order.indexOf(b.c);return (x<0?1e9:x)-(y<0?1e9:y)||a.c-b.c});
+      if(!its.length)return;
+      total+=its.length;
+      h+=`<h2>${esc(g[1])} → ${esc(sec[sk]||sk)} (${its.length})</h2><div class="grid">`+its.map(i=>`<div class="card">${i.i?`<img src="ph/${i.c}.webp${i.i>1?'?v='+i.i:''}" loading="lazy" alt="">`:'<div class="noph">Немає фото</div>'}<div class="in"><span class="no">№${i.c}</span><span>${esc(i.n)}</span><span class="bc">ШК ${esc(i.b||'')}</span><a href="./?n=${i.c}" target="_blank">на сайті</a></div></div>`).join('')+'</div>';
+    });
+  });
+  document.getElementById('list').innerHTML=(total?`<p class="cnt" style="margin-top:12px">Усього: ${total}</p>`:'<p class="cnt">Усі товари вже з фото 👍</p>')+h+'<div style="height:30px"></div>';
+});
+</script></body></html>
